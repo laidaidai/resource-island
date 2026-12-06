@@ -1,0 +1,31 @@
+# 构建产物
+dist/
+dist-site/
+coverage/
+node_modules/
+
+# 第三方压缩库（含 is 目录下的所有）
+upstream/src/components/Loading/island/
+
+# 提示词 / 设计规范文档（嵌入 HTML / 提示词代码块，会触发 Prettier 缩进循环）与翻译镜像
+docs/design-system/
+docs/zh-CN/
+docs/one-click-prompt.md
+docs/design-prompts.md
+upstream/skill/
+
+# 其它无需格式化的产物
+*.min.js
+*.min.css
+*.min.d.ts
+package-lock.json
+
+.trae-html-share-packages/
+
+# 站点：资源静态副本与自动生成的数据文件，不参与格式检查
+resources/library/
+resources/origin/
+site/libraryData.ts
+
+# 站点内容（文章 / 提示词 / 个人页的 frontmatter 是手写格式，Prettier 会改写成解析器不认的样子）
+site/content/

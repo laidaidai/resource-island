@@ -1,0 +1,9 @@
+.atp{position:relative;padding:1.5px;border-radius:999px;overflow:hidden;background:var(--border)}
+.atp::before{content:"";position:absolute;inset:-140%;background:conic-gradient(from 0deg,transparent 0 260deg,rgba(255,255,255,.85) 315deg,transparent 360deg);animation:atpSpin 2.6s linear infinite}
+@keyframes atpSpin{to{transform:rotate(360deg)}}
+.atp-in{position:relative;z-index:1;height:36px;padding:0 15px;border-radius:999px;background:var(--bg);display:flex;align-items:center;gap:9px}
+.atp-dot{width:7px;height:7px;border-radius:50%;background:var(--fg);box-shadow:0 0 10px var(--fg);animation:atpB 1.2s ease-in-out infinite}
+@keyframes atpB{0%,100%{transform:scale(.75);opacity:.45}50%{transform:scale(1.18);opacity:1}}
+.atp-vp{height:16px;overflow:hidden}
+.atp-tr{display:flex;flex-direction:column;transition:transform .52s var(--spring)}
+.atp-tr span{height:16px;line-height:16px;font-size:11.5px;font-weight:600;color:var(--fg);white-space:nowrap}

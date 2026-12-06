@@ -1,0 +1,11 @@
+/* 展示字体（首页大标题用） */
+@font-face {
+    font-family: 'GROBOLD';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('./assets/fonts/GROBOLD-1.ttf') format('truetype');
+}
+
+/* 中文与拉丁正文字体（Nunito / Noto Sans SC）由 src/styles/fonts.less 提供，
+   全部为本地 woff2，不依赖 Google Fonts —— 国内外访问都不会因字体卡住首屏。 */

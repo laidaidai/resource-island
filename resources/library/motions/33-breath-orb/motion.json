@@ -1,0 +1,11 @@
+{
+  "id": "breath-orb",
+  "num": "33",
+  "name": "呼吸引导光球",
+  "en": "Breath Orb",
+  "category": "加载",
+  "desc": "纯白核心随正弦呼吸曲线舒缓缩放，外层双圈光环错峰跟随，适合冥想与语音对话态。",
+  "html": "<div class=\"bo\"><i class=\"bo-r2\"></i><i class=\"bo-r1\"></i><b></b></div>",
+  "css": ".bo{position:relative;width:82px;height:82px;display:grid;place-items:center}\n.bo b{width:34px;height:34px;border-radius:50%;background:var(--fg);animation:boCore 3.2s ease-in-out infinite}\n.bo i{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.22)}\n.bo-r1{width:54px;height:54px;animation:boRing 3.2s ease-in-out infinite .15s}\n.bo-r2{width:74px;height:74px;opacity:.45;animation:boRing 3.2s ease-in-out infinite .3s}\n@keyframes boCore{0%,100%{transform:scale(.76)}50%{transform:scale(1.38)}}\n@keyframes boRing{0%,100%{transform:scale(.78);opacity:.15}50%{transform:scale(1.12);opacity:.48}}",
+  "js": ""
+}

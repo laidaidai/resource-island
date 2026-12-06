@@ -1,0 +1,11 @@
+{
+  "id": "cart-badge",
+  "num": "23",
+  "name": "购物车角标弹跳",
+  "en": "Cart Badge",
+  "category": "按钮",
+  "desc": "点击「+」加入商品时，购物袋轻弹且右上角纯白计数角标发生弹性缩放跃升。",
+  "html": "<div class=\"cb-row\"><div class=\"cb-bag\" id=\"cbBag\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z\"/><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/><path d=\"M16 10a4 4 0 0 1-8 0\"/></svg><span class=\"cb-num\" id=\"cbNum\">1</span></div><button class=\"cb-add\" id=\"cbAdd\">+</button></div>",
+  "css": ".cb-row{display:flex;align-items:center;gap:10px}\n.cb-bag{position:relative;width:48px;height:44px;border-radius:14px;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;color:var(--fg);transition:transform .42s var(--spring)}\n.cb-bag.is-hop{transform:scale(1.12) translateY(-3px)}\n.cb-num{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:11px;font-weight:800;display:grid;place-items:center;transition:transform .38s var(--spring)}\n.cb-num.is-pop{transform:scale(1.38)}\n.cb-add{width:34px;height:34px;border-radius:11px;background:var(--fg);color:var(--bg);font-size:18px;font-weight:600;display:grid;place-items:center;transition:transform .25s var(--spring)}\n.cb-add:active{transform:scale(.85)}",
+  "js": "const bag=root.getElementById('cbBag'),num=root.getElementById('cbNum'),add=root.getElementById('cbAdd');\nlet n=1;\nfunction bump(){\n  n=n>=9?1:n+1;num.textContent=n;\n  bag.classList.add('is-hop');num.classList.add('is-pop');\n  setTimeout(()=>{bag.classList.remove('is-hop');num.classList.remove('is-pop');},260);\n}\nadd.onclick=bump;setInterval(bump,2100);"
+}

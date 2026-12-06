@@ -1,0 +1,11 @@
+{
+  "id": "copy-button",
+  "num": "22",
+  "name": "一键复制变态按钮",
+  "en": "Copy Button",
+  "category": "按钮",
+  "desc": "暗色「Copy link」胶囊点击后弹性切换为高亮纯白「✓ Copied」，图标与文案丝滑交错。",
+  "html": "<button class=\"cp-b\" id=\"cpB\"><span class=\"cp-ic\" id=\"cpIc\">⧉</span><span id=\"cpTx\">Copy link</span></button>",
+  "css": ".cp-b{height:38px;padding:0 18px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--fg);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:background .3s var(--ease),color .3s var(--ease),transform .38s var(--spring),border-color .3s}\n.cp-b.is-ok{background:var(--fg);color:var(--bg);border-color:var(--fg);transform:scale(1.05)}\n.cp-b:active{transform:scale(.93)}\n.cp-ic{font-size:13px;display:inline-block;transition:transform .35s var(--spring)}\n.cp-b.is-ok .cp-ic{transform:scale(1.15)}",
+  "js": "const b=root.getElementById('cpB'),ic=root.getElementById('cpIc'),tx=root.getElementById('cpTx');\nlet lock=false;\nfunction fire(){\n  if(lock)return;lock=true;\n  b.classList.add('is-ok');ic.textContent='✓';tx.textContent='Copied';\n  setTimeout(()=>{b.classList.remove('is-ok');ic.textContent='⧉';tx.textContent='Copy link';lock=false;},1450);\n}\nb.onclick=fire;setInterval(fire,3000);"
+}

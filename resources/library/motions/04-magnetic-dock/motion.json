@@ -1,0 +1,12 @@
+{
+  "id": "magnetic-dock",
+  "num": "04",
+  "orig": true,
+  "name": "桌面磁吸放大底栏",
+  "en": "Magnetic Dock",
+  "category": "移动手势",
+  "desc": "AppBench 原创：高斯钟形曲线驱动的 5 图标底栏，光标掠过或自动巡航时邻近图标顺滑抬升放大。",
+  "html": "<div class=\"md-bar\" id=\"mdBar\"><i>⌘</i><i>✦</i><i>◎</i><i>⚡</i><i>★</i></div>",
+  "css": ".md-bar{display:flex;align-items:flex-end;gap:7px;padding:8px 10px;border-radius:16px;background:var(--surface);border:1px solid var(--border);height:48px}\n.md-bar i{width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid var(--border);font-style:normal;font-size:11px;color:var(--fg);display:grid;place-items:center;transform-origin:bottom center;will-change:transform;transition:background .2s}\n.md-bar i.is-hot{background:var(--fg);color:var(--bg)}",
+  "js": "const bar=root.getElementById('mdBar'),items=[...bar.querySelectorAll('i')];\nlet hover=false,pos=2,t=0;\nbar.addEventListener('pointerenter',()=>hover=true);\nbar.addEventListener('pointerleave',()=>hover=false);\nbar.addEventListener('pointermove',e=>{const r=bar.getBoundingClientRect();pos=((e.clientX-r.left)/r.width)*(items.length-1);});\nfunction loop(){\n  if(!hover){t+=0.035;pos=(Math.sin(t)+1)/2*(items.length-1);}\n  items.forEach((el,i)=>{\n    const d=Math.abs(i-pos),g=Math.exp(-d*d*1.35);\n    const sc=1+g*0.48,ty=-g*8;\n    el.style.transform='translateY('+ty.toFixed(1)+'px) scale('+sc.toFixed(3)+')';\n    el.classList.toggle('is-hot',g>0.75);\n  });\n  requestAnimationFrame(loop);\n}\nloop();"
+}

@@ -1,0 +1,32 @@
+{
+    "name": "resource-island",
+    "private": true,
+    "version": "1.0.0",
+    "type": "module",
+    "description": "小鱼的设计岛 —— 设计系统、微动效、提示词与文章资源站",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "check:mobile": "node scripts/check-mobile.mjs",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "sync": "node scripts/sync-library.mjs"
+    },
+    "dependencies": {
+        "animal-island-ui": "4.1.0",
+        "marked": "^18.4.0",
+        "naive-icons": "^1.17.0",
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1"
+    },
+    "devDependencies": {
+        "@types/node": "^25.5.2",
+        "@types/react": "^18.3.18",
+        "@types/react-dom": "^18.3.5",
+        "@vitejs/plugin-react": "^5.2.0",
+        "prettier": "^3.4.0",
+        "typescript": "^5.7.3",
+        "vite": "^7.3.2"
+    }
+}

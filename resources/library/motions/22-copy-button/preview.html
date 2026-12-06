@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>22 · 一键复制变态按钮</title>
+<style>:root{--spring:cubic-bezier(.34,1.56,.64,1);--bg:#0d0d0f;--fg:#f4f4f5;--border:rgba(255,255,255,.14)}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);font-family:-apple-system,"PingFang SC",sans-serif;color:var(--fg)}
+.cp-b{height:38px;padding:0 18px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--fg);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:background .3s var(--ease),color .3s var(--ease),transform .38s var(--spring),border-color .3s}
+.cp-b.is-ok{background:var(--fg);color:var(--bg);border-color:var(--fg);transform:scale(1.05)}
+.cp-b:active{transform:scale(.93)}
+.cp-ic{font-size:13px;display:inline-block;transition:transform .35s var(--spring)}
+.cp-b.is-ok .cp-ic{transform:scale(1.15)}</style>
+<body>
+<button class="cp-b" id="cpB"><span class="cp-ic" id="cpIc">⧉</span><span id="cpTx">Copy link</span></button>
+<script>
+const root={getElementById:id=>document.getElementById(id)};
+const b=root.getElementById('cpB'),ic=root.getElementById('cpIc'),tx=root.getElementById('cpTx');
+let lock=false;
+function fire(){
+  if(lock)return;lock=true;
+  b.classList.add('is-ok');ic.textContent='✓';tx.textContent='Copied';
+  setTimeout(()=>{b.classList.remove('is-ok');ic.textContent='⧉';tx.textContent='Copy link';lock=false;},1450);
+}
+b.onclick=fire;setInterval(fire,3000);
+</script>
+</body></html>

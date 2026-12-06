@@ -1,0 +1,11 @@
+{
+  "id": "text-reveal",
+  "num": "26",
+  "name": "逐字波浪揭示",
+  "en": "Text Reveal",
+  "category": "卡片",
+  "desc": "字符级遮罩上下波浪翻转，以 45ms 错峰交错进入，点击可随时触发重播。",
+  "html": "<div class=\"trv\" id=\"trv\"></div>",
+  "css": ".trv{display:flex;overflow:hidden;padding:4px 2px;cursor:pointer;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--fg)}\n.trv span{display:inline-block;transform:translateY(115%);opacity:0;transition:transform .58s var(--spring),opacity .35s ease}\n.trv.is-in span{transform:translateY(0);opacity:1}\n.trv.is-out span{transform:translateY(-115%);opacity:0}",
+  "js": "const el=root.getElementById('trv');\nconst word='Moments';\nel.innerHTML=word.split('').map((c,i)=>'<span style=\"transition-delay:'+(i*42)+'ms\">'+c+'</span>').join('');\nfunction play(){\n  el.classList.remove('is-in','is-out');void el.offsetWidth;\n  el.classList.add('is-in');\n  setTimeout(()=>{el.classList.remove('is-in');el.classList.add('is-out');},1800);\n}\nplay();el.onclick=play;setInterval(play,2700);"
+}

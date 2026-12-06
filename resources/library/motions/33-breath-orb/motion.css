@@ -1,0 +1,7 @@
+.bo{position:relative;width:82px;height:82px;display:grid;place-items:center}
+.bo b{width:34px;height:34px;border-radius:50%;background:var(--fg);animation:boCore 3.2s ease-in-out infinite}
+.bo i{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.22)}
+.bo-r1{width:54px;height:54px;animation:boRing 3.2s ease-in-out infinite .15s}
+.bo-r2{width:74px;height:74px;opacity:.45;animation:boRing 3.2s ease-in-out infinite .3s}
+@keyframes boCore{0%,100%{transform:scale(.76)}50%{transform:scale(1.38)}}
+@keyframes boRing{0%,100%{transform:scale(.78);opacity:.15}50%{transform:scale(1.12);opacity:.48}}

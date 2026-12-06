@@ -1,0 +1,5 @@
+.cp-b{height:38px;padding:0 18px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--fg);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:background .3s var(--ease),color .3s var(--ease),transform .38s var(--spring),border-color .3s}
+.cp-b.is-ok{background:var(--fg);color:var(--bg);border-color:var(--fg);transform:scale(1.05)}
+.cp-b:active{transform:scale(.93)}
+.cp-ic{font-size:13px;display:inline-block;transition:transform .35s var(--spring)}
+.cp-b.is-ok .cp-ic{transform:scale(1.15)}

@@ -1,0 +1,12 @@
+{
+  "id": "ai-thought-pill",
+  "num": "01",
+  "orig": true,
+  "name": "AI 思考流光胶囊",
+  "en": "AI Thought Pill",
+  "category": "AI 原生",
+  "desc": "AppBench 原创：旋转银白流光边框 + 呼吸状态点 + 垂直翻转多阶段推理提示，专为 Agent 对话打造。",
+  "html": "<div class=\"atp\"><div class=\"atp-in\"><span class=\"atp-dot\" id=\"atpD\"></span><div class=\"atp-vp\"><div class=\"atp-tr\" id=\"atpT\"><span>Reading tokens...</span><span>Composing UI...</span><span>✓ 3 screens ready</span></div></div></div></div>",
+  "css": ".atp{position:relative;padding:1.5px;border-radius:999px;overflow:hidden;background:var(--border)}\n.atp::before{content:\"\";position:absolute;inset:-140%;background:conic-gradient(from 0deg,transparent 0 260deg,rgba(255,255,255,.85) 315deg,transparent 360deg);animation:atpSpin 2.6s linear infinite}\n@keyframes atpSpin{to{transform:rotate(360deg)}}\n.atp-in{position:relative;z-index:1;height:36px;padding:0 15px;border-radius:999px;background:var(--bg);display:flex;align-items:center;gap:9px}\n.atp-dot{width:7px;height:7px;border-radius:50%;background:var(--fg);box-shadow:0 0 10px var(--fg);animation:atpB 1.2s ease-in-out infinite}\n@keyframes atpB{0%,100%{transform:scale(.75);opacity:.45}50%{transform:scale(1.18);opacity:1}}\n.atp-vp{height:16px;overflow:hidden}\n.atp-tr{display:flex;flex-direction:column;transition:transform .52s var(--spring)}\n.atp-tr span{height:16px;line-height:16px;font-size:11.5px;font-weight:600;color:var(--fg);white-space:nowrap}",
+  "js": "const tr=root.getElementById('atpT');let i=0;\nsetInterval(()=>{i=(i+1)%3;tr.style.transform='translateY(-'+(i*16)+'px)';},1650);"
+}

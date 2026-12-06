@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>小鱼的设计岛 · 数据看板</title>
+<style>
+  :root{
+    --cream:#f8f8f0; --paper:#fffefb; --line:#efe7d8; --line-soft:#f4eee2;
+    --ink:#794f27; --ink-2:#9f927d; --ink-3:#c4b89e;
+    --t1:#0b6b60; --t2:#12a99c; --t3:#19c8b9; --t4:#7fdcd1; --t5:#d9f3ef;
+    --warn:#d9694a;
+    --radius:22px;
+    --shadow:0 10px 30px -24px rgba(121,79,39,.5);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 22px 40px}
+
+  /* 顶部 */
+  .top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .mark{width:42px;height:42px;border-radius:14px;background:var(--t3);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:19px;box-shadow:0 8px 18px -12px rgba(18,169,156,.9)}
+  .top h1{font-size:20px;margin:0;letter-spacing:.01em}
+  .top .sub{font-size:12px;color:var(--ink-2);margin-top:2px}
+  .pills{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .pill{font-size:11.5px;letter-spacing:.02em;color:var(--ink-2);background:var(--paper);
+    border:1px solid var(--line);border-radius:999px;padding:6px 11px;white-space:nowrap}
+  .pill b{color:var(--t1);font-weight:700}
+
+  /* 网格 */
+  .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px 16px;box-shadow:var(--shadow);min-width:0}
+  .s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}
+  .s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+  @media (max-width:980px){
+    .s4,.s5,.s6,.s7,.s8{grid-column:span 12}
+  }
+
+  .eyebrow{font-size:10.5px;letter-spacing:.14em;color:var(--ink-3);font-weight:700;text-transform:uppercase}
+  .title{font-size:14.5px;line-height:1.45;font-weight:700;margin:5px 0 2px}
+  .note{font-size:11.5px;color:var(--ink-2);line-height:1.5}
+
+  /* 大数字 */
+  .hero{display:flex;align-items:flex-end;gap:16px}
+  .big{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--t1)}
+  .unit{font-size:13px;color:var(--ink-2);margin-left:4px;font-weight:600}
+  .delta{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;
+    color:var(--t1);background:var(--t5);border-radius:999px;padding:4px 9px}
+  .hero svg{display:block;margin-top:10px}
+
+  /* 半环 */
+  .gauge{position:relative;display:grid;place-items:center;padding-top:4px}
+  .gauge svg{width:100%;max-width:260px;display:block}
+  .gauge .mid{position:absolute;left:0;right:0;top:52%;transform:translateY(-50%);text-align:center}
+  .gauge .mid b{display:block;font-size:34px;font-weight:800;line-height:1;color:var(--t1)}
+  .gauge .mid span{font-size:11.5px;color:var(--ink-2)}
+
+  /* 节点 */
+  .steps{padding:6px 2px 0}
+  .step-names{display:flex;justify-content:space-between;margin-top:10px;gap:4px}
+  .step-names i{font-style:normal;font-size:10.5px;color:var(--ink-3);flex:1;text-align:center;line-height:1.4}
+  .step-names i.on{color:var(--t1);font-weight:700}
+
+  /* 漏斗外的说明字 */
+  .legendline{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--ink-2);margin-top:6px}
+  .dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:1px}
+
+  /* 选型表 */
+  .tablecard{margin-top:14px}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+  td:first-child{width:26%;color:var(--ink);font-weight:600}
+  td:nth-child(3){white-space:nowrap;color:var(--t1);font-weight:700}
+  tr:last-child td{border-bottom:0}
+  .foot{margin-top:16px;font-size:11px;color:var(--ink-3);text-align:center}
+
+  @media (max-width:720px){
+    .wrap{padding:18px 14px 26px}
+    .top{flex-wrap:wrap;row-gap:10px}
+    .top h1{font-size:17px}
+    .top .sub{font-size:11px}
+    .pills{margin-left:0;order:3;width:100%}
+    .pill{font-size:10.5px;padding:4px 9px}
+    .big{font-size:36px}
+    .card{padding:16px 16px 14px;border-radius:18px}
+  }
+  svg text{font-family:inherit}
+  #funnel svg{max-width:520px;display:block;margin:0 auto}
+  #heat svg{max-width:100%;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="mark">岛</div>
+    <div>
+      <h1>小鱼的设计岛 · 数据看板</h1>
+      <div class="sub">示例数据 · 2026 年 12 月 · 九张图九种形状，一个主色，没有网格线和图例</div>
+    </div>
+    <div class="pills">
+      <span class="pill">本月访问 <b>5,050</b></span>
+      <span class="pill">比上月 <b>+28%</b></span>
+      <span class="pill">内容 <b>47 条</b></span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- 1 大数字 + 迷你走势 -->
+    <section class="card s4">
+      <div class="eyebrow">Weekly visits</div>
+      <div class="title">这一周每天多来 12% 的人</div>
+      <div class="hero" style="margin-top:10px">
+        <div><span class="big">1,214</span><span class="unit">次</span></div>
+        <div class="delta">↑ 12%</div>
+      </div>
+      <div id="spark"></div>
+      <div class="note">近 12 周 · 上上周 1,084 次</div>
+    </section>
+
+    <!-- 2 半环仪表 -->
+    <section class="card s4">
+      <div class="eyebrow">Goal</div>
+      <div class="title">30 篇的目标，写完 24 篇</div>
+      <div class="gauge">
+        <div id="gauge"></div>
+        <div class="mid"><b>80%</b><span>已完成 24 / 目标 30</span></div>
+      </div>
+    </section>
+
+    <!-- 3 节点圆点 -->
+    <section class="card s4">
+      <div class="eyebrow">Pipeline</div>
+      <div class="title">五步流程，卡在「上传」这一步</div>
+      <div class="steps">
+        <div id="steps"></div>
+        <div class="step-names">
+          <i class="on">选题</i><i class="on">写稿</i><i class="on">出图</i><i class="on">上传</i><i>上线</i>
+        </div>
+      </div>
+      <div class="note" style="margin-top:8px">前三步已过，第 4 步在等 Action 跑完</div>
+    </section>
+
+    <!-- 4 日历热力图 -->
+    <section class="card s4">
+      <div class="eyebrow">Daily visits · 10 weeks</div>
+      <div class="title">周末掉一半，周四最热</div>
+      <div id="heat"></div>
+      <div class="note">周四均值 158 次，周日只有 74 次；最后一周冲到 210 上下。</div>
+    </section>
+
+    <!-- 5 漏斗 -->
+    <section class="card s8">
+      <div class="eyebrow">Conversion</div>
+      <div class="title">转化主要掉在「看设计 → 复制 tokens」</div>
+      <div id="funnel"></div>
+      <div class="legendline"><span><i class="dot" style="background:var(--warn)"></i>掉得最多的一层</span></div>
+    </section>
+
+    <!-- 6 横向排行条 -->
+    <section class="card s6">
+      <div class="eyebrow">Top designs</div>
+      <div class="title">极光那套被翻得最多，是第二名的 1.3 倍</div>
+      <div id="rank"></div>
+    </section>
+
+    <!-- 7 哑铃图 -->
+    <section class="card s6">
+      <div class="eyebrow">This month vs last</div>
+      <div class="title">设计系统这个月多来了 270 次</div>
+      <div id="dumbbell"></div>
+    </section>
+
+    <!-- 8 分段条 -->
+    <section class="card s5">
+      <div class="eyebrow">Traffic source</div>
+      <div class="title">四成流量来自站内互相推荐</div>
+      <div id="segment"></div>
+      <div class="note">站内跳转 42% · GitHub 26% · 搜索 18% · 直访 9% · 其他 5%</div>
+    </section>
+
+    <!-- 9 子弹图 -->
+    <section class="card s7">
+      <div class="eyebrow">Output vs target</div>
+      <div class="title">设计系统超额，文章还差 3 篇</div>
+      <div id="bullet"></div>
+      <div class="note">竖线是目标，浅条是满量程；文章 9/12、提示词 6/8 还没到。</div>
+    </section>
+
+    <!-- 10 瀑布图 -->
+    <section class="card s12">
+      <div class="eyebrow">Waterfall · monthly visits</div>
+      <div class="title">多出来的 1,110 次访问，七成来自这个月新写的内容</div>
+      <div id="waterfall"></div>
+    </section>
+
+    <!-- 选型表 -->
+    <section class="card s12 tablecard">
+      <div class="eyebrow">Why these shapes</div>
+      <div class="title">选型表：每组数据先写成一句话，再决定形状</div>
+      <table>
+        <thead><tr><th>数据</th><th>这组数据想说的话</th><th>形状</th><th>为什么</th></tr></thead>
+        <tbody>
+          <tr><td>内容完成数 / 目标 30</td><td>30 篇的目标写完了 24 篇</td><td>半环仪表</td><td>一个数对一个目标，看的是走到哪了，不是比两块谁大</td></tr>
+          <tr><td>每日访问 35 天</td><td>周末掉一半，周四最热</td><td>日历热力图</td><td>三周以上每日数据，规律和断档一格一天</td></tr>
+          <tr><td>访问 → 看设计 → 复制 → 进后台</td><td>转化主要掉在复制 tokens 这一步</td><td>漏斗图</td><td>有先后、数量一路减少，每层标转化率</td></tr>
+          <tr><td>六套设计的浏览数</td><td>极光最多，是第二名的 1.3 倍</td><td>横向排行条</td><td>项与项独立、只为比大小，名字再长也放得下</td></tr>
+          <tr><td>六个栏目本月 / 上月</td><td>设计系统这个月多来了 270 次</td><td>哑铃图</td><td>只有两个时间点，比多项变化，线越长变得越多</td></tr>
+          <tr><td>流量来源五项</td><td>四成来自站内推荐</td><td>分段条</td><td>五项以内、加起来是整体，比饼图比角度更准</td></tr>
+          <tr><td>四个栏目实际 / 目标</td><td>设计系统超额，文章还差 3 篇</td><td>子弹图</td><td>两项以上各对目标，一根横条加一条目标线</td></tr>
+          <tr><td>月访问的加加减减</td><td>多出的 1,110 次里七成来自新内容</td><td>瀑布图</td><td>一个起点一串加减一个结果，钱去哪了看得清</td></tr>
+          <tr><td>内容生产五步</td><td>五步流程卡在第四步</td><td>节点圆点</td><td>3 到 7 个有先后的阶段，一格一格能数</td></tr>
+        </tbody>
+      </table>
+      <div class="note" style="margin-top:10px">没上图：文章的正文长度、每条内容的编号与备注 —— 本来就不用画。所有数字都能互相加得起来：分段条 42+26+18+9+5=100，瀑布图 3,940+620+410+260−180=5,050。</div>
+    </section>
+  </div>
+
+  <div class="foot">数据只在这个文件里 · 没有外部脚本、样式、字体和图片 · 图全部用 SVG 现算</div>
+</div>
+
+<script>
+/* ---------- 通用 ---------- */
+const C={t1:'#0b6b60',t2:'#12a99c',t3:'#19c8b9',t4:'#7fdcd1',t5:'#d9f3ef',
+  ink:'#794f27',ink2:'#9f927d',ink3:'#c4b89e',warn:'#d9694a',paper:'#fffefb',line:'#efe7d8'};
+const nf=n=>n.toLocaleString('zh-CN');
+const el=(id)=>document.getElementById(id);
+const r1=n=>Math.round(n*10)/10;
+
+/* ---------- 1 迷你走势 ---------- */
+(()=>{
+  const data=[680,720,810,760,890,940,880,1020,980,1090,1084,1214];
+  const W=320,H=74,P=6;
+  const min=Math.min(...data),max=Math.max(...data);
+  const x=i=>P+i*(W-2*P)/(data.length-1);
+  const y=v=>H-8-((v-min)/(max-min))*(H-20);
+  const pts=data.map((v,i)=>[x(i),y(v)]);
+  const line=pts.map((p,i)=>(i?'L':'M')+r1(p[0])+' '+r1(p[1])).join(' ');
+  const area=line+` L ${r1(x(data.length-1))} ${H} L ${P} ${H} Z`;
+  const last=pts[pts.length-1];
+  el('spark').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="近 12 周访问走势">
+    <path d="${area}" fill="${C.t5}" opacity=".75"/>
+    <path d="${line}" fill="none" stroke="${C.t2}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="${r1(last[0])}" cy="${r1(last[1])}" r="3.5" fill="${C.t1}" stroke="${C.paper}" stroke-width="2"/>
+  </svg>`;
+})();
+
+/* ---------- 2 半环仪表 ---------- */
+(()=>{
+  const pct=80,W=240,H=132,r=86,cx=W/2,cy=H-10,sw=18;
+  const arc=`M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}`;
+  el('gauge').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="本月完成 80%">
+    <path d="${arc}" fill="none" stroke="${C.t5}" stroke-width="${sw}" stroke-linecap="round" pathLength="100"/>
+    <path d="${arc}" fill="none" stroke="${C.t2}" stroke-width="${sw}" stroke-linecap="round" pathLength="100"
+      stroke-dasharray="${pct} 100"/>
+    <text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="11.5" fill="${C.ink2}">剩余 6 篇</text>
+  </svg>`;
+})();
+
+/* ---------- 3 节点圆点 ---------- */
+(()=>{
+  const W=320,H=46,n=5,cur=3;
+  const x=i=>24+i*(W-48)/(n-1);
+  const cy=22;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="内容生产五步，走到第四步">`;
+  s+=`<line x1="${x(0)}" y1="${cy}" x2="${x(n-1)}" y2="${cy}" stroke="${C.t5}" stroke-width="3" stroke-linecap="round"/>`;
+  s+=`<line x1="${x(0)}" y1="${cy}" x2="${x(cur)}" y2="${cy}" stroke="${C.t3}" stroke-width="3" stroke-linecap="round"/>`;
+  for(let i=0;i<n;i++){
+    const done=i<cur,now=i===cur;
+    if(now) s+=`<circle cx="${x(i)}" cy="${cy}" r="12" fill="none" stroke="${C.t4}" stroke-width="2"/>`;
+    s+=`<circle cx="${x(i)}" cy="${cy}" r="7" fill="${done||now?C.t2:C.paper}" stroke="${done||now?C.t2:C.t4}" stroke-width="2"/>`;
+    if(now) s+=`<circle cx="${x(i)}" cy="${cy}" r="2.6" fill="${C.paper}"/>`;
+  }
+  s+='</svg>';
+  el('steps').innerHTML=s;
+})();
+
+/* ---------- 4 日历热力图（10 周） ---------- */
+(()=>{
+  const weeks=10,cell=16,gap=3,left=30,top=18;
+  const W=left+weeks*(cell+gap),H=top+7*(cell+gap)+20;
+  const weekday=[112,122,134,158,142,84,74];
+  const vals=[];
+  for(let w=0;w<weeks;w++) for(let d=0;d<7;d++){
+    const jitter=((w*7+d)*37%23)-11;
+    vals.push(Math.max(38,Math.round(weekday[d]+w*6+jitter)));
+  }
+  const max=Math.max(...vals);
+  const col=['#eef9f6','#b7ece4',C.t4,'#3fbcae',C.t2];
+  const lv=v=>Math.min(4,Math.max(0,Math.ceil(v/max*4)-1));
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="近十周每日访问热力">`;
+  [['一',0],['三',2],['五',4]].forEach(([d,i])=>{
+    s+=`<text x="0" y="${top+i*(cell+gap)+cell-3}" font-size="10" fill="${C.ink3}">${d}</text>`;
+  });
+  for(let w=0;w<weeks;w++) for(let d=0;d<7;d++){
+    const i=w*7+d,v=vals[i],x=left+w*(cell+gap),y=top+d*(cell+gap);
+    s+=`<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${col[lv(v)]}"><title>第 ${w+1} 周 · 周${'一二三四五六日'[d]}：${v} 次</title></rect>`;
+  }
+  s+=`<text x="0" y="${H-4}" font-size="10" fill="${C.ink3}">10 周 · 70 天</text>`;
+  s+=`<text x="${W}" y="${H-4}" text-anchor="end" font-size="10" fill="${C.ink3}">格越深越多</text>`;
+  s+='</svg>';
+  el('heat').innerHTML=s;
+})();
+
+/* ---------- 5 漏斗 ---------- */
+(()=>{
+  const steps=[
+    {name:'进来逛',v:12480},
+    {name:'点开一份设计',v:6240},
+    {name:'复制 tokens',v:2180},
+    {name:'进后台看看',v:312}
+  ];
+  const W=460,H=296,boxW=300,cx=W/2,bh=48,gapY=28,top=12;
+  const max=steps[0].v;
+  const lx=cx-boxW/2-12, vx=cx+boxW/2+12;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="四步转化漏斗">`;
+  steps.forEach((st,i)=>{
+    const w=Math.max(34,boxW*st.v/max), y=top+i*(bh+gapY);
+    const fill=i===2?C.warn:i===3?C.t1:C.t2;
+    s+=`<text x="${lx}" y="${y+bh/2+4}" text-anchor="end" font-size="11.5" fill="${C.ink}">${st.name}</text>`;
+    s+=`<rect x="${r1(cx-w/2)}" y="${y}" width="${r1(w)}" height="${bh}" rx="12" fill="${fill}"/>`;
+    s+=`<text x="${vx}" y="${y+bh/2+4}" font-size="12" font-weight="700" fill="${C.ink}">${nf(st.v)}</text>`;
+    if(i<steps.length-1){
+      const pct=r1(steps[i+1].v/st.v*100);
+      const worst=i===1;
+      s+=`<text x="${cx}" y="${y+bh+gapY/2+4}" text-anchor="middle" font-size="11"
+        fill="${worst?C.warn:C.ink2}" font-weight="${worst?700:500}">↓ ${pct}%</text>`;
+    }
+  });
+  s+='</svg>';
+  el('funnel').innerHTML=s;
+})();
+
+/* ---------- 6 横向排行条 ---------- */
+(()=>{
+  const rows=[
+    {name:'极光',v:1860},{name:'舞台卡片',v:1420},{name:'图表',v:1180},
+    {name:'日历',v:960},{name:'天气',v:820},{name:'按钮',v:640}
+  ];
+  const W=470,rowH=30,left=76,right=52,H=rows.length*rowH+6;
+  const max=rows[0].v,barMax=W-left-right;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="六套设计浏览量排行">`;
+  rows.forEach((r,i)=>{
+    const y=i*rowH+6, w=barMax*r.v/max;
+    s+=`<text x="0" y="${y+15}" font-size="12" fill="${C.ink}">${r.name}</text>`;
+    s+=`<rect x="${left}" y="${y+4}" width="${barMax}" height="14" rx="7" fill="${C.t5}" opacity=".5"/>`;
+    s+=`<rect x="${left}" y="${y+4}" width="${r1(w)}" height="14" rx="7" fill="${i===0?C.t1:C.t4}"/>`;
+    s+=`<text x="${W}" y="${y+16}" text-anchor="end" font-size="11.5" fill="${i===0?C.t1:C.ink2}" font-weight="${i===0?700:600}">${nf(r.v)}</text>`;
+  });
+  s+='</svg>';
+  el('rank').innerHTML=s;
+})();
+
+/* ---------- 7 哑铃图 ---------- */
+(()=>{
+  const rows=[
+    {name:'设计系统',a:1150,b:1420},{name:'提示词',a:730,b:980},
+    {name:'首页',a:940,b:1180},{name:'文章',a:410,b:520},
+    {name:'关于',a:470,b:540},{name:'技能库',a:360,b:410}
+  ];
+  const W=470,rowH=30,left=66,H=rows.length*rowH+26;
+  const lo=Math.min(...rows.map(r=>r.a))-40, hi=Math.max(...rows.map(r=>r.b))+40;
+  const x=v=>left+(v-lo)/(hi-lo)*(W-left-52);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="六个栏目本月与上月访问对比">`;
+  rows.forEach((r,i)=>{
+    const y=i*rowH+14, grew=r.b>=r.a;
+    s+=`<text x="0" y="${y+4}" font-size="11.5" fill="${C.ink}">${r.name}</text>`;
+    s+=`<line x1="${x(r.a)}" y1="${y}" x2="${x(r.b)}" y2="${y}" stroke="${C.t4}" stroke-width="3" stroke-linecap="round"/>`;
+    s+=`<circle cx="${x(r.a)}" cy="${y}" r="5.5" fill="${C.t5}" stroke="${C.t4}" stroke-width="1.5"/>`;
+    s+=`<circle cx="${x(r.b)}" cy="${y}" r="6" fill="${C.t1}"/>`;
+    s+=`<text x="${W}" y="${y+4}" text-anchor="end" font-size="11" fill="${grew?C.t1:C.warn}" font-weight="700">${grew?'+':''}${r.b-r.a}</text>`;
+  });
+  s+=`<text x="0" y="${H-4}" font-size="10.5" fill="${C.ink3}">浅点 = 上月</text>`;
+  s+=`<text x="${W}" y="${H-4}" text-anchor="end" font-size="10.5" fill="${C.t1}">深点 = 本月</text>`;
+  s+='</svg>';
+  el('dumbbell').innerHTML=s;
+})();
+
+/* ---------- 8 分段条 ---------- */
+(()=>{
+  const seg=[
+    {name:'站内',v:42},{name:'GitHub',v:26},{name:'搜索',v:18},{name:'直访',v:9},{name:'其他',v:5}
+  ];
+  const W=460,H=110,barY=14,barH=44,gap=2;
+  const total=seg.reduce((a,b)=>a+b.v,0);
+  const cols=[C.t1,C.t2,'#3fbcae',C.t4,C.t5];
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="流量来源构成">`;
+  let x=0;
+  seg.forEach((sg,i)=>{
+    const w=(W-gap*(seg.length-1))*sg.v/total, cx=r1(x+w/2);
+    s+=`<rect x="${r1(x)}" y="${barY}" width="${r1(w)}" height="${barH}" rx="6" fill="${cols[i]}"/>`;
+    if(sg.v>=18){
+      const light=i>=3;
+      s+=`<text x="${cx}" y="${barY+barH/2-2}" text-anchor="middle" font-size="12.5"
+        fill="${light?C.t1:'#fffefb'}" font-weight="700">${sg.v}%</text>`;
+      s+=`<text x="${cx}" y="${barY+barH/2+14}" text-anchor="middle" font-size="10"
+        fill="${light?C.ink2:'#e9fbf7'}">${sg.name}</text>`;
+    }else{
+      const ty=barY+barH+18+(i%2)*14;
+      const tx=Math.min(Math.max(cx,26),W-26);
+      s+=`<line x1="${cx}" y1="${barY+barH}" x2="${tx}" y2="${ty-10}" stroke="${C.ink3}" stroke-width="1"/>`;
+      s+=`<text x="${tx}" y="${ty}" text-anchor="middle" font-size="10" fill="${C.ink2}">${sg.name} ${sg.v}%</text>`;
+    }
+    x+=w+gap;
+  });
+  s+=`<text x="0" y="${H-2}" font-size="10.5" fill="${C.ink3}">合计 ${total}%</text>`;
+  s+='</svg>';
+  el('segment').innerHTML=s;
+})();
+
+/* ---------- 9 子弹图 ---------- */
+(()=>{
+  const rows=[
+    {name:'设计系统',v:24,t:30},
+    {name:'微动效',v:8,t:10},
+    {name:'文章',v:9,t:12},
+    {name:'提示词',v:6,t:8}
+  ];
+  const W=470,rowH=34,left=60,right=44,H=rows.length*rowH+6;
+  const max=rows.reduce((m,r)=>Math.max(m,r.t),0)*1.1;
+  const barMax=W-left-right, x=v=>left+v/max*barMax;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="四个栏目产出与目标">`;
+  rows.forEach((r,i)=>{
+    const y=i*rowH+8, miss=r.v<r.t;
+    s+=`<text x="0" y="${y+18}" font-size="11.5" fill="${C.ink}">${r.name}</text>`;
+    s+=`<rect x="${left}" y="${y+6}" width="${barMax}" height="16" rx="5" fill="${C.t5}"/>`;
+    s+=`<rect x="${left}" y="${y+9}" width="${r1(x(r.v)-left)}" height="10" rx="5" fill="${miss?C.t3:C.t1}"/>`;
+    s+=`<line x1="${r1(x(r.t))}" y1="${y+2}" x2="${r1(x(r.t))}" y2="${y+26}" stroke="${C.ink}" stroke-width="1.6" stroke-linecap="round"/>`;
+    s+=`<text x="${W}" y="${y+19}" text-anchor="end" font-size="11" fill="${miss?C.warn:C.ink2}" font-weight="700">${r.v}/${r.t}</text>`;
+  });
+  s+='</svg>';
+  el('bullet').innerHTML=s;
+})();
+
+/* ---------- 10 瀑布图 ---------- */
+(()=>{
+  const base=3940;
+  const items=[
+    {name:'上月',type:'total',v:base},
+    {name:'新文章',type:'up',v:620},
+    {name:'提示词',type:'up',v:410},
+    {name:'设计详情',type:'up',v:260},
+    {name:'旧页下线',type:'down',v:180},
+    {name:'本月',type:'total',v:5050}
+  ];
+  const W=1000,H=226,padL=30,padR=20,padT=30,padB=46;
+  const plotW=W-padL-padR, plotH=H-padT-padB, maxV=5600;
+  const step=plotW/items.length, bw=Math.min(92,step-34);
+  const y=v=>padT+plotH-(v/maxV)*plotH;
+  const X=i=>padL+step*(i+.5);
+  let run=0;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="月访问瀑布：从 3,940 到 5,050">`;
+  const levels=[];
+  items.forEach((it,i)=>{
+    let top,bot,fill,after;
+    if(it.type==='total'){ top=y(it.v); bot=y(0); fill=C.t1; run=it.v; after=it.v; }
+    else if(it.type==='up'){ bot=y(run); run+=it.v; top=y(run); fill=C.t3; after=run; }
+    else { top=y(run); run-=it.v; bot=y(run); fill=C.warn; after=run; }
+    levels.push(y(after));
+    const h=Math.max(2,bot-top);
+    s+=`<rect x="${r1(X(i)-bw/2)}" y="${r1(top)}" width="${r1(bw)}" height="${r1(h)}" rx="6" fill="${fill}"/>`;
+    const label=it.type==='down'?'−'+nf(it.v):(it.type==='up'?'+'+nf(it.v):nf(it.v));
+    s+=`<text x="${r1(X(i))}" y="${r1(top-10)}" text-anchor="middle" font-size="12.5" font-weight="700"
+      fill="${it.type==='total'?C.t1:it.type==='down'?C.warn:C.ink}">${label}</text>`;
+    s+=`<text x="${r1(X(i))}" y="${H-padB+22}" text-anchor="middle" font-size="11.5" fill="${C.ink2}">${it.name}</text>`;
+  });
+  items.forEach((it,i)=>{
+    if(i===items.length-1) return;
+    const yl=levels[i];
+    s+=`<line x1="${r1(X(i)+bw/2)}" y1="${r1(yl)}" x2="${r1(X(i+1)-bw/2)}" y2="${r1(yl)}" stroke="${C.ink3}" stroke-width="1" stroke-dasharray="3 3"/>`;
+  });
+  s+=`<line x1="${padL}" y1="${y(0)}" x2="${W-padR}" y2="${y(0)}" stroke="${C.line}" stroke-width="1"/>`;
+  s+='</svg>';
+  el('waterfall').innerHTML=s;
+})();
+</script>
+</body>
+</html>

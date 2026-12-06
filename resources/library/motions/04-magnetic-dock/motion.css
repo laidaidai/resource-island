@@ -1,0 +1,3 @@
+.md-bar{display:flex;align-items:flex-end;gap:7px;padding:8px 10px;border-radius:16px;background:var(--surface);border:1px solid var(--border);height:48px}
+.md-bar i{width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid var(--border);font-style:normal;font-size:11px;color:var(--fg);display:grid;place-items:center;transform-origin:bottom center;will-change:transform;transition:background .2s}
+.md-bar i.is-hot{background:var(--fg);color:var(--bg)}

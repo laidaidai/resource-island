@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>04 · 桌面磁吸放大底栏</title>
+<style>:root{--spring:cubic-bezier(.34,1.56,.64,1);--bg:#0d0d0f;--fg:#f4f4f5;--border:rgba(255,255,255,.14)}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);font-family:-apple-system,"PingFang SC",sans-serif;color:var(--fg)}
+.md-bar{display:flex;align-items:flex-end;gap:7px;padding:8px 10px;border-radius:16px;background:var(--surface);border:1px solid var(--border);height:48px}
+.md-bar i{width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid var(--border);font-style:normal;font-size:11px;color:var(--fg);display:grid;place-items:center;transform-origin:bottom center;will-change:transform;transition:background .2s}
+.md-bar i.is-hot{background:var(--fg);color:var(--bg)}</style>
+<body>
+<div class="md-bar" id="mdBar"><i>⌘</i><i>✦</i><i>◎</i><i>⚡</i><i>★</i></div>
+<script>
+const root={getElementById:id=>document.getElementById(id)};
+const bar=root.getElementById('mdBar'),items=[...bar.querySelectorAll('i')];
+let hover=false,pos=2,t=0;
+bar.addEventListener('pointerenter',()=>hover=true);
+bar.addEventListener('pointerleave',()=>hover=false);
+bar.addEventListener('pointermove',e=>{const r=bar.getBoundingClientRect();pos=((e.clientX-r.left)/r.width)*(items.length-1);});
+function loop(){
+  if(!hover){t+=0.035;pos=(Math.sin(t)+1)/2*(items.length-1);}
+  items.forEach((el,i)=>{
+    const d=Math.abs(i-pos),g=Math.exp(-d*d*1.35);
+    const sc=1+g*0.48,ty=-g*8;
+    el.style.transform='translateY('+ty.toFixed(1)+'px) scale('+sc.toFixed(3)+')';
+    el.classList.toggle('is-hot',g>0.75);
+  });
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body></html>
