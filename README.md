@@ -4,7 +4,7 @@
 
 <https://laidaidai.github.io/resource-island/>
 
-组件库本体在同账号的 [`animal-UI`](https://github.com/laidaidai/animal-UI) 仓库，站点通过 npm 包 `animal-island-ui` 使用，不再把组件源码放在本站里。
+组件库本体在同账号的 [`animal-UI`](https://github.com/laidaidai/animal-UI) 仓库，展示站在 <https://laidaidai.github.io/animal-UI/>；本站通过 npm 包 `animal-island-ui` 使用，不再把组件源码放在本站里。
 
 ## 目录
 
@@ -19,7 +19,6 @@ site/                页面、内容与数据层
   libraryData.ts     设计系统索引（由 scripts/sync-library.mjs 生成）
 resources/           构建后挂到 /library/* 的静态资源
   library/           设计系统封面、预览页、动效、提示词配图
-  origin/            原站快照，导航里的「原站」入口
 scripts/
   check-mobile.mjs   手机适配检查（CDP 驱动无头 Edge）
   sync-library.mjs   从本地资源目录同步设计系统与封面

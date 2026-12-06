@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback, Suspense, lazy } from 'react';
 import 'animal-island-ui/style';
 import './fonts.css';
 import './site.css';
-import { asset } from './lib';
 import { SITE, NAV } from './siteConfig';
 import Home from './pages/Home';
 import Backdrop from './pages/Backdrop';
@@ -127,7 +126,7 @@ const App: React.FC = () => {
                                 </a>
                             ))}
                         </div>
-                        <a className="nav-ghost" href={asset('origin/index.html')} target="_blank" rel="noreferrer">
+                        <a className="nav-ghost" href={SITE.librarySite} target="_blank" rel="noreferrer">
                             组件库 ↗
                         </a>
                         <button
@@ -174,7 +173,7 @@ const App: React.FC = () => {
                             ))}
                             <a
                                 className="nav-drawer-link is-ext"
-                                href={asset('origin/index.html')}
+                                href={SITE.librarySite}
                                 target="_blank"
                                 rel="noreferrer"
                             >

@@ -8,6 +8,7 @@ export const SITE = {
     description: '攒下来的设计资源：能翻的设计系统、能搬走的动效、能复用的提示词。',
     author: '小鱼',
     repo: 'https://github.com/laidaidai/resource-island',
+    librarySite: 'https://laidaidai.github.io/animal-UI/',
     upstream: 'https://guokaigdg.github.io/animal-island-ui/',
     upstreamRepo: 'https://github.com/guokaigdg/animal-island-ui',
 };
