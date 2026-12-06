@@ -97,7 +97,7 @@ export const GH_KEY = 'xiaoyu:gh-config';
 
 export const DEFAULT_GH: GhConfig = {
     owner: 'laidaidai',
-    repo: 'animal-UI',
+    repo: 'resource-island',
     branch: 'main',
     dir: 'site/content/posts',
 };
@@ -107,7 +107,10 @@ export const readGh = (): { config: GhConfig; token: string } => {
         const raw = localStorage.getItem(GH_KEY);
         if (raw) {
             const saved = JSON.parse(raw) as { config?: GhConfig; token?: string };
-            return { config: { ...DEFAULT_GH, ...(saved.config || {}) }, token: saved.token || '' };
+            const cfg = { ...DEFAULT_GH, ...(saved.config || {}) };
+            // 资源站已从 animal-UI 拆出，旧浏览器里存过的仓库名要跟着迁过来
+            if (cfg.repo === 'animal-UI') cfg.repo = 'resource-island';
+            return { config: cfg, token: saved.token || '' };
         }
     } catch {
         /* 配置坏了就当没有 */

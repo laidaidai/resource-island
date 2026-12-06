@@ -3,7 +3,7 @@ name: "小鱼"
 tagline: "一个人，一座岛。设计系统、微动效、提示词，攒下来就放这儿。"
 location: "江西 · 赣州"
 avatar: "library/about/mxb7qb30-____2_.png"
-links: ["GitHub|https://github.com/laidaidai","项目源码|https://github.com/laidaidai/animal-UI"]
+links: ["GitHub|https://github.com/laidaidai","资源站源码|https://github.com/laidaidai/resource-island","组件库源码|https://github.com/laidaidai/animal-UI"]
 ---
 
 ## 我是谁

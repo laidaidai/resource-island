@@ -7,7 +7,7 @@ export const SITE = {
     tagline: '设计系统 · 微动效 · 提示词 · 文章',
     description: '攒下来的设计资源：能翻的设计系统、能搬走的动效、能复用的提示词。',
     author: '小鱼',
-    repo: 'https://github.com/laidaidai/animal-UI',
+    repo: 'https://github.com/laidaidai/resource-island',
     upstream: 'https://guokaigdg.github.io/animal-island-ui/',
     upstreamRepo: 'https://github.com/guokaigdg/animal-island-ui',
 };
