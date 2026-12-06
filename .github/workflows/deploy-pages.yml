@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
     build:
-        name: Build demo
+        name: Build site
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
@@ -28,8 +28,8 @@ jobs:
 
             - run: npm ci
 
-            - name: Build demo site
-              run: npm run build:demo
+            - name: Build site site
+              run: npm run build
 
             - uses: actions/configure-pages@v5
 
