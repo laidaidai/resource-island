@@ -6,7 +6,7 @@ export const SITE = {
     mark: '知',
     tagline: '知识库 · 设计系统 · 微动效 · 提示词',
     description: '我的个人网站：整理的知识库、收集的设计资源与提示词，翻一翻就能用。',
-    author: '知识库主人',
+    author: '小鱼',
     repo: '',
     librarySite: 'https://laidaidai.github.io/animal-UI/',
     upstream: 'https://guokaigdg.github.io/animal-island-ui/',

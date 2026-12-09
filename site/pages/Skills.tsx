@@ -57,11 +57,11 @@ const Skills: React.FC<{ navigate: (p: string) => void }> = ({ navigate }) => {
                                     <a className="mini-btn solid" href={asset(s.demo)} target="_blank" rel="noreferrer">
                                         看效果 ↗
                                     </a>
-                                ) : (
+                                ) : s.id === 'animal-island-ui-style' ? (
                                     <button className="mini-btn solid" onClick={() => navigate('/')}>
                                         本站即效果
                                     </button>
-                                )}
+                                ) : null}
                             </div>
                         </article>
                     ))}
