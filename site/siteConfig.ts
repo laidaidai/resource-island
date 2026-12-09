@@ -2,12 +2,12 @@
  * 站点基础信息 —— 想改名字/简介/链接，只改这里
  */
 export const SITE = {
-    name: '小鱼的设计岛',
-    mark: '鱼',
-    tagline: '设计系统 · 微动效 · 提示词 · 文章',
-    description: '攒下来的设计资源：能翻的设计系统、能搬走的动效、能复用的提示词。',
-    author: '小鱼',
-    repo: 'https://github.com/laidaidai/resource-island',
+    name: '我的个人站',
+    mark: '知',
+    tagline: '知识库 · 设计系统 · 微动效 · 提示词',
+    description: '我的个人网站：整理的知识库、收集的设计资源与提示词，翻一翻就能用。',
+    author: '知识库主人',
+    repo: '',
     librarySite: 'https://laidaidai.github.io/animal-UI/',
     upstream: 'https://guokaigdg.github.io/animal-island-ui/',
     upstreamRepo: 'https://github.com/guokaigdg/animal-island-ui',
@@ -15,12 +15,12 @@ export const SITE = {
 
 export const NAV = [
     { key: '', label: '首页' },
+    { key: 'posts', label: '知识库' },
     { key: 'designs', label: '设计系统' },
-    { key: 'timeline', label: '时间线' },
     { key: 'motions', label: '微动效' },
     { key: 'prompts', label: '提示词' },
-    { key: 'posts', label: '文章' },
     { key: 'skills', label: '技能库' },
+    { key: 'timeline', label: '时间线' },
     { key: 'about', label: '关于' },
 ];
 

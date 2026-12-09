@@ -19,39 +19,39 @@ const Home: React.FC<{ navigate: (p: string) => void }> = ({ navigate }) => {
             <section className="wrap home-hero">
                 <div className="home-copy">
                     <span className="eyebrow">
-                        <FishIcon size={15} /> 设计岛 · 自留地
+                        <FishIcon size={15} /> 个人网站 · 自留地
                     </span>
                     <h1 className="home-title">
-                        把喜欢的设计，
+                        把学过的东西，
                         <br />
-                        养在<em>同一座岛</em>上。
+                        攒在<em>同一个地方</em>。
                     </h1>
 
                     <div className="home-actions">
-                        <Button size="large" icon={<SparklesIcon size={18} />} onClick={() => navigate('/designs')}>
-                            逛逛设计系统
+                        <Button size="large" icon={<SparklesIcon size={18} />} onClick={() => navigate('/posts')}>
+                            翻翻知识库
                         </Button>
-                        <Button size="large" icon={<ArrowRightIcon size={16} />} onClick={() => navigate('/posts')}>
-                            读点文章
+                        <Button size="large" icon={<ArrowRightIcon size={16} />} onClick={() => navigate('/designs')}>
+                            逛逛设计系统
                         </Button>
                     </div>
 
                     <div className="home-stats">
                         <div className="home-stat">
-                            <b>{STATS.designs}</b>
-                            <span>套设计系统</span>
+                            <b>{POSTS.length}</b>
+                            <span>篇知识笔记</span>
                         </div>
                         <div className="home-stat">
-                            <b>{STATS.screens}</b>
-                            <span>张可预览屏幕</span>
+                            <b>{STATS.designs}</b>
+                            <span>套设计系统</span>
                         </div>
                         <div className="home-stat">
                             <b>{STATS.motions}</b>
                             <span>个微动效</span>
                         </div>
                         <div className="home-stat">
-                            <b>{STATS.prompts + POSTS.length}</b>
-                            <span>条提示词与文章</span>
+                            <b>{STATS.prompts}</b>
+                            <span>条提示词</span>
                         </div>
                     </div>
                 </div>
@@ -226,7 +226,7 @@ const Home: React.FC<{ navigate: (p: string) => void }> = ({ navigate }) => {
 
             {/* ---------------- 文章 ---------------- */}
             <section className="wrap section">
-                <SectionHead title="最近写的" sub="" more="全部文章" onMore={() => navigate('/posts')} />
+                <SectionHead title="知识库" sub="" more="全部笔记" onMore={() => navigate('/posts')} />
                 <div className="home-posts">
                     {POSTS.slice(0, 3).map((p) => (
                         <article className="home-post" key={p.slug} onClick={() => navigate(`/posts/${p.slug}`)}>

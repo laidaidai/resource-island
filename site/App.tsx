@@ -47,7 +47,7 @@ const PAGE_TITLES: Record<string, string> = {
     designs: '设计系统',
     motions: '微动效',
     prompts: '提示词',
-    posts: '文章',
+    posts: '知识库',
     shots: '作品',
     skills: '技能库',
     admin: '后台',
@@ -70,7 +70,7 @@ const App: React.FC = () => {
 
     useEffect(() => {
         const name = PAGE_TITLES[root];
-        document.title = name ? `${name} · ${SITE.name}` : `${SITE.name} · 设计系统 · 微动效 · 提示词`;
+        document.title = name ? `${name} · ${SITE.name}` : `${SITE.name} · 知识库 · 设计系统 · 微动效`;
     }, [root]);
 
     let content: React.ReactNode;
@@ -190,9 +190,11 @@ const App: React.FC = () => {
                         <span>
                             © {new Date().getFullYear()} {SITE.author} · {SITE.name}
                         </span>
-                        <a className="foot-link" href={SITE.repo} target="_blank" rel="noreferrer">
-                            项目地址 ↗
-                        </a>
+                        {SITE.repo && (
+                            <a className="foot-link" href={SITE.repo} target="_blank" rel="noreferrer">
+                                项目地址 ↗
+                            </a>
+                        )}
                     </div>
                 </footer>
             </div>
