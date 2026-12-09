@@ -1,0 +1,305 @@
+/* ============================================================================
+   paper-ink-handdrawn-ui — theme.css
+   纸墨手绘风 · 奶油纸 + 墨线 + 硬影 + 贴纸感     theme-ui-spec / v1.0
+   ----------------------------------------------------------------------------
+   画布：375 逻辑宽（小程序 750rpx 的一半），--u 缩放；桌面可放大不破版
+   变体：data-paper="sky|cream|tomato|rose|sketch|mint|obsidian"
+   语法：纸有纹理、线有抖动、卡有硬影、数字粗黑、彩色只占一成面积
+   ========================================================================== */
+
+/* 1. TOKENS ---------------------------------------------------------------- */
+.pi{
+  /* 纸与墨：默认 sky（晴空苏打） */
+  --pi-bg:#eff6fe;
+  --pi-card:#fcfdff;
+  --pi-primary:#5eb0e8;
+  --pi-ink:#1e3a52;
+  --pi-ink-2:rgba(30,58,82,.62);
+  --pi-hair:rgba(30,58,82,.22);
+  --pi-shadow:rgba(30,58,82,.18);
+  --pi-danger:#e2685a;
+  /* 线与影：单层硬影，永不模糊 */
+  --pi-line:2px solid var(--pi-ink);
+  --pi-hard:calc(3 * var(--u)) calc(4 * var(--u)) 0 var(--pi-ink);
+  --pi-hard-sm:calc(2 * var(--u)) calc(3 * var(--u)) 0 var(--pi-ink);
+  /* 圆角：24–40rpx 四档 + 胶囊 */
+  --pi-r-xs:calc(8 * var(--u));
+  --pi-r-sm:calc(12 * var(--u));
+  --pi-r-md:calc(16 * var(--u));
+  --pi-r-lg:calc(20 * var(--u));
+  --pi-r-pill:999px;
+  /* 字：中文系统黑体，数字 800–900 tabular */
+  --pi-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  --pi-font-num:"SF Pro Display","Helvetica Neue","PingFang SC",sans-serif;
+  --pi-u:1px;
+  --u:var(--pi-u);
+  color:var(--pi-ink);
+  font-family:var(--pi-font);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* 变体：只换 5 个值，构件一行不动 */
+[data-paper=cream]{--pi-bg:#fbf3df;--pi-card:#fffef9;--pi-primary:#ffc94d;--pi-ink:#4b3a2a;--pi-ink-2:rgba(75,58,42,.62);--pi-hair:rgba(75,58,42,.22);--pi-shadow:rgba(75,58,42,.2)}
+[data-paper=tomato]{--pi-bg:#fff4e4;--pi-card:#fffcf5;--pi-primary:#f2603c;--pi-ink:#3d1f18;--pi-ink-2:rgba(61,31,24,.62);--pi-hair:rgba(61,31,24,.22);--pi-shadow:rgba(61,31,24,.2)}
+[data-paper=rose]{--pi-bg:#fff1f3;--pi-card:#fffafb;--pi-primary:#ff9fb6;--pi-ink:#4a2a31;--pi-ink-2:rgba(74,42,49,.62);--pi-hair:rgba(74,42,49,.22);--pi-shadow:rgba(74,42,49,.18)}
+[data-paper=sketch]{--pi-bg:#f5f0e6;--pi-card:#fffdf8;--pi-primary:#7fa3bd;--pi-ink:#3b3832;--pi-ink-2:rgba(59,56,50,.62);--pi-hair:rgba(59,56,50,.22);--pi-shadow:rgba(59,56,50,.18)}
+[data-paper=mint]{--pi-bg:#eaf6f2;--pi-card:#fbfffd;--pi-primary:#6acfb4;--pi-ink:#17403a;--pi-ink-2:rgba(23,64,58,.62);--pi-hair:rgba(23,64,58,.22);--pi-shadow:rgba(23,64,58,.18)}
+[data-paper=obsidian]{--pi-bg:#12100c;--pi-card:#1b1813;--pi-primary:#e7c066;--pi-ink:#f0e2c0;--pi-ink-2:rgba(240,226,192,.6);--pi-hair:rgba(240,226,192,.24);--pi-shadow:rgba(0,0,0,.5);--pi-hard:calc(3 * var(--u)) calc(4 * var(--u)) 0 #000;--pi-hard-sm:calc(2 * var(--u)) calc(3 * var(--u)) 0 #000}
+
+/* 2. 纸面 ------------------------------------------------------------------ */
+.pi-sheet{
+  position:relative;
+  background:var(--pi-bg);
+  color:var(--pi-ink);
+  overflow:hidden;
+}
+/* 纸纤维：一层 turbulence，压在内容下面 */
+.pi-sheet::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.5;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+}
+[data-paper=obsidian] .pi-sheet::before{mix-blend-mode:screen;opacity:.28}
+.pi-sheet > *{position:relative;z-index:1}
+
+/* 手机画布：宽度一变整套等比跟随 */
+.pi-screen{
+  --pi-u:calc(100cqw / 375);
+  --u:var(--pi-u);
+  position:relative;
+  width:100%;
+  aspect-ratio:375 / 812;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  background:var(--pi-bg);
+  color:var(--pi-ink);
+  font-family:var(--pi-font);
+}
+.pi-screen::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.5;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+}
+.pi-screen > *{position:relative;z-index:1}
+.pi-frame{container-type:inline-size;width:100%}
+
+/* 3. 字 -------------------------------------------------------------------- */
+.pi-screen p,.pi-screen h1,.pi-screen h2,.pi-screen h3,.pi-screen ul,.pi-screen li{margin:0}
+.pi-kicker{font-size:calc(11 * var(--u));letter-spacing:.14em;font-weight:700;color:var(--pi-ink-2);text-transform:uppercase}
+.pi-title{font-size:calc(24 * var(--u));font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.pi-h1{font-size:calc(30 * var(--u));font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.pi-body{font-size:calc(14 * var(--u));line-height:1.6;color:var(--pi-ink-2)}
+.pi-small{font-size:calc(12 * var(--u));line-height:1.5;color:var(--pi-ink-2)}
+.pi-num{
+  font-family:var(--pi-font-num);
+  font-variant-numeric:tabular-nums;
+  font-weight:900;
+  letter-spacing:-.04em;
+  line-height:.95;
+}
+/* 手写下划线：一段抖动的墨线 */
+.pi-squiggle{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='8' viewBox='0 0 120 8'%3E%3Cpath d='M1 5.2C14 2.4 28 6.6 42 4.2 56 1.8 70 6.2 84 4.4 98 2.6 110 5.6 119 4' fill='none' stroke='%23343030' stroke-width='2.4' opacity='.55' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:repeat-x;
+  background-position:0 100%;
+  background-size:auto calc(6 * var(--u));
+  padding-bottom:calc(7 * var(--u));
+}
+[data-paper=obsidian] .pi-squiggle{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='8' viewBox='0 0 120 8'%3E%3Cpath d='M1 5.2C14 2.4 28 6.6 42 4.2 56 1.8 70 6.2 84 4.4 98 2.6 110 5.6 119 4' fill='none' stroke='%23f0e2c0' stroke-width='2.4' stroke-linecap='round' opacity='.5'/%3E%3C/svg%3E")}
+.pi-mark{color:var(--pi-ink);background:var(--pi-primary);padding:0 calc(4 * var(--u));border-radius:calc(4 * var(--u))}
+
+/* 4. 卡与贴纸 -------------------------------------------------------------- */
+.pi-card{
+  position:relative;
+  background:var(--pi-card);
+  border:var(--pi-line);
+  /* 四角不等半径 = 手画的边 */
+  border-radius:calc(14 * var(--u)) calc(10 * var(--u)) calc(15 * var(--u)) calc(9 * var(--u)) / calc(10 * var(--u)) calc(15 * var(--u)) calc(9 * var(--u)) calc(14 * var(--u));
+  box-shadow:var(--pi-hard);
+  padding:calc(14 * var(--u));
+}
+.pi-card--flat{box-shadow:none}
+.pi-card--tilt{transform:rotate(-.6deg)}
+.pi-card--tiltR{transform:rotate(.7deg)}
+.pi-card--accent{background:var(--pi-primary)}
+.pi-card--accent .pi-body,.pi-card--accent .pi-small{color:rgba(30,42,52,.72)}
+
+.pi-sticker{
+  display:inline-grid;
+  place-content:center;
+  padding:calc(5 * var(--u)) calc(9 * var(--u));
+  background:var(--pi-primary);
+  border:var(--pi-line);
+  border-radius:var(--pi-r-pill);
+  box-shadow:var(--pi-hard-sm);
+  font-size:calc(11 * var(--u));
+  font-weight:800;
+  transform:rotate(-4deg);
+  white-space:nowrap;
+}
+.pi-tag{
+  display:inline-block;
+  padding:calc(3 * var(--u)) calc(8 * var(--u));
+  border:var(--pi-line);
+  border-radius:var(--pi-r-pill);
+  font-size:calc(11 * var(--u));
+  font-weight:700;
+  color:var(--pi-ink);
+  background:transparent;
+}
+.pi-tag--on{background:var(--pi-primary)}
+
+/* 5. 控件 ------------------------------------------------------------------ */
+.pi-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:calc(6 * var(--u));
+  height:calc(44 * var(--u));
+  padding:0 calc(18 * var(--u));
+  background:var(--pi-primary);
+  border:var(--pi-line);
+  border-radius:var(--pi-r-sm);
+  box-shadow:var(--pi-hard);
+  color:var(--pi-ink);
+  font-family:inherit;
+  font-size:calc(15 * var(--u));
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.pi-btn:active{transform:translate(calc(3 * var(--u)),calc(4 * var(--u)));box-shadow:0 0 0 var(--pi-ink)}
+.pi-btn--ghost{background:var(--pi-card)}
+.pi-btn--danger{background:var(--pi-card);color:var(--pi-danger);border-color:var(--pi-danger);box-shadow:calc(3 * var(--u)) calc(4 * var(--u)) 0 var(--pi-danger)}
+.pi-btn--block{display:flex;width:100%}
+.pi-btn--sm{height:calc(34 * var(--u));font-size:calc(13 * var(--u));padding:0 calc(12 * var(--u))}
+
+/* 进度：墨线框 + 硬影，填充是一笔画过去的色块 */
+.pi-progress{
+  display:block;
+  height:calc(16 * var(--u));
+  background:var(--pi-card);
+  border:var(--pi-line);
+  border-radius:var(--pi-r-pill);
+  box-shadow:var(--pi-hard-sm);
+  overflow:hidden;
+}
+.pi-progress > i{
+  display:block;
+  height:100%;
+  margin:calc(2 * var(--u));
+  width:calc(var(--v,40%) - 4 * var(--u));
+  min-width:calc(10 * var(--u));
+  background:var(--pi-primary);
+  border-radius:var(--pi-r-pill);
+}
+
+/* 打卡格：一格一天，填满就是画了个勾 */
+.pi-dots{display:grid;grid-template-columns:repeat(7,1fr);gap:calc(6 * var(--u))}
+.pi-dots i{
+  display:grid;
+  place-content:center;
+  aspect-ratio:1;
+  border:var(--pi-line);
+  border-radius:calc(6 * var(--u)) calc(4 * var(--u)) calc(7 * var(--u)) calc(5 * var(--u));
+  background:var(--pi-card);
+  font-size:calc(10 * var(--u));
+  font-weight:800;
+  font-style:normal;
+  color:var(--pi-ink-2);
+}
+.pi-dots i.on{background:var(--pi-primary);color:var(--pi-ink);box-shadow:var(--pi-hard-sm)}
+.pi-dots i.today{border-color:var(--pi-primary);color:var(--pi-ink)}
+
+/* 环形进度：手绘感的圆环，圆头 */
+.pi-ring{position:relative;display:grid;place-items:center}
+.pi-ring svg{width:100%;height:auto;overflow:visible}
+.pi-ring .track{fill:none;stroke:var(--pi-hair);stroke-width:10;stroke-linecap:round}
+.pi-ring .bar{fill:none;stroke:var(--pi-primary);stroke-width:10;stroke-linecap:round;stroke-dasharray:var(--dash,180) 999;transform:rotate(-94deg);transform-origin:50% 50%}
+.pi-ring .center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:0}
+
+/* 列表行：一条手画的分隔线 */
+.pi-list{display:flex;flex-direction:column}
+.pi-row{
+  display:flex;
+  align-items:center;
+  gap:calc(10 * var(--u));
+  padding:calc(12 * var(--u)) 0;
+}
+.pi-row + .pi-row{
+  border-top:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='4' viewBox='0 0 200 4'%3E%3Cpath d='M0 2C24 1 48 3 72 1.8 96 .6 120 3 144 1.9 168 .8 190 2.6 200 2' fill='none' stroke='%23222' stroke-width='1.2' opacity='.28' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:repeat-x;
+  background-position:0 0;
+  background-size:calc(150 * var(--u)) calc(4 * var(--u));
+}
+.pi-row .pi-row-main{flex:1;min-width:0}
+.pi-row .pi-row-title{font-size:calc(14 * var(--u));font-weight:700}
+.pi-row .pi-row-sub{font-size:calc(11 * var(--u));color:var(--pi-ink-2);margin-top:calc(2 * var(--u))}
+.pi-row .pi-row-value{font-family:var(--pi-font-num);font-variant-numeric:tabular-nums;font-weight:800;font-size:calc(16 * var(--u))}
+
+/* 图标块 */
+.pi-icon{
+  display:grid;
+  place-items:center;
+  width:calc(34 * var(--u));
+  height:calc(34 * var(--u));
+  border:var(--pi-line);
+  border-radius:calc(10 * var(--u)) calc(7 * var(--u)) calc(11 * var(--u)) calc(8 * var(--u));
+  background:var(--pi-primary);
+  box-shadow:var(--pi-hard-sm);
+  font-size:calc(16 * var(--u));
+}
+.pi-icon svg{width:60%;height:60%;stroke:var(--pi-ink);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* 6. 页面骨架件 ------------------------------------------------------------ */
+.pi-statusbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:calc(10 * var(--u)) calc(18 * var(--u)) 0;
+  font-size:calc(11 * var(--u));
+  font-weight:700;
+  color:var(--pi-ink-2);
+}
+.pi-navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:calc(10 * var(--u));
+  padding:calc(14 * var(--u)) calc(18 * var(--u)) calc(8 * var(--u));
+}
+.pi-bodyarea{flex:1;min-height:0;padding:calc(4 * var(--u)) calc(18 * var(--u)) calc(12 * var(--u));display:flex;flex-direction:column;gap:calc(12 * var(--u));overflow:hidden}
+.pi-tabbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  margin:0 calc(12 * var(--u)) calc(10 * var(--u));
+  padding:calc(8 * var(--u)) 0;
+  background:var(--pi-card);
+  border:var(--pi-line);
+  border-radius:var(--pi-r-md);
+  box-shadow:var(--pi-hard-sm);
+}
+.pi-tab{display:flex;flex-direction:column;align-items:center;gap:calc(2 * var(--u));font-size:calc(9 * var(--u));font-weight:700;color:var(--pi-ink-2)}
+.pi-tab.on{color:var(--pi-ink)}
+.pi-tab i{display:block;width:calc(16 * var(--u));height:calc(16 * var(--u));border:var(--pi-line);border-radius:calc(5 * var(--u))}
+
+/* 7. 桌面展示外壳 ---------------------------------------------------------- */
+.pi-page{background:#e7e1d4;color:#3b3832;font-family:var(--pi-font);padding:0 0 64px}
+.pi-page .pi-screen{box-shadow:0 18px 40px -18px rgba(59,56,50,.45)}
+
+@media (prefers-reduced-motion:reduce){
+  .pi-btn{transition:none}
+}

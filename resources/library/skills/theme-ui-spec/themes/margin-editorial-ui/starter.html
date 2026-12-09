@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>映间 MARGIN · 编辑式玻璃 — margin-editorial-ui</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+/* 演示页外壳，不属于主题本体 */
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#f5f4f1}
+.mg-num-cover{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:calc(22 * var(--mg-u))}
+.mg-num-cover b{font-family:var(--mg-serif);font-weight:400;font-size:calc(120 * var(--mg-u));line-height:.8;color:var(--mg-ink);opacity:.10;letter-spacing:-.04em}
+.mg-cover--still .mg-num-cover b{color:#fff;opacity:.20}
+.mg-cover--still .mg-num-cover span{color:rgba(255,255,255,.6)}
+.mg-num-cover span{font-family:var(--mg-mono);font-size:calc(10 * var(--mg-u));letter-spacing:.2em;color:var(--mg-ink-3);padding-bottom:calc(10 * var(--mg-u))}
+</style>
+</head>
+<body>
+
+<div class="mg-wrap">
+<div class="mg" data-mg="light" data-mg-glass="soft">
+
+  <!-- 报头 -->
+  <header class="mg-masthead">
+    <div class="mg-brand">MARGIN<span>映间</span></div>
+    <nav class="mg-nav">
+      <a href="#" class="on">首页</a>
+      <a href="#">关注</a>
+      <a href="#">放映</a>
+      <a href="#">专栏</a>
+    </nav>
+    <div class="mg-search"><i></i>搜索片名、作者、台词</div>
+    <div class="mg-avatar">鱼</div>
+  </header>
+
+  <!-- 头条 -->
+  <section class="mg-section" style="padding-top:calc(40 * var(--mg-u))">
+    <div class="mg-page mg-hero">
+
+      <article class="mg-rise">
+        <div class="mg-cover mg-cover--16x9 mg-cover--still">
+          <div class="mg-num-cover"><b>01</b><span>FEATURE / 24 MIN</span></div>
+        </div>
+        <p class="mg-eyebrow mg-eyebrow--accent" style="margin-top:calc(24 * var(--mg-u))">放映 · 长片</p>
+        <h1 class="mg-h1 mg-lead-title">城市在凌晨四点<br>换了一次呼吸</h1>
+        <p class="mg-dek">一部关于夜班的人、末班地铁和便利店灯光的短片。没有解说，只有声音在走廊里来回撞。</p>
+        <div class="mg-byline">
+          <span class="dot"></span>
+          <b>周野</b>
+          <span class="mg-mono">2026.12.06 · 8 分钟阅读</span>
+        </div>
+      </article>
+
+      <aside class="mg-rail mg-rise">
+        <div class="mg-rail-head">
+          <span class="mg-eyebrow">今日 · 12.06</span>
+          <span class="mg-mono">05 条</span>
+        </div>
+
+        <a class="mg-rail-item" href="#">
+          <span class="n">01</span>
+          <div><h4>把一条街拍成一个人的一天</h4><p>李沧东的固定机位为什么让人不安</p></div>
+        </a>
+        <a class="mg-rail-item" href="#">
+          <span class="n">02</span>
+          <div><h4>声音先到，画面才敢出现</h4><p>与声音指导聊了四十分钟的雨</p></div>
+        </a>
+        <a class="mg-rail-item" href="#">
+          <span class="n">03</span>
+          <div><h4>胶片并没有更浪漫</h4><p>它只是更难反悔</p></div>
+        </a>
+        <a class="mg-rail-item" href="#">
+          <span class="n">04</span>
+          <div><h4>一座县城的三个电影院</h4><p>最后一个放的是修复版《英雄本色》</p></div>
+        </a>
+
+        <div class="mg-ruler">
+          <i class="mid"></i><i></i><i></i><i></i><i class="mid"></i><i></i><i></i><i></i><i></i><i class="mid"></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="mid"></i><i></i><i></i><i></i><i></i><i class="mid"></i><i></i><i></i><i></i><i></i><i></i><i class="mid"></i><i></i><i></i><i></i><i></i><i class="mid"></i><i></i><i></i><i></i>
+        </div>
+        <span class="mg-mono" style="letter-spacing:.16em">阅览位置 · 12 / 36</span>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- 玻璃工作台 -->
+  <section class="mg-section" style="padding-top:calc(20 * var(--mg-u))">
+    <div class="mg-page">
+      <div class="mg-feed-head" style="margin-bottom:calc(24 * var(--mg-u))">
+        <div>
+          <p class="mg-eyebrow">工作台 · 这一周</p>
+          <h2 class="mg-h2" style="margin-top:calc(12 * var(--mg-u))">看得见自己在做什么</h2>
+        </div>
+        <span class="mg-mono">GLASS / SOFT · 20PX</span>
+      </div>
+
+      <div class="mg-glass-stage" style="padding:calc(28 * var(--mg-u))">
+        <div style="display:grid;grid-template-columns:1.25fr .75fr 1fr;gap:calc(20 * var(--mg-u))">
+
+          <div class="mg-glass">
+            <div class="mg-panel-head">
+              <span class="mg-panel-title">足迹</span>
+              <span class="mg-mono">近 20 周 · 342 次</span>
+            </div>
+            <div class="mg-heat">
+              <i data-l="2"></i><i data-l="1"></i><i data-l="0"></i><i data-l="3"></i><i data-l="2"></i><i data-l="4"></i><i data-l="1"></i>
+              <i data-l="1"></i><i data-l="3"></i><i data-l="2"></i><i data-l="0"></i><i data-l="4"></i><i data-l="3"></i><i data-l="2"></i>
+              <i data-l="3"></i><i data-l="2"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><i data-l="1"></i>
+              <i data-l="0"></i><i data-l="2"></i><i data-l="4"></i><i data-l="3"></i><i data-l="2"></i><i data-l="1"></i><i data-l="3"></i>
+              <i data-l="2"></i><i data-l="4"></i><i data-l="3"></i><i data-l="1"></i><i data-l="2"></i><i data-l="4"></i><i data-l="2"></i>
+              <i data-l="3"></i><i data-l="2"></i><i data-l="1"></i><i data-l="4"></i><i data-l="3"></i><i data-l="2"></i><i data-l="1"></i>
+              <i data-l="1"></i><i data-l="3"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><i data-l="2"></i><i data-l="0"></i>
+              <i data-l="4"></i><i data-l="2"></i><i data-l="3"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i>
+              <i data-l="2"></i><i data-l="1"></i><i data-l="4"></i><i data-l="3"></i><i data-l="2"></i><i data-l="1"></i><i data-l="2"></i>
+              <i data-l="3"></i><i data-l="4"></i><i data-l="2"></i><i data-l="1"></i><i data-l="3"></i><i data-l="4"></i><i data-l="1"></i>
+              <i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><i data-l="2"></i><i data-l="1"></i><i data-l="3"></i>
+              <i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><i data-l="2"></i><i data-l="1"></i><i data-l="2"></i><i data-l="4"></i>
+              <i data-l="4"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><i data-l="2"></i><i data-l="1"></i>
+              <i data-l="2"></i><i data-l="4"></i><i data-l="3"></i><i data-l="2"></i><i data-l="1"></i><i data-l="3"></i><i data-l="4"></i>
+              <i data-l="3"></i><i data-l="2"></i><i data-l="1"></i><i data-l="4"></i><i data-l="3"></i><i data-l="2"></i><i data-l="1"></i>
+              <i data-l="1"></i><i data-l="3"></i><i data-l="2"></i><i data-l="4"></i><i data-l="2"></i><i data-l="3"></i><i data-l="2"></i>
+              <i data-l="4"></i><i data-l="2"></i><i data-l="3"></i><i data-l="1"></i><i data-l="2"></i><i data-l="1"></i><i data-l="3"></i>
+              <i data-l="2"></i><i data-l="1"></i><i data-l="4"></i><i data-l="3"></i><i data-l="2"></i><i data-l="4"></i><i data-l="1"></i>
+              <i data-l="3"></i><i data-l="4"></i><i data-l="2"></i><i data-l="3"></i><i data-l="1"></i><i data-l="2"></i><i data-l="4"></i>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:calc(18 * var(--mg-u))">
+              <span class="mg-mono">少</span>
+              <div style="display:flex;gap:calc(4 * var(--mg-u))">
+                <i style="width:calc(11 * var(--mg-u));height:calc(11 * var(--mg-u));border-radius:calc(3 * var(--mg-u));background:var(--mg-well)"></i>
+                <i style="width:calc(11 * var(--mg-u));height:calc(11 * var(--mg-u));border-radius:calc(3 * var(--mg-u));background:rgba(0,174,236,.22)"></i>
+                <i style="width:calc(11 * var(--mg-u));height:calc(11 * var(--mg-u));border-radius:calc(3 * var(--mg-u));background:rgba(0,174,236,.45)"></i>
+                <i style="width:calc(11 * var(--mg-u));height:calc(11 * var(--mg-u));border-radius:calc(3 * var(--mg-u));background:rgba(0,174,236,.72)"></i>
+                <i style="width:calc(11 * var(--mg-u));height:calc(11 * var(--mg-u));border-radius:calc(3 * var(--mg-u));background:var(--mg-accent)"></i>
+              </div>
+              <span class="mg-mono">多</span>
+            </div>
+          </div>
+
+          <div class="mg-glass" style="display:flex;flex-direction:column">
+            <div class="mg-panel-head">
+              <span class="mg-panel-title">天气</span>
+              <span class="mg-mono">赣州 · 04:00</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:calc(18 * var(--mg-u))">
+              <div class="mg-weather">
+                <i></i><i></i><i></i><i></i><i></i><i class="warm"></i><i class="warm"></i>
+                <i></i><i></i><i></i><i></i><i class="warm"></i><i class="warm"></i><i class="warm"></i>
+                <i></i><i></i><i></i><i></i><i></i><i class="warm"></i><i></i>
+                <i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+                <i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+                <i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+                <i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+              </div>
+              <div>
+                <div class="mg-stat"><b>14°</b><span>多云</span></div>
+                <p class="mg-mono" style="margin:calc(6 * var(--mg-u)) 0 0">体感 12° · 湿度 71%</p>
+              </div>
+            </div>
+            <p class="mg-small" style="margin-top:auto">点阵天气每 166ms 换一帧，白天有 11 种状态；这里取的是凌晨四点那一帧。</p>
+          </div>
+
+          <div class="mg-glass" style="display:flex;flex-direction:column;gap:calc(18 * var(--mg-u))">
+            <div class="mg-panel-head" style="margin:0">
+              <span class="mg-panel-title">本周</span>
+              <span class="mg-mono">W49</span>
+            </div>
+            <div class="mg-stat"><b>18</b><span>篇收藏</span></div>
+            <div class="mg-stat"><b>4.2</b><span>小时阅读</span></div>
+            <div class="mg-stat"><b>07</b><span>条批注</span></div>
+            <p class="mg-mono" style="margin-top:auto">比上周 + 1.3h</p>
+          </div>
+
+        </div>
+      </div>
+      <p class="mg-small" style="margin-top:calc(16 * var(--mg-u))">玻璃只在浮层：面板压在一块柔光底图上，底图走了 20px 磨砂；`data-mg-glass` 可切 soft / liquid / flat。</p>
+    </div>
+  </section>
+
+  <!-- 裸卡信息流 -->
+  <section class="mg-section" style="padding-top:calc(30 * var(--mg-u))">
+    <div class="mg-page">
+      <div class="mg-feed-head">
+        <div>
+          <p class="mg-eyebrow">专栏 · 最新</p>
+          <h2 class="mg-h2" style="margin-top:calc(12 * var(--mg-u))">没有卡片的信息流</h2>
+        </div>
+        <a href="#" style="text-decoration:none;color:var(--mg-accent-text)" class="mg-mono">全部 128 篇 →</a>
+      </div>
+
+      <div class="mg-feed">
+        <a class="mg-bare mg-rise" href="#">
+          <div class="mg-cover mg-cover--4x3 mg-cover--still"><div class="mg-num-cover"><b>02</b><span>ESSAY</span></div></div>
+          <h3 class="mg-h3">关于「看得下去」这件事</h3>
+          <p>节奏不是快慢，是让观众知道自己什么时候可以呼吸。</p>
+          <p class="mg-mono">影评 · 6 分钟</p>
+        </a>
+
+        <a class="mg-bare mg-rise" href="#">
+          <div class="mg-cover mg-cover--4x3 mg-cover--still" style="background:radial-gradient(60% 50% at 30% 25%,rgba(0,174,236,.5),transparent 65%),radial-gradient(50% 40% at 80% 80%,rgba(120,90,255,.4),transparent 68%),linear-gradient(165deg,#1b2126,#0d1013 70%)"><div class="mg-num-cover"><b>03</b><span>INTERVIEW</span></div></div>
+          <h3 class="mg-h3">她说她只拍下午四点的光</h3>
+          <p>一次关于等待的访谈，聊到摄像机电池耗尽。</p>
+          <p class="mg-mono">访谈 · 11 分钟</p>
+        </a>
+
+        <a class="mg-bare mg-rise" href="#">
+          <div class="mg-cover mg-cover--4x3 mg-cover--still" style="background:radial-gradient(60% 50% at 25% 20%,rgba(255,164,64,.55),transparent 66%),radial-gradient(55% 45% at 82% 76%,rgba(255,90,60,.32),transparent 68%),linear-gradient(165deg,#221c18,#100d0b 70%)"><div class="mg-num-cover"><b>04</b><span>NOTE</span></div></div>
+          <h3 class="mg-h3">县城影院的最后一场</h3>
+          <p>散场以后，放映员把椅子一张张翻上去，像在收一封信。</p>
+          <p class="mg-mono">随笔 · 4 分钟</p>
+        </a>
+
+        <a class="mg-bare mg-rise" href="#">
+          <div class="mg-cover mg-cover--4x3 mg-cover--blank" style="background:radial-gradient(70% 60% at 25% 20%,rgba(255,120,180,.42),transparent 66%),radial-gradient(60% 50% at 85% 80%,rgba(255,196,84,.34),transparent 70%),linear-gradient(150deg,#fff7f9,#fdeff3)"><div class="mg-num-cover"><b>05</b><span>LIST</span></div></div>
+          <h3 class="mg-h3">七个不用台词的开场</h3>
+          <p>从一声关门开始，到一辆车停在画面外面。</p>
+          <p class="mg-mono">片单 · 9 分钟</p>
+        </a>
+
+        <a class="mg-bare mg-rise" href="#">
+          <div class="mg-cover mg-cover--4x3 mg-cover--still" style="background:radial-gradient(60% 50% at 70% 25%,rgba(0,174,236,.42),transparent 66%),radial-gradient(50% 45% at 20% 80%,rgba(255,196,84,.3),transparent 68%),linear-gradient(165deg,#181d21,#0b0e10 70%)"><div class="mg-num-cover"><b>06</b><span>CRAFT</span></div></div>
+          <h3 class="mg-h3">把字幕当成一种排版</h3>
+          <p>字号、行距、出现时机，都是叙事的一部分。</p>
+          <p class="mg-mono">手艺 · 7 分钟</p>
+        </a>
+
+        <a class="mg-bare mg-rise" href="#">
+          <div class="mg-cover mg-cover--4x3 mg-cover--blank" style="background:radial-gradient(70% 60% at 70% 15%,rgba(0,174,236,.30),transparent 66%),radial-gradient(60% 55% at 20% 85%,rgba(255,196,84,.40),transparent 70%),linear-gradient(150deg,#f7fbff,#fdf7e9)"><div class="mg-num-cover"><b>07</b><span>ARCHIVE</span></div></div>
+          <h3 class="mg-h3">1994 年的一卷废片</h3>
+          <p>洗出来全是雾，但有人认出了自己的窗户。</p>
+          <p class="mg-mono">档案 · 5 分钟</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 夜读（深色） -->
+  <section class="mg-section mg-dark" style="padding:calc(80 * var(--mg-u)) calc(72 * var(--mg-u))">
+    <div class="mg-page mg-night">
+      <div>
+        <p class="mg-eyebrow">夜读 · 22:00 后</p>
+        <h2 class="mg-h2" style="margin-top:calc(16 * var(--mg-u))">灯关了，字还在</h2>
+        <p class="mg-body" style="margin-top:calc(18 * var(--mg-u));max-width:30em">同一套构件换七个值：画布从暖纸变深炭，玻璃从白雾变黑雾，强调色换成可读的亮蓝 <span class="mg-mono">#4DD4FF</span>。没有第二种版式。</p>
+        <button class="mg-toggle" style="margin-top:calc(24 * var(--mg-u))"><span></span>NIGHT · ON</button>
+      </div>
+      <div class="mg-glass-stage">
+        <div class="mg-glass">
+          <div class="mg-panel-head">
+            <span class="mg-panel-title">正在读</span>
+            <span class="mg-mono">42%</span>
+          </div>
+          <h3 class="mg-h3" style="color:var(--mg-ink)">声音先到，画面才敢出现</h3>
+          <p class="mg-small" style="margin-top:calc(10 * var(--mg-u))">与声音指导聊了四十分钟的雨。</p>
+          <div class="mg-ruler" style="margin-top:calc(20 * var(--mg-u))">
+            <i class="mid"></i><i></i><i></i><i></i><i class="mid"></i><i></i><i></i><i></i><i class="on"></i><i></i><i class="mid"></i><i></i><i></i><i></i><i></i><i class="mid"></i><i></i><i></i><i></i><i></i><i class="mid"></i><i></i><i></i><i></i><i></i><i class="mid"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mg-footer">
+    <div>
+      <div class="mg-brand" style="font-size:calc(20 * var(--mg-u))">MARGIN<span>映间</span></div>
+      <p class="mg-small" style="margin-top:calc(12 * var(--mg-u));max-width:22em">一个把留白当版面的内容站点。主题：margin-editorial-ui。</p>
+    </div>
+    <div><h5>栏目</h5><a href="#">放映</a><a href="#">影评</a><a href="#">访谈</a></div>
+    <div><h5>关于</h5><a href="#">编辑方针</a><a href="#">投稿</a><a href="#">联系</a></div>
+    <div><h5>主题</h5><a href="#">Tokens</a><a href="#">组件</a><a href="#">规范</a></div>
+  </footer>
+
+</div>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.1});
+document.querySelectorAll('.mg-rise').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

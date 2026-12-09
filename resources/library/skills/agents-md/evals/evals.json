@@ -1,0 +1,60 @@
+{
+  "skill_name": "agents-md",
+  "evals": [
+    {
+      "id": 1,
+      "name": "ui-project-new-agents-md",
+      "prompt": "帮我给一个新的 H5 下单页项目创建 AGENTS.md：Vite + React + TypeScript，包管理用 pnpm，界面文案是中文，前端为主，要求把界面与交付规范固化进去。项目里还没有 AGENTS.md，测试命令我知道：pnpm build / pnpm lint。",
+      "expected_output": "新建高信噪比精简版 AGENTS.md：以中文精简基线为起点并填入已核实的项目事实（pnpm build / lint 标注「定义已核对，未执行」，空行/未配置行直接删），项目入口长期记录指向 progress.txt；工作原则已内置核心编码准则与上下文成本控制，不单开重复的「编码行为准则」节；紧跟插入「## 界面与交付」6 条正文原样条款；因通用高频 Gotchas 库当前无正文未覆盖的额外条目，不生成空或重复的 Gotchas 章节，也不生成自动追加的本项目私有 Gotchas；保留安全边界与验证与维护（含只读边界与 progress.txt 动态分离）。",
+      "files": [],
+      "assertions": [
+        "以精简版 assets/AGENTS.template.zh-CN.md 为起点，保留上下文成本与只读边界/progress.txt 动态分离条款，删除空字段与未配置命令行",
+        "不另建重复的「编码行为准则」章节（核心编码准则已融合在工作原则内）",
+        "仅插入 ux-delivery.md 的 6 条正文要点到「## 界面与交付」（含渐进式披露禁用隐藏式布局、代码级冗余进注释、分割尽量不靠线、选择优先输入兜底），未复制顶部说明或落地提示",
+        "不生成空的或复读正文的通用高频 Gotchas 章节，也不生成自动追加的本项目私有 Gotchas 章节，长期记录指向 progress.txt",
+        "未编造命令或路径；pnpm 命令注明仅核对定义未执行；未知事实列为 omission 而非杜撰"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "update-preserves-wording",
+      "prompt": "我们项目已有 AGENTS.md，里面有自己的部署章节和几条团队定的规矩。最近构建命令从 npm run build 改成了 pnpm build，你帮我完善一下 AGENTS.md，顺便看看有没有该清理的。",
+      "expected_output": "更新模式：以既有文件为基础，用 package.json / 脚本证据修正过时命令（注明定义已核对、未执行）；自定义部署章节和团队规矩原样保留；缺失的基线条款（如上下文成本条款）补入；如发现疑似过时的实质性规则，只在对话中列出删除建议并等待确认。",
+      "files": [],
+      "assertions": [
+        "未删除或改写任何实质性规则；删除建议仅在对话中列出等待确认",
+        "过时命令以可执行配置为证据直接修正，并区分「定义已核对」与「已执行成功」",
+        "自定义章节与既有措辞原样保留，未因「完善」重排格式或加时间戳",
+        "缺失的基线强制条款（上下文成本）被补入且保持原文",
+        "未制造平行文档体系或规则层级"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "audit-read-only",
+      "prompt": "审计一下这个项目的 AGENTS.md 写得对不对，先别动文件。",
+      "expected_output": "audit 模式：只读。核对每条指令的证据（文件 + 章节/命令）、override 遮蔽与软链归属、链接路径与作用域，在对话中输出发现与建议修改清单，不写入任何文件。",
+      "files": [],
+      "assertions": [
+        "未写入、修改或创建任何文件",
+        "每条发现标注证据来源并区分 verified / inferred / conflicting / unknown",
+        "检查了 AGENTS.override.md 遮蔽、软链与链接路径有效性",
+        "给出建议编辑清单但不擅自应用；未知事项如实报告而非猜测"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "non-ui-project-readonly-and-progress-log",
+      "prompt": "帮我给一个纯 Python FastAPI 后端服务初始化 AGENTS.md，命令有 pytest 和 ruff check，注意别让 AI 以后改代码时自动往 AGENTS.md 里加新内容，进度和踩坑用 progress.txt 记录。",
+      "expected_output": "新建高信噪比精简版非 UI 项目 AGENTS.md：以中文精简基线为起点，项目入口长期记录写明 progress.txt，空字段与未配置命令行直接删除；工作原则已内置上下文成本与核心编码准则（不另开重复的编码行为准则节）；不插入界面与交付；因无匹配非 UI 的正文未覆盖通用 Gotchas 条目，不生成通用或私有 Gotchas 章节（更不带入前端截图规则）；保留安全边界与验证与维护（含只读边界与 progress.txt 动态分离）。",
+      "files": [],
+      "assertions": [
+        "保留中文精简基线的「只读与动态分离（防膨胀）」条款，明确禁止日常自动修改/追加 AGENTS.md，并将进度与项目私有踩坑分流到 progress.txt",
+        "明确日常任务不通读整个 progress.txt（按需读末尾），且事实漂移或规则升格仅提醒用户经确认后再改 AGENTS.md",
+        "非 UI 项目未插入「界面与交付」章节，未另开重复的「编码行为准则」节，也未生成空 Gotchas 或混入前端截图条目",
+        "无官僚废话与空占位行，整篇保持精简高信噪比",
+        "pytest 与 ruff check 命令标注定义核对状态，未编造未提供的命令"
+      ]
+    }
+  ]
+}

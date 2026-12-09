@@ -137,6 +137,8 @@ export const SHOTS: ShotItem[] = [
 
 export const SKILLS: SkillItem[] = [
     { id: "animal-island-ui-style", name: "animal-island-ui-style", desc: "Build React UIs in the animal-island-ui style — an a cozy island-style UI-inspired component library (warm earth tones, pill shapes, 3D game-button depth, soft motion). Use when (1) building pages or ", md: "library/skills/animal-island-ui-style/SKILL.md", demo: null, from: "upstream" },
+    { id: "agents-md", name: "agents-md", desc: "Initialize or enrich AGENTS.md by reusing the bundled English or Chinese baseline, discovering project facts, and asking about unresolved decisions and preferences.", md: "library/skills/agents-md/SKILL.md", demo: null, from: "mine" },
+    { id: "theme-ui-spec", name: "theme-ui-spec", desc: "Manage UI themes, CSS design tokens, and frontend style/interaction specifications — theme selection, token export, and Progressive Disclosure layout standards.", md: "library/skills/theme-ui-spec/SKILL.md", demo: null, from: "mine" },
 ];
 
 export const STATS = {
@@ -145,5 +147,5 @@ export const STATS = {
     motions: 8,
     prompts: 8,
     shots: 20,
-    skills: 1,
+    skills: 3,
 };

@@ -45,3 +45,47 @@ curl -fsSL --http1.1 -o out.zip URL  # 下载（HTTP/1.1 兜底）
 ```
 
 > **提示**：`curl` 报 `HTTP/2 framing layer` 错误时，加 `--http1.1` 基本都能解决。
+
+## 文本处理
+
+```bash
+grep -rn "关键词" . --include="*.md"  # 只在 md 文件里搜
+sed -i '' 's/旧/新/g' file.txt        # macOS 原地替换（Linux 去掉两个单引号）
+awk '{print $1}' file.txt             # 取第一列
+tail -f log.txt                       # 实时追日志，Ctrl+C 退出
+```
+
+> **坑点**：macOS 自带 `sed` 的 `-i` 后面必须跟 `''`，写成 `sed -i 's/a/b/'` 会报错；GNU sed（Linux）正相反。想跨平台统一写法，可以用 `perl -pi -e 's/a/b/' file.txt`。
+
+## 压缩与解压
+
+```bash
+tar -czf out.tar.gz dir/     # 打包并 gzip 压缩
+tar -xzf out.tar.gz          # 解压到当前目录
+zip -r out.zip dir/          # 打 zip 包
+unzip out.zip -d target/     # 解压到指定目录
+```
+
+## 磁盘与进程
+
+```bash
+du -sh * | sort -h    # 看当前目录各项大小，从大到小
+df -h                 # 各分区剩余空间
+ps aux | grep node    # 找某个进程
+```
+
+## 权限与可执行
+
+```bash
+chmod +x script.sh    # 给脚本加执行权限
+ls -l file            # 看权限详情
+```
+
+## 命令复用
+
+```bash
+!!                    # 重跑上一条命令
+sudo !!               # 上一条命令加 sudo 重跑
+history | grep git    # 翻历史里带 git 的命令
+Ctrl + R              # 交互式搜索历史命令
+```

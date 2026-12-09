@@ -1,0 +1,307 @@
+/* ============================================================================
+   screenbench-tech-ui — theme.css
+   极客玻璃风 · 冷灰舞台 + 玻璃胶囊 + 墨色机身 + 金        theme-ui-spec / v1.0
+   ----------------------------------------------------------------------------
+   画布：1440 × 900，--sb-u = 100cqw / 1440（等比缩放）
+   变体：data-sb="light|dark"
+   语法：舞台是冷的、机身是黑的、光是金的；玻璃只做「浮起来的那一层」
+   ========================================================================== */
+
+/* 1. TOKENS ---------------------------------------------------------------- */
+.sb{
+  --sb-stage:#f5f5f7;
+  --sb-card:#ffffff;
+  --sb-dark:#0b0b0e;
+  --sb-ink:#1d1d1f;
+  --sb-muted:#6e6e73;
+  --sb-gold:#a68206;
+  --sb-gold-bright:#e4c441;
+  --sb-line:rgba(0,0,0,.08);
+  --sb-fill:rgba(0,0,0,.04);
+
+  /* 玻璃：只给浮层 */
+  --sb-glass:rgba(255,255,255,.66);
+  --sb-glass-strong:rgba(255,255,255,.82);
+  --sb-glass-filter:blur(20px) saturate(180%);
+  --sb-sh-glass:0 12px 32px -12px rgba(0,0,0,.12);
+
+  /* 圆角与影 */
+  --sb-r-xs:calc(8 * var(--sb-u));
+  --sb-r-sm:calc(12 * var(--sb-u));
+  --sb-r-md:calc(18 * var(--sb-u));
+  --sb-r-lg:calc(26 * var(--sb-u));
+  --sb-r-xl:calc(36 * var(--sb-u));
+  --sb-sh-sm:0 calc(2 * var(--sb-u)) calc(8 * var(--sb-u)) calc(-2 * var(--sb-u)) rgba(0,0,0,.08);
+  --sb-sh-md:0 calc(18 * var(--sb-u)) calc(44 * var(--sb-u)) calc(-16 * var(--sb-u)) rgba(0,0,0,.16);
+
+  /* 字 */
+  --sb-display:"Archivo","Archivo Expanded","Helvetica Neue",Arial,"PingFang SC",sans-serif;
+  --sb-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+  --sb-mono:"DM Mono","SF Mono",ui-monospace,Menlo,monospace;
+
+  --sb-u:1px;
+  --u:var(--sb-u);
+  background:var(--sb-stage);
+  color:var(--sb-ink);
+  font-family:var(--sb-sans);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* 深色舞台：机身换冷黑，金提亮 */
+.sb[data-sb=dark],.sb-dark{
+  --sb-stage:#0b0b0e;
+  --sb-card:#15151a;
+  --sb-ink:#f5f5f7;
+  --sb-muted:#a1a1a6;
+  --sb-gold:#e4c441;
+  --sb-line:rgba(255,255,255,.10);
+  --sb-fill:rgba(255,255,255,.06);
+  --sb-glass:rgba(28,28,32,.58);
+  --sb-glass-strong:rgba(32,32,38,.78);
+  --sb-sh-glass:0 12px 32px -12px rgba(0,0,0,.6);
+  --sb-sh-sm:0 2px 8px -2px rgba(0,0,0,.5);
+  --sb-sh-md:0 18px 44px -16px rgba(0,0,0,.7);
+  background:var(--sb-stage);
+  color:var(--sb-ink);
+}
+
+/* 2. 舞台 ------------------------------------------------------------------ */
+.sb-wrap{container-type:inline-size}
+.sb{--sb-u:calc(100cqw / 1440)}
+.sb-section{position:relative;padding:calc(96 * var(--sb-u)) calc(80 * var(--sb-u))}
+.sb-section--tight{padding:calc(72 * var(--sb-u)) calc(80 * var(--sb-u))}
+.sb-hr{height:1px;background:var(--sb-line);border:0;margin:0}
+
+/* 冷光：舞台背后的两块极淡金光，纯装饰 */
+.sb-glow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sb-glow::before,.sb-glow::after{content:"";position:absolute;border-radius:50%;filter:blur(calc(90 * var(--sb-u)))}
+.sb-glow::before{width:calc(720 * var(--sb-u));height:calc(720 * var(--sb-u));left:-8%;top:-24%;background:rgba(228,196,65,.14)}
+.sb-glow::after{width:calc(560 * var(--sb-u));height:calc(560 * var(--sb-u));right:-6%;top:22%;background:rgba(0,0,0,.05)}
+
+/* 3. 字 -------------------------------------------------------------------- */
+.sb-eyebrow{
+  font-family:var(--sb-mono);
+  font-size:calc(11 * var(--sb-u));
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--sb-muted);
+}
+.sb-display{
+  font-family:var(--sb-display);
+  font-weight:900;
+  font-size:calc(92 * var(--sb-u));
+  line-height:.94;
+  letter-spacing:-.045em;
+  text-transform:uppercase;
+  margin:0;
+}
+.sb-h2{
+  font-family:var(--sb-display);
+  font-weight:900;
+  font-size:calc(52 * var(--sb-u));
+  line-height:1.02;
+  letter-spacing:-.035em;
+  margin:0;
+}
+.sb-h3{font-family:var(--sb-sans);font-weight:700;font-size:calc(20 * var(--sb-u));letter-spacing:-.01em;margin:0}
+.sb-lead{font-size:calc(17 * var(--sb-u));line-height:1.7;color:var(--sb-muted);margin:0;max-width:34em}
+.sb-body{font-size:calc(14 * var(--sb-u));line-height:1.65;color:var(--sb-muted);margin:0}
+.sb-mono{font-family:var(--sb-mono);font-size:calc(12 * var(--sb-u));letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.sb-gold{color:var(--sb-gold)}
+.sb-outline{-webkit-text-stroke:calc(1.5 * var(--sb-u)) var(--sb-ink);color:transparent}
+
+/* 4. 玻璃胶囊导航 ---------------------------------------------------------- */
+.sb-nav{
+  position:sticky;top:calc(22 * var(--sb-u));z-index:40;
+  margin:calc(22 * var(--sb-u)) auto 0;
+  width:min(calc(1200 * var(--sb-u)),calc(100% - 48px));
+  height:calc(64 * var(--sb-u));
+  display:flex;align-items:center;gap:calc(26 * var(--sb-u));
+  padding:0 calc(10 * var(--sb-u)) 0 calc(24 * var(--sb-u));
+  background:var(--sb-glass);
+  -webkit-backdrop-filter:var(--sb-glass-filter);
+  backdrop-filter:var(--sb-glass-filter);
+  border:1px solid var(--sb-line);
+  border-radius:999px;
+  box-shadow:var(--sb-sh-glass);
+}
+.sb-brand{display:flex;align-items:center;gap:calc(10 * var(--sb-u));font-family:var(--sb-mono);font-weight:600;font-size:calc(13 * var(--sb-u));letter-spacing:.16em}
+.sb-brand i{width:calc(22 * var(--sb-u));height:calc(22 * var(--sb-u));border-radius:calc(7 * var(--sb-u));background:var(--sb-ink);display:grid;place-items:center}
+.sb-brand i::before{content:"";width:calc(9 * var(--sb-u));height:calc(9 * var(--sb-u));border-radius:2px;background:var(--sb-gold-bright)}
+.sb-navlinks{display:flex;gap:calc(22 * var(--sb-u));margin-left:auto}
+.sb-navlinks a{color:var(--sb-muted);text-decoration:none;font-size:calc(13 * var(--sb-u));font-weight:500}
+.sb-navlinks a.on{color:var(--sb-ink);font-weight:600}
+.sb-pro{
+  font-family:var(--sb-mono);font-size:calc(9 * var(--sb-u));letter-spacing:.14em;
+  padding:calc(3 * var(--sb-u)) calc(7 * var(--sb-u));border-radius:999px;
+  background:linear-gradient(180deg,var(--sb-gold-bright),var(--sb-gold));
+  color:#1a1508;font-weight:700;
+}
+
+/* 5. 按钮 ------------------------------------------------------------------ */
+.sb-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:calc(8 * var(--sb-u));
+  height:calc(48 * var(--sb-u));padding:0 calc(24 * var(--sb-u));
+  border:0;border-radius:999px;background:var(--sb-ink);color:var(--sb-stage);
+  font-family:var(--sb-sans);font-size:calc(14 * var(--sb-u));font-weight:600;letter-spacing:.01em;
+  cursor:pointer;transition:transform .2s cubic-bezier(.23,1,.32,1),box-shadow .2s;
+  box-shadow:var(--sb-sh-sm);
+}
+.sb-btn:hover{transform:translateY(calc(-1 * var(--sb-u)));box-shadow:var(--sb-sh-md)}
+.sb-btn--gold{background:linear-gradient(180deg,var(--sb-gold-bright),var(--sb-gold));color:#191306}
+.sb-btn--ghost{background:transparent;color:var(--sb-ink);border:1px solid var(--sb-line);box-shadow:none}
+.sb-btn--ghost:hover{background:var(--sb-fill);box-shadow:none}
+.sb-btn--sm{height:calc(38 * var(--sb-u));padding:0 calc(16 * var(--sb-u));font-size:calc(13 * var(--sb-u))}
+
+/* 6. Hero ------------------------------------------------------------------ */
+.sb-hero{position:relative;overflow:hidden;padding:calc(64 * var(--sb-u)) calc(80 * var(--sb-u)) calc(16 * var(--sb-u))}
+.sb-hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:calc(48 * var(--sb-u));align-items:end}
+.sb-hero h1 > span{display:block}
+.sb-hero-actions{display:flex;gap:calc(12 * var(--sb-u));margin-top:calc(34 * var(--sb-u))}
+.sb-hero-meta{display:flex;gap:calc(28 * var(--sb-u));margin-top:calc(56 * var(--sb-u));padding-top:calc(20 * var(--sb-u));border-top:1px solid var(--sb-line)}
+.sb-hero-meta div{display:flex;flex-direction:column;gap:calc(4 * var(--sb-u))}
+.sb-hero-meta b{font-family:var(--sb-display);font-weight:900;font-size:calc(26 * var(--sb-u));letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* 7. 3D 手机队列 ----------------------------------------------------------- */
+.sb-stage{
+  position:relative;height:calc(680 * var(--sb-u));
+  perspective:calc(1500 * var(--sb-u));
+  perspective-origin:52% 44%;
+  overflow:visible;
+}
+.sb-stage::before{ /* 机身落地的接触影：画在地面，不挂在机身上 */
+  content:"";position:absolute;left:14%;right:14%;bottom:calc(44 * var(--sb-u));
+  height:calc(64 * var(--sb-u));
+  background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.20),rgba(0,0,0,.06) 55%,transparent 72%);
+  filter:blur(calc(6 * var(--sb-u)));
+}
+.sb-deck{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(4deg) rotateY(-14deg)}
+.sb-phone{
+  position:absolute;left:50%;top:50%;
+  width:calc(246 * var(--sb-u));height:calc(508 * var(--sb-u));
+  margin:calc(-254 * var(--sb-u)) 0 0 calc(-123 * var(--sb-u));
+  padding:calc(9 * var(--sb-u));
+  border-radius:calc(38 * var(--sb-u));
+  background:linear-gradient(160deg,#3a3a40,#17171b 40%,#0b0b0e);
+  box-shadow:
+    0 calc(3 * var(--sb-u)) calc(6 * var(--sb-u)) calc(-2 * var(--sb-u)) rgba(0,0,0,.3),
+    inset 0 0 0 1px rgba(255,255,255,.12);
+  transform:translate3d(var(--x),var(--y,0),var(--z)) rotateY(var(--ry,0deg));
+  overflow:hidden; /* 屏内内容绝不外溢；机身是叶子节点，不需要 3D 透传 */
+}
+.sb-phone::before{ /* 机身侧边高光：只贴边，不外扩 */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset calc(2 * var(--sb-u)) 0 calc(6 * var(--sb-u)) rgba(255,255,255,.10);
+}
+.sb-screen{
+  position:relative;width:100%;height:100%;overflow:hidden;
+  border-radius:calc(30 * var(--sb-u));
+  background:var(--sb-card);
+  color:var(--sb-ink);
+  display:flex;flex-direction:column;
+}
+.sb-screen::after{ /* 玻璃反光：不用 blend-mode，3D 里会漏出圆角 */
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(115deg,rgba(255,255,255,.42) 0 10%,rgba(255,255,255,.06) 22%,transparent 34%);
+  opacity:.6;
+}
+.sb-screen--dark{background:#0b0b0e;color:#f5f5f7}
+.sb-phone .sb-island{
+  position:absolute;top:calc(9 * var(--sb-u));left:50%;transform:translateX(-50%);
+  width:calc(74 * var(--sb-u));height:calc(20 * var(--sb-u));border-radius:999px;background:#000;z-index:3;
+}
+
+/* 屏内小 UI：眉标 / 标题 / 卡片 / 条 */
+.sb-mini{padding:calc(30 * var(--sb-u)) calc(14 * var(--sb-u)) calc(12 * var(--sb-u));display:flex;flex-direction:column;gap:calc(9 * var(--sb-u));height:100%}
+.sb-mini-foot{margin-top:auto;display:flex;justify-content:space-around;align-items:center;padding-top:calc(9 * var(--sb-u));border-top:1px solid rgba(128,128,128,.16)}
+.sb-mini-foot i{width:calc(15 * var(--sb-u));height:calc(3 * var(--sb-u));border-radius:2px;background:currentColor;opacity:.18}
+.sb-mini-foot i.on{opacity:1;background:var(--sb-gold)}
+.sb-mini-chart{display:flex;align-items:flex-end;gap:calc(5 * var(--sb-u));height:calc(64 * var(--sb-u));margin-top:calc(2 * var(--sb-u))}
+.sb-mini-chart i{flex:1;border-radius:calc(3 * var(--sb-u)) calc(3 * var(--sb-u)) 0 0;background:var(--sb-gold);height:var(--h);opacity:.9}
+.sb-mini-eyebrow{font-family:var(--sb-mono);font-size:calc(7 * var(--sb-u));letter-spacing:.2em;color:var(--sb-gold);text-transform:uppercase}
+.sb-mini-title{font-family:var(--sb-display);font-weight:900;font-size:calc(20 * var(--sb-u));line-height:1.02;letter-spacing:-.03em;text-transform:uppercase}
+.sb-mini-line{height:calc(5 * var(--sb-u));border-radius:999px;background:currentColor;opacity:.12}
+.sb-mini-card{border-radius:calc(12 * var(--sb-u));background:var(--sb-fill);padding:calc(9 * var(--sb-u));display:flex;flex-direction:column;gap:calc(6 * var(--sb-u))}
+.sb-mini-bar{height:calc(6 * var(--sb-u));border-radius:999px;background:var(--sb-gold);width:var(--w,60%)}
+.sb-mini-phone-row{display:flex;gap:calc(6 * var(--sb-u))}
+.sb-mini-chip{flex:1;height:calc(26 * var(--sb-u));border-radius:calc(8 * var(--sb-u));background:var(--sb-fill)}
+.sb-mini-chip.gold{background:var(--sb-gold);opacity:.9}
+
+/* 队列刻度条 */
+.sb-dial{
+  position:absolute;left:50%;bottom:calc(6 * var(--sb-u));transform:translateX(-50%);
+  display:flex;align-items:center;gap:calc(10 * var(--sb-u));
+  font-family:var(--sb-mono);font-size:calc(10 * var(--sb-u));color:var(--sb-muted);
+}
+.sb-dial .ticks{display:flex;gap:calc(5 * var(--sb-u))}
+.sb-dial .ticks i{width:1px;height:calc(9 * var(--sb-u));background:var(--sb-ink);opacity:.18}
+.sb-dial .ticks i.big{height:calc(16 * var(--sb-u));opacity:.45}
+.sb-dial .ticks i.on{height:calc(14 * var(--sb-u));background:var(--sb-gold);width:calc(2 * var(--sb-u))}
+
+/* 8. 风格卡墙 -------------------------------------------------------------- */
+.sb-wall{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(20 * var(--sb-u))}
+.sb-card{
+  position:relative;overflow:hidden;
+  background:var(--sb-card);border:1px solid var(--sb-line);
+  border-radius:var(--sb-r-lg);padding:calc(22 * var(--sb-u));
+  transition:transform .3s cubic-bezier(.23,1,.32,1),box-shadow .3s;
+}
+.sb-card:hover{transform:translateY(calc(-4 * var(--sb-u)));box-shadow:var(--sb-sh-md)}
+.sb-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:calc(16 * var(--sb-u))}
+.sb-card-id{font-family:var(--sb-mono);font-size:calc(10 * var(--sb-u));letter-spacing:.14em;color:var(--sb-muted)}
+.sb-dot{width:calc(10 * var(--sb-u));height:calc(10 * var(--sb-u));border-radius:50%;background:var(--c,var(--sb-gold))}
+.sb-preview{
+  height:calc(150 * var(--sb-u));border-radius:var(--sb-r-md);
+  background:var(--c,var(--sb-gold));
+  padding:calc(14 * var(--sb-u));display:flex;flex-direction:column;justify-content:space-between;
+  color:#101014;position:relative;overflow:hidden;
+}
+.sb-preview--dark{color:#f5f5f7}
+.sb-preview .t{font-family:var(--sb-display);font-weight:900;font-size:calc(17 * var(--sb-u));line-height:1.05;letter-spacing:-.02em;text-transform:uppercase}
+.sb-preview .b{display:flex;gap:calc(5 * var(--sb-u))}
+.sb-preview .b i{height:calc(5 * var(--sb-u));flex:1;border-radius:999px;background:currentColor;opacity:.35}
+.sb-card h3{margin:calc(16 * var(--sb-u)) 0 calc(4 * var(--sb-u));font-size:calc(17 * var(--sb-u));font-weight:700}
+.sb-card p{margin:0;font-size:calc(12.5 * var(--sb-u));line-height:1.6;color:var(--sb-muted)}
+
+/* 9. 技术参数 -------------------------------------------------------------- */
+.sb-specs{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(1 * var(--sb-u));background:var(--sb-line);border:1px solid var(--sb-line);border-radius:var(--sb-r-lg);overflow:hidden}
+.sb-spec{background:var(--sb-card);padding:calc(26 * var(--sb-u)) calc(24 * var(--sb-u));display:flex;flex-direction:column;gap:calc(6 * var(--sb-u))}
+.sb-spec b{font-family:var(--sb-display);font-weight:900;font-size:calc(36 * var(--sb-u));letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.sb-spec span{font-family:var(--sb-mono);font-size:calc(11 * var(--sb-u));letter-spacing:.1em;color:var(--sb-muted);text-transform:uppercase}
+
+/* 10. 买断定价 ------------------------------------------------------------- */
+.sb-price{display:grid;grid-template-columns:.9fr 1.1fr;gap:calc(40 * var(--sb-u));align-items:center}
+.sb-pricecard{
+  position:relative;overflow:hidden;
+  background:linear-gradient(165deg,#1b1b20,#0b0b0e 60%);
+  color:#f5f5f7;border-radius:var(--sb-r-xl);padding:calc(34 * var(--sb-u));
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 calc(40 * var(--sb-u)) calc(80 * var(--sb-u)) calc(-40 * var(--sb-u)) rgba(0,0,0,.5);
+}
+.sb-pricecard::before{content:"";position:absolute;right:calc(-60 * var(--sb-u));top:calc(-60 * var(--sb-u));width:calc(240 * var(--sb-u));height:calc(240 * var(--sb-u));border-radius:50%;background:radial-gradient(circle,rgba(228,196,65,.26),transparent 68%)}
+.sb-amount{display:flex;align-items:baseline;gap:calc(8 * var(--sb-u));margin:calc(18 * var(--sb-u)) 0 calc(4 * var(--sb-u))}
+.sb-amount b{font-family:var(--sb-display);font-weight:900;font-size:calc(72 * var(--sb-u));letter-spacing:-.05em;line-height:1}
+.sb-feats{list-style:none;margin:calc(24 * var(--sb-u)) 0 0;padding:0;display:flex;flex-direction:column;gap:calc(11 * var(--sb-u))}
+.sb-feats li{display:flex;gap:calc(10 * var(--sb-u));font-size:calc(13.5 * var(--sb-u));line-height:1.5;color:rgba(245,245,247,.78)}
+.sb-feats li::before{content:"";flex:none;width:calc(15 * var(--sb-u));height:calc(15 * var(--sb-u));margin-top:calc(2 * var(--sb-u));border-radius:50%;background:var(--sb-gold-bright);box-shadow:inset 0 0 0 calc(4 * var(--sb-u)) #0b0b0e}
+.sb-pricecard .sb-btn{width:100%;margin-top:calc(26 * var(--sb-u))}
+
+/* 11. 页脚 ----------------------------------------------------------------- */
+.sb-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:calc(34 * var(--sb-u)) calc(80 * var(--sb-u));
+  border-top:1px solid var(--sb-line);
+  font-family:var(--sb-mono);font-size:calc(10.5 * var(--sb-u));letter-spacing:.1em;color:var(--sb-muted);text-transform:uppercase;
+}
+
+/* 12. 动效 ----------------------------------------------------------------- */
+.sb-rise{opacity:0;transform:translateY(calc(24 * var(--sb-u)));transition:opacity .7s cubic-bezier(.23,1,.32,1),transform .7s cubic-bezier(.23,1,.32,1)}
+.sb-rise.in{opacity:1;transform:none}
+.sb-float{animation:sbFloat 9s ease-in-out infinite}
+@keyframes sbFloat{0%,100%{transform:translate3d(var(--x),calc(var(--y,0px) - 6px),var(--z)) rotateY(var(--ry,0deg))}50%{transform:translate3d(var(--x),calc(var(--y,0px) + 6px),var(--z)) rotateY(var(--ry,0deg))}}
+
+@media (prefers-reduced-motion:reduce){
+  .sb-rise{opacity:1;transform:none;transition:none}
+  .sb-float{animation:none}
+  .sb-btn{transition:none}
+}

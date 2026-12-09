@@ -1,0 +1,438 @@
+/* ============================================================================
+   neo-brutalist-deck — theme.css
+   新粗野主义演示风 · 主题            theme-ui-spec / v1.0
+   ----------------------------------------------------------------------------
+   语法：奶油纸 + 48 栅格底 / 4px 纯黑描边 / 8px 零模糊硬影 / 五色高饱和平涂
+        / 190px 起跳的字阶 / 只做大字与色块，不做渐变、不做模糊、不做细阴影
+   用法：容器加 .nb（暗色页加 .nb-dark），画布 .nb-frame > .nb-slide，
+        元素尺寸全部走 --u，画布宽度一变整套跟着缩放。
+   ========================================================================== */
+
+/* 1. TOKENS ---------------------------------------------------------------- */
+.nb{
+  /* 纸与墨 */
+  --nb-paper:#fff2dc;
+  --nb-page:#f3e6cc;
+  --nb-card:#ffffff;
+  --nb-ink:#111111;
+  --nb-muted:#4a4a4a;
+  --nb-inverse:#ffffff;
+  /* 五色：只做「面」，不做字色、不做渐变 */
+  --nb-yellow:#ffd23f;
+  --nb-pink:#ff70b5;
+  --nb-blue:#4d6bff;
+  --nb-green:#3ddc97;
+  --nb-orange:#ff7a3d;
+  /* 栅格底 */
+  --nb-grid:48;
+  --nb-grid-line:rgba(17,17,17,.085);
+  /* 描边与硬影：唯一允许的体积手段 */
+  --nb-edge-w:4;
+  --nb-edge:calc(var(--nb-edge-w) * var(--u)) solid var(--nb-ink);
+  --nb-shadow:calc(8 * var(--u)) calc(8 * var(--u)) 0 var(--nb-ink);
+  --nb-shadow-sm:calc(6 * var(--u)) calc(6 * var(--u)) 0 var(--nb-ink);
+  --nb-shadow-lg:calc(14 * var(--u)) calc(14 * var(--u)) 0 var(--nb-pink);
+  /* 圆角：只留三档，胶囊用于标签 */
+  --nb-r-card:calc(22 * var(--u));
+  --nb-r-sm:calc(16 * var(--u));
+  --nb-r-pill:999px;
+  /* 字体：中文系统黑体承担 600 字重，数字用宽体 grotesk */
+  --nb-font-body:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  --nb-font-num:"Archivo","Helvetica Neue","PingFang SC",Arial,sans-serif;
+  /* 缩放基元：1px = 1920 画布上的 1px */
+  --u:1px;
+  /* 动效：入场只有「砸下来」和「弹出来」两支 */
+  --nb-ease-slam:cubic-bezier(.2,.9,.3,1.2);
+  --nb-ease-pop:cubic-bezier(.2,.9,.3,1.3);
+  color:var(--nb-ink);
+  font-family:var(--nb-font-body);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* 反白页：章节页 / 收尾金句。纸变黑，墨变白，硬影换粉 */
+.nb-dark{
+  --nb-paper:#0b0b0b;
+  --nb-ink:#ffffff;
+  --nb-muted:#d6d6d6;
+  --nb-inverse:#111111;
+  --nb-grid-line:rgba(255,255,255,.075);
+  --nb-shadow:calc(8 * var(--u)) calc(8 * var(--u)) 0 var(--nb-pink);
+  --nb-shadow-sm:calc(6 * var(--u)) calc(6 * var(--u)) 0 var(--nb-pink);
+}
+
+/* 2. CANVAS ---------------------------------------------------------------- */
+.nb-frame{container-type:inline-size;width:100%}
+
+.nb-slide{
+  --u:1px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  aspect-ratio:16 / 9;
+  padding:calc(84 * var(--u)) calc(140 * var(--u)) calc(96 * var(--u));
+  overflow:hidden;
+  background:var(--nb-paper);
+  color:var(--nb-ink);
+  isolation:isolate;
+}
+.nb-frame > .nb-slide{--u:calc(100cqw / 1920)}
+@supports not (container-type:inline-size){
+  .nb-frame > .nb-slide{--u:calc(100vw / 1920)}
+}
+
+/* 栅格纸：一层 CSS 网格线，永远在最底下 */
+.nb-slide::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:
+    linear-gradient(var(--nb-grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--nb-grid-line) 1px,transparent 1px);
+  background-size:calc(var(--nb-grid) * var(--u)) calc(var(--nb-grid) * var(--u));
+}
+.nb-slide > *:not(.nb-blobfield){position:relative;z-index:2}
+
+/* 3. TYPE ------------------------------------------------------------------ */
+/* 画布内所有段落归零外边距，间距只由布局与 token 决定 */
+.nb-slide p,.nb-slide h1,.nb-slide h2,.nb-slide h3,.nb-slide ul,.nb-slide li{margin:0}
+.nb-hero,
+.nb-title,
+.nb-chapter,
+.nb-huge,
+.nb-lead,
+.nb-statement,
+.nb-quote,
+.nb-body,
+.nb-meta,
+.nb-kicker,
+.nb-sub{margin:0}
+
+.nb-hero{font-size:calc(190 * var(--u));font-weight:600;line-height:1.08;letter-spacing:-.02em}
+.nb-chapter{font-size:calc(170 * var(--u));font-weight:600;line-height:1;letter-spacing:-.02em}
+.nb-huge{font-size:calc(130 * var(--u));font-weight:600;line-height:1.18;letter-spacing:-.01em}
+.nb-title{font-size:calc(80 * var(--u));font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.nb-statement{font-size:calc(130 * var(--u));font-weight:600;line-height:1.25;text-align:center;letter-spacing:-.01em}
+.nb-quote{font-size:calc(120 * var(--u));font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.nb-lead{font-size:calc(44 * var(--u));font-weight:600;line-height:1.3}
+.nb-kicker{font-size:calc(36 * var(--u));font-weight:600;color:var(--nb-yellow)}
+.nb-sub{font-size:calc(26 * var(--u));line-height:1.5;color:var(--nb-muted);margin-top:calc(12 * var(--u))}
+.nb-meta{font-size:calc(28 * var(--u));line-height:1.5;font-weight:500}
+.nb-body{font-size:calc(25 * var(--u));line-height:1.8;color:var(--nb-muted)}
+.nb-num{font-family:var(--nb-font-num);font-variant-numeric:tabular-nums;font-weight:600}
+
+/* 黑底白字重点条，粉影。用来打断正文节奏 */
+.nb-mark{
+  display:inline-block;
+  width:fit-content;
+  padding:calc(2 * var(--u)) calc(16 * var(--u));
+  background:var(--nb-ink);
+  color:var(--nb-inverse);
+  box-shadow:calc(6 * var(--u)) calc(6 * var(--u)) 0 var(--nb-pink);
+}
+
+/* 4. HEADER OF A CONTENT PAGE ---------------------------------------------- */
+.nb-head{display:flex;flex-direction:column;margin-bottom:calc(44 * var(--u))}
+
+/* 5. BLOBS（动态底图的静态替身）------------------------------------------- */
+.nb-blobfield{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.nb-blob{
+  position:absolute;
+  aspect-ratio:1;
+  border:calc(4 * var(--u)) solid #111;
+  box-shadow:calc(14 * var(--u)) calc(14 * var(--u)) 0 #111;
+  border-radius:46% 54% 61% 39% / 52% 41% 59% 48%;
+  animation:nb-float 18s ease-in-out infinite;
+}
+.nb-blob--dot{
+  border-radius:50%;
+  box-shadow:calc(6 * var(--u)) calc(6 * var(--u)) 0 #111;
+  animation-duration:11s;
+}
+@keyframes nb-float{
+  0%,100%{border-radius:46% 54% 61% 39% / 52% 41% 59% 48%;transform:translate(0,0) rotate(0deg)}
+  33%{border-radius:58% 42% 38% 62% / 44% 58% 42% 56%;transform:translate(calc(-14 * var(--u)),calc(10 * var(--u))) rotate(-3deg)}
+  66%{border-radius:39% 61% 55% 45% / 61% 39% 61% 39%;transform:translate(calc(10 * var(--u)),calc(-12 * var(--u))) rotate(2deg)}
+}
+
+/* 6. TAG / STICKER --------------------------------------------------------- */
+.nb-tag{
+  display:inline-flex;
+  align-items:center;
+  align-self:flex-start;
+  padding:calc(4 * var(--u)) calc(28 * var(--u));
+  background:var(--nb-yellow);
+  border:var(--nb-edge);
+  border-radius:var(--nb-r-pill);
+  box-shadow:var(--nb-shadow-sm);
+  font-size:calc(28 * var(--u));
+  font-weight:600;
+  line-height:calc(56 * var(--u));
+  white-space:nowrap;
+}
+.nb-sticker{
+  display:grid;
+  place-content:center;
+  width:calc(var(--size,150) * var(--u));
+  aspect-ratio:1;
+  background:var(--nb-pink);
+  border:var(--nb-edge);
+  border-radius:50%;
+  box-shadow:var(--nb-shadow);
+  font-size:calc(40 * var(--u));
+  font-weight:600;
+  line-height:1.1;
+  text-align:center;
+  animation:nb-spin 24s linear infinite;
+}
+.nb-sticker--static{animation:none}
+@keyframes nb-spin{to{transform:rotate(360deg)}}
+
+/* 7. CARDS ----------------------------------------------------------------- */
+.nb-cards{
+  display:grid;
+  grid-template-columns:repeat(var(--cols,3),1fr);
+  gap:calc(32 * var(--u));
+  grid-auto-rows:calc(var(--row-h,460) * var(--u));
+  align-content:start;
+}
+.nb-card{
+  display:flex;
+  flex-direction:column;
+  padding:calc(40 * var(--u));
+  background:var(--nb-card);
+  border:var(--nb-edge);
+  border-radius:var(--nb-r-card);
+  box-shadow:var(--nb-shadow);
+  color:var(--nb-ink);
+}
+/* 白色卡也可以只要有颜色的图标：data-tone 只给 --c，不换底色 */
+.nb-card[data-tone=yellow]{--c:var(--nb-yellow)}
+.nb-card[data-tone=pink]{--c:var(--nb-pink)}
+.nb-card[data-tone=blue]{--c:var(--nb-blue)}
+.nb-card[data-tone=green]{--c:var(--nb-green)}
+.nb-card[data-tone=orange]{--c:var(--nb-orange)}
+
+/* 彩色面：--c 决定底色，蓝/橙上转白字 */
+.nb-card[data-c]{background:var(--c)}
+.nb-card[data-c=yellow]{--c:var(--nb-yellow)}
+.nb-card[data-c=pink]{--c:var(--nb-pink)}
+.nb-card[data-c=blue]{--c:var(--nb-blue);color:#fff}
+.nb-card[data-c=green]{--c:var(--nb-green)}
+.nb-card[data-c=orange]{--c:var(--nb-orange);color:#fff}
+
+/* 目录色卡：超大编号顶到上沿，标题与说明压底 */
+.nb-card--agenda{padding:calc(40 * var(--u))}
+.nb-card--agenda .nb-agenda-num{font-size:calc(110 * var(--u));line-height:1;margin-bottom:auto}
+.nb-card--agenda .nb-agenda-title{font-size:calc(46 * var(--u));font-weight:600;line-height:1.2;margin:0}
+.nb-card--agenda .nb-agenda-desc{font-size:calc(24 * var(--u));font-weight:500;margin:calc(10 * var(--u)) 0 0;opacity:.85}
+
+/* 要点卡：图标块 + 大标题 + 说明 + 底部黑底数据片 */
+.nb-card--point{gap:calc(16 * var(--u))}
+.nb-icon{
+  display:grid;
+  place-items:center;
+  width:calc(100 * var(--u));
+  height:calc(100 * var(--u));
+  margin-bottom:calc(16 * var(--u));
+  background:var(--c);
+  border:var(--nb-edge);
+  border-radius:var(--nb-r-card);
+  box-shadow:calc(5 * var(--u)) calc(5 * var(--u)) 0 var(--nb-ink);
+  color:#111;
+}
+.nb-card[data-c=blue] .nb-icon,.nb-card[data-c=orange] .nb-icon,
+.nb-card[data-tone=blue] .nb-icon,.nb-card[data-tone=orange] .nb-icon{color:#fff}
+.nb-icon svg{width:calc(50 * var(--u));height:calc(50 * var(--u));stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.nb-point-title{font-size:calc(56 * var(--u));font-weight:600;line-height:1.05;margin:0;letter-spacing:-.01em}
+.nb-point-desc{font-size:calc(24 * var(--u));line-height:1.65;color:var(--nb-muted);margin:calc(8 * var(--u)) 0 0}
+.nb-card[data-c] .nb-point-desc{color:inherit;opacity:.78}
+.nb-metric{
+  align-self:flex-start;
+  margin-top:auto;
+  padding:calc(8 * var(--u)) calc(20 * var(--u));
+  background:#111;
+  color:var(--nb-yellow);
+  border-radius:calc(12 * var(--u));
+  font-family:var(--nb-font-num);
+  font-variant-numeric:tabular-nums;
+  font-size:calc(30 * var(--u));
+  font-weight:600;
+  white-space:nowrap;
+}
+
+/* 统计卡：数字在左，单位与标签跟上 */
+.nb-card--stat{flex-direction:row;align-items:baseline;gap:calc(10 * var(--u));padding:calc(40 * var(--u)) calc(36 * var(--u))}
+.nb-stat-value{font-family:var(--nb-font-num);font-size:calc(100 * var(--u));font-weight:600;line-height:1}
+.nb-stat-unit{font-size:calc(34 * var(--u));font-weight:600}
+.nb-stat-label{margin-left:auto;font-size:calc(26 * var(--u));font-weight:600}
+
+/* 8. BIG NUMBER ------------------------------------------------------------ */
+.nb-number{
+  display:grid;
+  place-content:center;
+  padding:calc(30 * var(--u));
+  background:var(--nb-yellow);
+  border:calc(6 * var(--u)) solid #fff;
+  border-radius:calc(28 * var(--u));
+  box-shadow:var(--nb-shadow-lg);
+  text-align:center;
+}
+.nb-number .nb-num{font-size:calc(300 * var(--u));line-height:1;letter-spacing:-.03em;color:#111}
+.nb-number .nb-number-unit{font-family:var(--nb-font-body);font-size:calc(80 * var(--u));font-weight:600;color:#111;margin-left:calc(20 * var(--u))}
+.nb-caption{
+  display:inline-block;
+  padding:calc(4 * var(--u)) calc(18 * var(--u));
+  background:var(--nb-ink);
+  color:var(--nb-inverse);
+  font-size:calc(34 * var(--u));
+  font-weight:600;
+}
+
+/* 9. SWATCHES -------------------------------------------------------------- */
+.nb-swatch{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  gap:calc(4 * var(--u));
+  padding:calc(26 * var(--u));
+  background:var(--c);
+  border:var(--nb-edge);
+  border-radius:var(--nb-r-card);
+  box-shadow:var(--nb-shadow);
+  color:#111;
+}
+.nb-swatch[data-c=blue],.nb-swatch[data-c=orange]{color:#fff}
+.nb-swatch b{font-size:calc(44 * var(--u));font-weight:600;line-height:1.1}
+.nb-swatch span{font-family:var(--nb-font-num);font-size:calc(24 * var(--u));font-variant-numeric:tabular-nums;opacity:.8}
+.nb-swatch[data-c=yellow]{--c:var(--nb-yellow)}
+.nb-swatch[data-c=pink]{--c:var(--nb-pink)}
+.nb-swatch[data-c=blue]{--c:var(--nb-blue)}
+.nb-swatch[data-c=green]{--c:var(--nb-green)}
+.nb-swatch[data-c=orange]{--c:var(--nb-orange)}
+
+/* 10. TYPE SCALE ROWS ------------------------------------------------------ */
+.nb-scale{display:flex;flex-direction:column;border-top:calc(3 * var(--u)) solid var(--nb-ink)}
+.nb-scale-row{
+  display:grid;
+  grid-template-columns:calc(150 * var(--u)) 1fr calc(300 * var(--u));
+  align-items:center;
+  gap:calc(24 * var(--u));
+  padding:calc(6 * var(--u)) 0 calc(10 * var(--u));
+  border-bottom:calc(3 * var(--u)) solid var(--nb-ink);
+}
+.nb-scale-row > em{
+  font-family:var(--nb-font-num);
+  font-style:normal;
+  font-size:calc(26 * var(--u));
+  font-weight:600;
+  color:var(--nb-muted);
+}
+.nb-scale-row > span{font-weight:600;line-height:1.1;letter-spacing:-.02em}
+.nb-scale-row > i{font-style:normal;font-size:calc(22 * var(--u));color:var(--nb-muted);text-align:right;font-weight:500}
+
+/* 11. TABLE ---------------------------------------------------------------- */
+.nb-table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  table-layout:fixed;
+  background:var(--nb-card);
+  border:var(--nb-edge);
+  border-radius:var(--nb-r-sm);
+  box-shadow:var(--nb-shadow);
+  overflow:hidden;
+  font-size:calc(26 * var(--u));
+}
+.nb-table th,.nb-table td{
+  padding:calc(18 * var(--u)) calc(28 * var(--u));
+  text-align:left;
+  border-bottom:calc(3 * var(--u)) solid var(--nb-ink);
+}
+.nb-table th{background:var(--nb-ink);color:var(--nb-inverse);font-size:calc(28 * var(--u));font-weight:600}
+.nb-table td:first-child{font-weight:600}
+.nb-table tr:last-child td{border-bottom:0}
+.nb-table .hl{background:var(--nb-yellow);font-weight:600}
+.nb-table th.hl{background:var(--nb-pink);color:#111}
+
+/* 12. PROGRESS ------------------------------------------------------------- */
+.nb-progress{display:flex;gap:calc(12 * var(--u))}
+.nb-progress i{
+  flex:1;
+  height:calc(20 * var(--u));
+  background:#2a2a2a;
+  border:calc(3 * var(--u)) solid var(--nb-inverse);
+  border-radius:var(--nb-r-pill);
+}
+.nb-progress i.on{background:var(--nb-yellow)}
+
+/* 进度条：反白页上需要白边才看得见 */
+.nb-dark .nb-progress i{border-color:#fff}
+
+/* 13. LAYOUT HELPERS ------------------------------------------------------- */
+.nb-cover{
+  display:grid;
+  grid-template-columns:1.9fr 1fr;
+  align-items:center;
+  gap:calc(40 * var(--u));
+  flex:1;
+}
+.nb-cover__text{display:flex;flex-direction:column;align-items:flex-start;gap:calc(28 * var(--u))}
+.nb-cover__art{position:relative;align-self:stretch;display:grid;place-items:center}
+.nb-row{display:flex;align-items:center;gap:calc(24 * var(--u))}
+.nb-stack{display:flex;flex-direction:column;gap:calc(24 * var(--u))}
+.nb-fill{flex:1;min-height:0}
+.nb-cards--fill{flex:1;grid-auto-rows:1fr}
+.nb-section{display:grid;grid-template-columns:calc(330 * var(--u)) 1fr;align-items:center;gap:calc(70 * var(--u));flex:1}
+.nb-blocknum{
+  display:grid;
+  place-content:center;
+  width:calc(330 * var(--u));
+  height:calc(330 * var(--u));
+  background:var(--nb-yellow);
+  border:calc(6 * var(--u)) solid #fff;
+  box-shadow:var(--nb-shadow-lg);
+  font-family:var(--nb-font-num);
+  font-size:calc(180 * var(--u));
+  font-weight:600;
+  line-height:1;
+  color:#111;
+}
+
+/* 14. ENTRANCE ------------------------------------------------------------- */
+@keyframes nb-slam{
+  0%{opacity:0;transform:translateY(calc(-60 * var(--u))) scale(1.08)}
+  60%{opacity:1;transform:translateY(calc(8 * var(--u))) scale(.99)}
+  100%{transform:none}
+}
+@keyframes nb-pop{
+  0%{opacity:0;transform:scale(.4) rotate(-12deg)}
+  70%{opacity:1;transform:scale(1.08) rotate(3deg)}
+  100%{transform:none}
+}
+@keyframes nb-rise{from{opacity:0;transform:translateY(calc(46 * var(--u)))}}
+
+.nb-slide [data-enter]{--i:0}
+.nb-slide.is-in [data-enter=slam]{animation:nb-slam .7s var(--nb-ease-slam) backwards;animation-delay:calc(.1s + var(--i) * .08s)}
+.nb-slide.is-in [data-enter=pop]{animation:nb-pop .7s var(--nb-ease-pop) backwards;animation-delay:calc(.1s + var(--i) * .08s)}
+.nb-slide.is-in [data-enter=rise]{animation:nb-rise .9s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(.1s + var(--i) * .09s)}
+
+@media (prefers-reduced-motion:reduce){
+  .nb-blob,.nb-sticker{animation:none}
+  .nb-slide [data-enter]{animation:none!important}
+}
+
+/* 15. OUTSIDE THE CANVAS --------------------------------------------------- */
+.nb-page{background:var(--nb-page);color:var(--nb-ink);font-family:var(--nb-font-body)}
+.nb-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+  padding:calc(14 * var(--u)) calc(6 * var(--u));
+  font-size:calc(22 * var(--u));
+  color:var(--nb-muted);
+  font-weight:500;
+}

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>纸墨手绘风 · 主题样板 — paper-ink-handdrawn-ui</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+/* 演示页外壳，不属于主题本体 */
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#e7e1d4}
+.wrap{width:min(1280px,calc(100% - 48px));margin:0 auto}
+.top{padding:64px 0 40px}
+.top h1{margin:0 0 14px;font-size:clamp(28px,3vw,44px);font-weight:800;letter-spacing:-.02em;color:#3b3832}
+.top p{margin:0;max-width:66ch;font-size:15px;line-height:1.75;color:#5d574c}
+.top .chip{display:inline-block;margin-top:18px;padding:6px 12px;border-radius:8px;background:#3b3832;color:#ffd98a;font:600 12px/1 "SF Mono",Menlo,monospace}
+
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;align-items:start}
+.phone{display:flex;flex-direction:column;gap:12px}
+.phone .frame{border-radius:26px;overflow:hidden;box-shadow:0 20px 44px -20px rgba(59,56,50,.5),0 0 0 1px rgba(59,56,50,.12);background:#fff}
+.phone figcaption{font-size:12px;font-weight:700;color:#6b6457;letter-spacing:.04em;display:flex;justify-content:space-between}
+.phone figcaption b{color:#3b3832}
+@media (max-width:1080px){.phones{grid-template-columns:1fr;max-width:420px;margin:0 auto}}
+
+.section{padding:72px 0 0}
+.section h2{margin:0 0 8px;font-size:22px;font-weight:800;color:#3b3832;letter-spacing:-.01em}
+.section .lead{margin:0 0 26px;font-size:14px;color:#5d574c}
+
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.part{background:#fbf7ec;border:1px solid rgba(59,56,50,.14);border-radius:16px;padding:22px}
+.part h3{margin:0 0 16px;font-size:13px;font-weight:800;letter-spacing:.08em;color:#6b6457;text-transform:uppercase}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+.papers{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+@media (max-width:900px){.papers{grid-template-columns:repeat(4,1fr)}}
+.paper{border-radius:14px;padding:14px;min-height:104px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;border:2px solid rgba(59,56,50,.2)}
+.paper b{font-size:13px;font-weight:800}
+.paper span{font:600 10px/1 "SF Mono",Menlo,monospace;opacity:.7}
+</style>
+</head>
+<body class="pi">
+
+<div class="wrap top">
+  <h1>纸墨手绘风</h1>
+  <p>奶油纸底、墨线勾边、单层硬影、贴纸编号——像在纸上画的工具页。下面三个 375 宽的小程序屏全部只由 <b>theme.css</b> 渲染：打卡、报告、记账各一屏，颜色一件换肤。</p>
+  <span class="chip">theme-ui-spec / themes / paper-ink-handdrawn-ui</span>
+</div>
+
+<main class="wrap">
+
+  <div class="phones">
+
+    <!-- 1 打卡（sky 默认） -->
+    <figure class="phone" style="margin:0">
+      <div class="frame">
+        <article class="pi-screen pi-frame" data-paper="sky">
+          <div class="pi-statusbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="pi-navbar">
+            <div>
+              <p class="pi-kicker">Thu · 12.06</p>
+              <h2 class="pi-h1" style="margin-top:4px">今天</h2>
+            </div>
+            <span class="pi-sticker">连续 21 天</span>
+          </div>
+
+          <div class="pi-bodyarea">
+            <section class="pi-card pi-card--tilt" style="display:flex;gap:14px;align-items:center">
+              <div class="pi-ring" style="width:96px;flex:none">
+                <svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="40"/><circle class="bar" cx="50" cy="50" r="40" style="--dash:170"/></svg>
+                <div class="center"><span class="pi-num" style="font-size:26px">3</span><span class="pi-small" style="font-size:10px">/5 件</span></div>
+              </div>
+              <div style="flex:1">
+                <p class="pi-title">今天还差两件</p>
+                <p class="pi-body" style="margin-top:6px">已经走了 6,240 步，读完 20 页。</p>
+                <div style="display:flex;gap:8px;margin-top:10px">
+                  <span class="pi-tag pi-tag--on">运动</span>
+                  <span class="pi-tag pi-tag--on">阅读</span>
+                  <span class="pi-tag">冥想</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="pi-card">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+                <p class="pi-title" style="font-size:16px">这个月</p>
+                <p class="pi-small">12 月</p>
+              </div>
+              <div class="pi-dots">
+                <i class="on">1</i><i class="on">2</i><i class="on">3</i><i class="on">4</i><i class="on">5</i><i class="on">6</i><i class="today">7</i>
+                <i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i>
+                <i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i>
+              </div>
+              <p class="pi-small" style="margin-top:12px">本月打卡 6 天，最长连续 21 天。</p>
+            </section>
+
+            <section class="pi-card" style="display:flex;align-items:center;gap:12px">
+              <span class="pi-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 5.5h11.5a2 2 0 0 1 2 2V19H6a2 2 0 0 1-2-2z"/><path d="M17.5 9.5H20V19"/><path d="M7.5 9.5h7"/></svg>
+              </span>
+              <div style="flex:1">
+                <p class="pi-row-title" style="font-size:14px;font-weight:700">读 20 页《置身事内》</p>
+                <p class="pi-row-sub" style="font-size:11px;color:var(--pi-ink-2);margin-top:2px">预计 25 分钟</p>
+              </div>
+              <button class="pi-btn pi-btn--sm">打卡</button>
+            </section>
+
+            <section class="pi-card" style="padding:12px 14px">
+              <p class="pi-small" style="font-weight:800;color:var(--pi-ink);margin-bottom:4px">今天还剩</p>
+              <div class="pi-list">
+                <div class="pi-row" style="padding:9px 0">
+                  <span class="pi-icon" style="width:22px;height:22px;background:var(--pi-primary);font-size:12px">✓</span>
+                  <div class="pi-row-main"><p class="pi-row-title" style="font-size:13px">走路 6,000 步</p></div>
+                  <span class="pi-row-value" style="font-size:13px;color:var(--pi-ink-2)">6,240</span>
+                </div>
+                <div class="pi-row" style="padding:9px 0">
+                  <span class="pi-icon" style="width:22px;height:22px;background:var(--pi-card);font-size:12px"></span>
+                  <div class="pi-row-main"><p class="pi-row-title" style="font-size:13px">冥想 10 分钟</p><p class="pi-row-sub">睡前</p></div>
+                  <span class="pi-row-value" style="font-size:13px;color:var(--pi-ink-2)">待办</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="pi-tabbar">
+            <span class="pi-tab on"><i style="background:var(--pi-primary)"></i>今天</span>
+            <span class="pi-tab"><i></i>计划</span>
+            <span class="pi-tab"><i></i>统计</span>
+            <span class="pi-tab"><i></i>我的</span>
+          </div>
+        </article>
+      </div>
+      <figcaption><b>01 打卡首页</b><span>dashboard · sky</span></figcaption>
+    </figure>
+
+    <!-- 2 报告（cream） -->
+    <figure class="phone" style="margin:0">
+      <div class="frame">
+        <article class="pi-screen pi-frame" data-paper="cream">
+          <div class="pi-statusbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="pi-navbar">
+            <div>
+              <p class="pi-kicker">Week 12</p>
+              <h2 class="pi-h1" style="margin-top:4px">本周报告</h2>
+            </div>
+            <span class="pi-sticker" style="transform:rotate(3deg)">+12%</span>
+          </div>
+
+          <div class="pi-bodyarea" style="gap:10px">
+            <section class="pi-card pi-card--accent pi-card--tiltR">
+              <p class="pi-small" style="font-weight:700">专注时长</p>
+              <p class="pi-num" style="font-size:52px;margin-top:2px">6.2<span style="font-size:20px;font-weight:800">h</span></p>
+              <p class="pi-small" style="margin-top:6px">比上周多 42 分钟 · 连续 5 天达标</p>
+            </section>
+
+            <section class="pi-card">
+              <div style="display:flex;justify-content:space-between;align-items:baseline">
+                <p class="pi-title" style="font-size:16px">每天</p>
+                <p class="pi-small">单位 · 分钟</p>
+              </div>
+              <svg viewBox="0 0 300 130" style="width:100%;height:auto;margin-top:4px" aria-label="每日专注时长柱状图">
+                <g stroke="currentColor" stroke-width="1.6" opacity=".25">
+                  <line x1="6" y1="30" x2="294" y2="30" stroke-dasharray="4 6"/>
+                  <line x1="6" y1="64" x2="294" y2="64" stroke-dasharray="4 6"/>
+                  <line x1="6" y1="98" x2="294" y2="98" stroke-dasharray="4 6"/>
+                </g>
+                <line x1="6" y1="112" x2="294" y2="112" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+                  <rect x="16" y="72" width="26" height="40" fill="var(--pi-primary)" rx="4"/>
+                  <rect x="57" y="52" width="26" height="60" fill="var(--pi-primary)" rx="4"/>
+                  <rect x="98" y="80" width="26" height="32" fill="var(--pi-primary)" rx="4"/>
+                  <rect x="139" y="40" width="26" height="72" fill="var(--pi-primary)" rx="4"/>
+                  <rect x="180" y="58" width="26" height="54" fill="var(--pi-primary)" rx="4"/>
+                  <rect x="221" y="28" width="26" height="84" fill="var(--pi-primary)" rx="4"/>
+                  <rect x="262" y="46" width="26" height="66" fill="var(--pi-card)" rx="4"/>
+                </g>
+                <g fill="currentColor" font-size="11" font-weight="700" text-anchor="middle" opacity=".7">
+                  <text x="29" y="126">一</text><text x="70" y="126">二</text><text x="111" y="126">三</text><text x="152" y="126">四</text><text x="193" y="126">五</text><text x="234" y="126">六</text><text x="275" y="126">日</text>
+                </g>
+              </svg>
+            </section>
+
+            <section class="pi-card">
+              <div class="pi-list">
+                <div class="pi-row">
+                  <span class="pi-icon" style="width:26px;height:26px;font-size:12px">书</span>
+                  <div class="pi-row-main"><p class="pi-row-title">阅读</p><p class="pi-row-sub">7 天里 5 天完成</p></div>
+                  <span class="pi-row-value">3.4h</span>
+                </div>
+                <div class="pi-row">
+                  <span class="pi-icon" style="width:26px;height:26px;font-size:12px">跑</span>
+                  <div class="pi-row-main"><p class="pi-row-title">运动</p><p class="pi-row-sub">合计 24.6 公里</p></div>
+                  <span class="pi-row-value">2.1h</span>
+                </div>
+                <div class="pi-row">
+                  <span class="pi-icon" style="width:26px;height:26px;font-size:12px">写</span>
+                  <div class="pi-row-main"><p class="pi-row-title">写作</p><p class="pi-row-sub">3 篇 · 4,120 字</p></div>
+                  <span class="pi-row-value">0.7h</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="pi-card" style="padding:12px 16px;background:var(--pi-card)">
+              <p class="pi-small" style="font-weight:800;color:var(--pi-ink)">这一周</p>
+              <p class="pi-body" style="margin-top:6px;font-size:13px;color:var(--pi-ink)"><span class="pi-squiggle">周五最长</span>，周六也守住了。</p>
+            </section>
+          </div>
+
+          <div class="pi-tabbar">
+            <span class="pi-tab"><i></i>今天</span>
+            <span class="pi-tab"><i></i>计划</span>
+            <span class="pi-tab on"><i style="background:var(--pi-primary)"></i>统计</span>
+            <span class="pi-tab"><i></i>我的</span>
+          </div>
+        </article>
+      </div>
+      <figcaption><b>02 周报告</b><span>report · cream</span></figcaption>
+    </figure>
+
+    <!-- 3 记账（mint） -->
+    <figure class="phone" style="margin:0">
+      <div class="frame">
+        <article class="pi-screen pi-frame" data-paper="mint">
+          <div class="pi-statusbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="pi-navbar">
+            <div>
+              <p class="pi-kicker">Dec · 2026</p>
+              <h2 class="pi-h1" style="margin-top:4px">这个月花了</h2>
+            </div>
+          </div>
+
+          <div class="pi-bodyarea">
+            <section class="pi-card pi-card--tilt" style="padding:18px 16px">
+              <p class="pi-num" style="font-size:56px">2,860<span style="font-size:18px;font-weight:800">.00</span></p>
+              <p class="pi-small" style="margin-top:4px">预算 4,200 · 还剩 1,340</p>
+              <div class="pi-progress" style="margin-top:14px"><i style="--v:68%"></i></div>
+              <div style="display:flex;justify-content:space-between;margin-top:6px">
+                <span class="pi-small" style="font-size:10px">已用 68%</span>
+                <span class="pi-small" style="font-size:10px">21 天</span>
+              </div>
+            </section>
+
+            <section class="pi-card">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px">
+                <p class="pi-title" style="font-size:16px">最近</p>
+                <span class="pi-tag">全部</span>
+              </div>
+              <div class="pi-list">
+                <div class="pi-row">
+                  <span class="pi-icon" style="width:28px;height:28px;font-size:11px">咖</span>
+                  <div class="pi-row-main"><p class="pi-row-title">拿铁</p><p class="pi-row-sub">今天 08:20 · 餐饮</p></div>
+                  <span class="pi-row-value">28</span>
+                </div>
+                <div class="pi-row">
+                  <span class="pi-icon" style="width:28px;height:28px;font-size:11px;background:var(--pi-card)">地</span>
+                  <div class="pi-row-main"><p class="pi-row-title">地铁</p><p class="pi-row-sub">今天 07:55 · 交通</p></div>
+                  <span class="pi-row-value">6</span>
+                </div>
+                <div class="pi-row">
+                  <span class="pi-icon" style="width:28px;height:28px;font-size:11px">书</span>
+                  <div class="pi-row-main"><p class="pi-row-title">《置身事内》</p><p class="pi-row-sub">昨天 21:10 · 学习</p></div>
+                  <span class="pi-row-value">79</span>
+                </div>
+                <div class="pi-row">
+                  <span class="pi-icon" style="width:28px;height:28px;font-size:11px;background:var(--pi-card)">超</span>
+                  <div class="pi-row-main"><p class="pi-row-title">超市</p><p class="pi-row-sub">昨天 19:30 · 日用</p></div>
+                  <span class="pi-row-value">126</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="pi-card" style="padding:14px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+                <p class="pi-title" style="font-size:15px">花在哪</p>
+                <p class="pi-small">12 月 · 合计 2,860</p>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:9px">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span class="pi-small" style="width:30px;font-size:11px">餐饮</span>
+                  <span class="pi-progress" style="flex:1;box-shadow:none"><i style="--v:100%"></i></span>
+                  <span class="pi-num" style="font-size:12px;width:38px;text-align:right">1,240</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span class="pi-small" style="width:30px;font-size:11px">学习</span>
+                  <span class="pi-progress" style="flex:1;box-shadow:none"><i style="--v:39%"></i></span>
+                  <span class="pi-num" style="font-size:12px;width:38px;text-align:right">480</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span class="pi-small" style="width:30px;font-size:11px">交通</span>
+                  <span class="pi-progress" style="flex:1;box-shadow:none"><i style="--v:26%"></i></span>
+                  <span class="pi-num" style="font-size:12px;width:38px;text-align:right">320</span>
+                </div>
+              </div>
+            </section>
+
+            <button class="pi-btn pi-btn--block" style="margin-top:auto">
+              <span style="font-size:18px;line-height:1">＋</span> 记一笔
+            </button>
+          </div>
+
+          <div class="pi-tabbar">
+            <span class="pi-tab"><i></i>今天</span>
+            <span class="pi-tab"><i></i>计划</span>
+            <span class="pi-tab"><i></i>统计</span>
+            <span class="pi-tab on"><i style="background:var(--pi-primary)"></i>我的</span>
+          </div>
+        </article>
+      </div>
+      <figcaption><b>03 记账</b><span>list · mint</span></figcaption>
+    </figure>
+
+  </div>
+
+  <section class="section">
+    <h2>构件与变体</h2>
+    <p class="lead">七个纸色变体只换 5 个值（纸、卡、主色、墨、影），构件一行不改；控件全部可按压下沉。</p>
+
+    <div class="parts">
+      <div class="part">
+        <h3>按钮</h3>
+        <div class="row">
+          <button class="pi-btn">完成打卡</button>
+          <button class="pi-btn pi-btn--ghost">稍后</button>
+          <button class="pi-btn pi-btn--danger">放弃</button>
+        </div>
+      </div>
+
+      <div class="part">
+        <h3>进度</h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="pi-progress"><i style="--v:38%"></i></div>
+          <div class="pi-progress"><i style="--v:72%"></i></div>
+        </div>
+      </div>
+
+      <div class="part">
+        <h3>标签与贴纸</h3>
+        <div class="row">
+          <span class="pi-tag pi-tag--on">运动</span>
+          <span class="pi-tag">阅读</span>
+          <span class="pi-sticker">新记录</span>
+        </div>
+      </div>
+
+      <div class="part">
+        <h3>打卡格</h3>
+        <div class="pi-dots" style="grid-template-columns:repeat(7,26px)">
+          <i class="on">1</i><i class="on">2</i><i class="on">3</i><i>4</i><i>5</i><i class="today">6</i><i>7</i>
+        </div>
+      </div>
+    </div>
+
+    <div class="papers" style="margin-top:28px">
+      <div class="paper pi" data-paper="sky" style="background:#eff6fe;color:#1e3a52"><b>晴空</b><span>sky · 默认</span></div>
+      <div class="paper pi" data-paper="cream" style="background:#fbf3df;color:#4b3a2a"><b>奶油</b><span>cream</span></div>
+      <div class="paper pi" data-paper="tomato" style="background:#fff4e4;color:#3d1f18"><b>番茄</b><span>tomato</span></div>
+      <div class="paper pi" data-paper="rose" style="background:#fff1f3;color:#4a2a31"><b>蜜桃</b><span>rose</span></div>
+      <div class="paper pi" data-paper="sketch" style="background:#f5f0e6;color:#3b3832"><b>铅笔</b><span>sketch</span></div>
+      <div class="paper pi" data-paper="mint" style="background:#eaf6f2;color:#17403a"><b>薄荷</b><span>mint</span></div>
+      <div class="paper pi" data-paper="obsidian" style="background:#12100c;color:#f0e2c0;border-color:rgba(240,226,192,.3)"><b>曜石</b><span>obsidian</span></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

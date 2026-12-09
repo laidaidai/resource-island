@@ -2,7 +2,7 @@
  * 站点基础信息 —— 想改名字/简介/链接，只改这里
  */
 export const SITE = {
-    name: '我的个人站',
+    name: '小鱼的知识库',
     mark: '知',
     tagline: '知识库 · 设计系统 · 微动效 · 提示词',
     description: '我的个人网站：整理的知识库、收集的设计资源与提示词，翻一翻就能用。',
@@ -71,5 +71,13 @@ export const SKILL_NOTES: Record<string, { name?: string; blurb: string }> = {
     'animal-island-ui-style': {
         name: '动物岛 UI 风格',
         blurb: '奶油底、青绿主色、50px 胶囊按钮、3D 按压感，43 个 React 组件。',
+    },
+    'agents-md': {
+        name: 'AGENTS.md 生成器',
+        blurb: '按项目实情生成或补全 AGENTS.md：自带中英基线、事实发现、歧义先问，保留原文不擅自删改。',
+    },
+    'theme-ui-spec': {
+        name: '主题与 UI 规范',
+        blurb: '管理主题注册表与设计 Token，导出 CSS 变量，约束渐进式披露布局与交互标准。',
     },
 };

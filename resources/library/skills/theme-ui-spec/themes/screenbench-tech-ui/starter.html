@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>极客玻璃风 · 17 种风格一块屏 — screenbench-tech-ui</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+/* 演示页外壳，不属于主题本体 */
+*{box-sizing:border-box}
+html,body{margin:0;background:#f5f5f7}
+body{overflow-x:hidden}
+.sb-inner{width:min(calc(1280 * var(--sb-u)),100%);margin:0 auto}
+.sb-hero h1 > span{display:block}
+</style>
+</head>
+<body>
+
+<div class="sb-wrap">
+<div class="sb" data-sb="light">
+
+  <!-- 玻璃胶囊导航 -->
+  <nav class="sb-nav">
+    <span class="sb-brand"><i></i>SCREENBENCH</span>
+    <span class="sb-navlinks">
+      <a href="#styles" class="on">风格</a>
+      <a href="#wall">卡墙</a>
+      <a href="#specs">技术</a>
+      <a href="#price">定价</a>
+    </span>
+    <span class="sb-pro">PRO</span>
+    <span class="sb-mono" style="color:var(--sb-muted)">中 / EN</span>
+    <button class="sb-btn sb-btn--sm">立即购买</button>
+  </nav>
+
+  <!-- Hero -->
+  <header class="sb-hero">
+    <div class="sb-glow"></div>
+    <div class="sb-inner sb-hero-grid">
+      <div>
+        <p class="sb-eyebrow">Design System / Build 1.4.0</p>
+        <h1 class="sb-display" style="margin-top:calc(22 * var(--sb-u))">
+          <span>One screen.</span>
+          <span>17 styles<span style="display:inline-block;width:.17em;height:.17em;background:var(--sb-gold);margin-left:.08em;vertical-align:.02em"></span></span>
+        </h1>
+        <p class="sb-lead" style="margin-top:calc(26 * var(--sb-u))">
+          一套可买断的界面风格系统。同一个数据模型，换一层皮肤就换一种气质——从纸感手作到极客金属，十七套风格全部走同一份 token。
+        </p>
+        <div class="sb-hero-actions">
+          <button class="sb-btn">买断整套 · ¥299</button>
+          <button class="sb-btn sb-btn--ghost">看风格墙</button>
+        </div>
+        <div class="sb-hero-meta">
+          <div><b>17</b><span class="sb-mono">STYLES</span></div>
+          <div><b>60</b><span class="sb-mono">FPS / 3D QUEUE</span></div>
+          <div><b>4K</b><span class="sb-mono">EXPORT</span></div>
+          <div><b>12<span style="font-size:.5em"> MB</span></b><span class="sb-mono">NO DEPS</span></div>
+        </div>
+      </div>
+
+      <div style="padding-bottom:calc(6 * var(--sb-u))">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:calc(10 * var(--sb-u))">
+          <span class="sb-mono" style="color:var(--sb-muted)">PALETTE / 17 STYLES</span>
+          <span class="sb-mono sb-gold">01—17</span>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:calc(4 * var(--sb-u));height:calc(52 * var(--sb-u));margin-bottom:calc(20 * var(--sb-u))">
+          <i style="flex:1;background:#efe3bd;height:calc(44 * var(--sb-u))"></i><i style="flex:1;background:#1d1d1f;height:calc(44 * var(--sb-u))"></i><i style="flex:1;background:#ffd23f;height:calc(44 * var(--sb-u))"></i><i style="flex:1;background:#0b0b0e;height:calc(44 * var(--sb-u))"></i><i style="flex:1;background:#dcdce1;height:calc(44 * var(--sb-u))"></i><i style="flex:1;background:#c9a227;height:calc(44 * var(--sb-u))"></i><i style="flex:1;background:#2f3b52;height:calc(44 * var(--sb-u))"></i><i style="flex:1;background:#e8e6df;height:calc(44 * var(--sb-u))"></i><i style="flex:1;background:#17171a;height:calc(44 * var(--sb-u))"></i><i style="flex:1;background:#f0c8d8;height:calc(44 * var(--sb-u))"></i><i style="flex:1;background:#9fb8c8;height:calc(44 * var(--sb-u))"></i><i style="flex:1;background:#1b1b20;height:calc(44 * var(--sb-u))"></i><i style="flex:1;background:#e4c441;height:calc(44 * var(--sb-u))"></i><i style="flex:1;background:#f5f2ea;height:calc(44 * var(--sb-u))"></i><i style="flex:1;background:#22262e;height:calc(44 * var(--sb-u))"></i><i style="flex:1;background:#cbb994;height:calc(44 * var(--sb-u))"></i><i style="flex:1;background:#8a6b00;height:calc(44 * var(--sb-u))"></i>
+        </div>
+        <div class="sb-card" style="padding:calc(26 * var(--sb-u))">
+          <div class="sb-card-top">
+            <span class="sb-card-id">INDEX / STYLE-01—17</span>
+            <span class="sb-dot"></span>
+          </div>
+          <ul style="list-style:none;margin:0;padding:0;display:grid;gap:calc(10 * var(--sb-u))">
+            <li style="display:flex;justify-content:space-between;font-size:calc(13 * var(--sb-u))"><span>Paper Ink</span><span class="sb-mono sb-gold">01</span></li>
+            <li style="display:flex;justify-content:space-between;font-size:calc(13 * var(--sb-u))"><span>Editorial Glass</span><span class="sb-mono sb-gold">02</span></li>
+            <li style="display:flex;justify-content:space-between;font-size:calc(13 * var(--sb-u))"><span>Neo Deck</span><span class="sb-mono sb-gold">03</span></li>
+            <li style="display:flex;justify-content:space-between;font-size:calc(13 * var(--sb-u))"><span>Cold Terminal</span><span class="sb-mono sb-gold">04</span></li>
+            <li style="display:flex;justify-content:space-between;font-size:calc(13 * var(--sb-u));color:var(--sb-muted)"><span>… 13 more</span><span class="sb-mono">05—17</span></li>
+          </ul>
+          <div style="margin-top:calc(18 * var(--sb-u));display:flex;gap:calc(4 * var(--sb-u))">
+            <i style="flex:1;height:calc(3 * var(--sb-u));background:var(--sb-ink)"></i>
+            <i style="flex:1;height:calc(3 * var(--sb-u));background:var(--sb-gold)"></i>
+            <i style="flex:1;height:calc(3 * var(--sb-u));background:var(--sb-line)"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3D 手机队列 -->
+  <section class="sb-section" id="styles">
+    <div class="sb-inner">
+      <div style="display:flex;align-items:end;justify-content:space-between;gap:calc(40 * var(--sb-u))">
+        <div>
+          <p class="sb-eyebrow">02 / Device queue</p>
+          <h2 class="sb-h2" style="margin-top:calc(14 * var(--sb-u))">同一只手<br>翻出五种脾气</h2>
+        </div>
+        <p class="sb-body" style="max-width:26em">五台机身，扇面排开，绕一条 360° 刻度条旋转。真实的厚度、真实的玻璃反光——不是五张并排的截图。</p>
+      </div>
+
+      <div class="sb-stage" style="margin-top:calc(40 * var(--sb-u))">
+        <div class="sb-deck">
+
+          <div class="sb-phone sb-float" style="--x:calc(-372 * var(--sb-u));--y:calc(10 * var(--sb-u));--z:calc(-300 * var(--sb-u));--ry:30deg;animation-delay:-1.2s">
+            <span class="sb-island"></span>
+            <div class="sb-screen" style="--sb-fill:rgba(0,0,0,.05)">
+              <div class="sb-mini">
+                <span class="sb-mini-eyebrow">Paper Ink</span>
+                <span class="sb-mini-title">静下心<br>再写一页</span>
+                <span class="sb-mini-line" style="width:80%"></span>
+                <span class="sb-mini-line" style="width:56%"></span>
+                <div class="sb-mini-card"><span class="sb-mini-bar" style="--w:72%"></span><span class="sb-mini-line" style="width:40%"></span></div>
+                <div class="sb-mini-chart"><i style="--h:34%"></i><i style="--h:58%"></i><i style="--h:46%"></i><i style="--h:80%"></i><i style="--h:62%"></i></div>
+                <div class="sb-mini-card">
+                  <div style="display:flex;justify-content:space-between;font-family:var(--sb-mono);font-size:calc(6.5 * var(--sb-u));opacity:.7"><span>本周</span><span>+12%</span></div>
+                  <span class="sb-mini-line" style="width:64%"></span>
+                  <span class="sb-mini-line" style="width:38%"></span>
+                </div>
+                <div class="sb-mini-foot"><i class="on"></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sb-phone sb-float" style="--x:calc(-186 * var(--sb-u));--y:calc(2 * var(--sb-u));--z:calc(-140 * var(--sb-u));--ry:15deg;animation-delay:-2.4s">
+            <span class="sb-island"></span>
+            <div class="sb-screen sb-screen--dark">
+              <div class="sb-mini">
+                <span class="sb-mini-eyebrow" style="color:#e4c441">Cold Terminal</span>
+                <span class="sb-mini-title">Build<br>0.4.2</span>
+                <div class="sb-mini-phone-row">
+                  <span class="sb-mini-chip gold"></span><span class="sb-mini-chip"></span><span class="sb-mini-chip"></span>
+                </div>
+                <div class="sb-mini-card"><span class="sb-mini-bar" style="--w:88%;background:#e4c441"></span><span class="sb-mini-line" style="width:62%"></span></div>
+                <div class="sb-mini-chart" style="height:calc(52 * var(--sb-u))"><i style="--h:44%"></i><i style="--h:70%"></i><i style="--h:38%"></i><i style="--h:88%"></i><i style="--h:56%"></i><i style="--h:74%"></i></div>
+                <div class="sb-mini-foot"><i></i><i class="on"></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sb-phone sb-float" style="--x:0px;--y:calc(-6 * var(--sb-u));--z:0px;animation-delay:-.4s;width:calc(266 * var(--sb-u));height:calc(548 * var(--sb-u));margin:calc(-274 * var(--sb-u)) 0 0 calc(-133 * var(--sb-u))">
+            <span class="sb-island"></span>
+            <div class="sb-screen sb-screen--dark" style="--sb-fill:rgba(255,255,255,.08)">
+              <div class="sb-mini" style="padding-top:calc(34 * var(--sb-u))">
+                <span class="sb-mini-eyebrow" style="color:#e4c441">Screenbench / Pro</span>
+                <span class="sb-mini-title" style="font-size:calc(26 * var(--sb-u))">One screen.<br>17 styles.</span>
+                <span class="sb-mini-line" style="width:86%;background:#f5f5f7"></span>
+                <span class="sb-mini-line" style="width:64%;background:#f5f5f7"></span>
+                <div style="display:flex;gap:calc(6 * var(--sb-u));margin-top:calc(4 * var(--sb-u))">
+                  <span style="flex:1;height:calc(28 * var(--sb-u));border-radius:999px;background:#e4c441"></span>
+                  <span style="flex:1;height:calc(28 * var(--sb-u));border-radius:999px;border:1px solid rgba(255,255,255,.2)"></span>
+                </div>
+                <div class="sb-mini-card" style="background:rgba(255,255,255,.06);margin-top:calc(6 * var(--sb-u))">
+                  <div style="display:flex;justify-content:space-between;font-family:var(--sb-mono);font-size:calc(7 * var(--sb-u));opacity:.8"><span>STYLE LOAD</span><span>17 / 17</span></div>
+                  <span class="sb-mini-bar" style="--w:100%;background:#e4c441"></span>
+                </div>
+                <div class="sb-mini-card" style="background:rgba(255,255,255,.06)">
+                  <span class="sb-mini-line" style="width:70%"></span>
+                  <span class="sb-mini-line" style="width:44%"></span>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:calc(5 * var(--sb-u))">
+                  <span style="height:calc(26 * var(--sb-u));border-radius:calc(6 * var(--sb-u));background:#efe3bd"></span>
+                  <span style="height:calc(26 * var(--sb-u));border-radius:calc(6 * var(--sb-u));background:#ffd23f"></span>
+                  <span style="height:calc(26 * var(--sb-u));border-radius:calc(6 * var(--sb-u));background:#ff70b5"></span>
+                  <span style="height:calc(26 * var(--sb-u));border-radius:calc(6 * var(--sb-u));background:#4d6bff"></span>
+                  <span style="height:calc(26 * var(--sb-u));border-radius:calc(6 * var(--sb-u));background:#3ddc97"></span>
+                  <span style="height:calc(26 * var(--sb-u));border-radius:calc(6 * var(--sb-u));background:rgba(255,255,255,.12)"></span>
+                </div>
+                <div class="sb-mini-foot" style="border-color:rgba(255,255,255,.12)"><i class="on"></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sb-phone sb-float" style="--x:calc(186 * var(--sb-u));--y:calc(2 * var(--sb-u));--z:calc(-140 * var(--sb-u));--ry:-15deg;animation-delay:-3.1s">
+            <span class="sb-island"></span>
+            <div class="sb-screen">
+              <div class="sb-mini">
+                <span class="sb-mini-eyebrow" style="color:#8a6b00">Editorial Glass</span>
+                <span class="sb-mini-title" style="font-family:Georgia,"Songti SC",serif;font-weight:400;text-transform:none;letter-spacing:0">映间<br>早报</span>
+                <span class="sb-mini-line" style="width:74%"></span>
+                <span class="sb-mini-line" style="width:90%"></span>
+                <span class="sb-mini-line" style="width:52%"></span>
+                <div class="sb-mini-card"><span class="sb-mini-bar" style="--w:64%;background:#8a6b00"></span></div>
+                <div class="sb-mini-card" style="background:rgba(0,0,0,.04)">
+                  <span style="font-family:var(--sb-mono);font-size:calc(6.5 * var(--sb-u));letter-spacing:.16em;opacity:.6">ISSUE 42</span>
+                  <span class="sb-mini-line" style="width:72%"></span>
+                  <span class="sb-mini-line" style="width:46%"></span>
+                </div>
+                <div class="sb-mini-chart" style="height:calc(44 * var(--sb-u))"><i style="--h:40%;background:#8a6b00"></i><i style="--h:64%;background:#8a6b00"></i><i style="--h:52%;background:#8a6b00"></i><i style="--h:76%;background:#8a6b00"></i></div>
+                <div class="sb-mini-foot"><i class="on"></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sb-phone sb-float" style="--x:calc(372 * var(--sb-u));--y:calc(10 * var(--sb-u));--z:calc(-300 * var(--sb-u));--ry:-30deg;animation-delay:-4.3s">
+            <span class="sb-island"></span>
+            <div class="sb-screen sb-screen--dark">
+              <div class="sb-mini">
+                <span class="sb-mini-eyebrow" style="color:#e4c441">Neo Deck</span>
+                <span class="sb-mini-title" style="font-size:calc(22 * var(--sb-u))">说得<br>狠一点</span>
+                <div class="sb-mini-phone-row"><span class="sb-mini-chip gold"></span><span class="sb-mini-chip" style="background:#ff70b5"></span><span class="sb-mini-chip" style="background:#4d6bff"></span></div>
+                <div class="sb-mini-card"><span class="sb-mini-bar" style="--w:80%;background:#ff70b5"></span><span class="sb-mini-line" style="width:50%"></span></div>
+                <div class="sb-mini-chart" style="height:calc(46 * var(--sb-u))"><i style="--h:52%;background:#ffd23f"></i><i style="--h:80%;background:#ff70b5"></i><i style="--h:38%;background:#4d6bff"></i><i style="--h:64%;background:#3ddc97"></i></div>
+                <div class="sb-mini-foot" style="border-color:rgba(255,255,255,.12)"><i></i><i></i><i class="on"></i><i></i></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="sb-dial">
+          <span>0°</span>
+          <span class="ticks">
+            <i></i><i></i><i></i><i class="big"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="big"></i><i></i><i></i><i></i><i></i><i class="big"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="big"></i><i></i><i></i><i></i>
+          </span>
+          <span>360°</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 风格卡墙 -->
+  <section class="sb-section sb-section--tight" id="wall" style="background:var(--sb-card);border-top:1px solid var(--sb-line);border-bottom:1px solid var(--sb-line)">
+    <div class="sb-inner">
+      <div style="display:flex;align-items:end;justify-content:space-between;margin-bottom:calc(34 * var(--sb-u))">
+        <div>
+          <p class="sb-eyebrow">03 / Style wall</p>
+          <h2 class="sb-h2" style="margin-top:calc(12 * var(--sb-u))">十七张牌，随时换</h2>
+        </div>
+        <span class="sb-mono" style="color:var(--sb-muted)">GRID 3 × 2 · SEE ALL →</span>
+      </div>
+
+      <div class="sb-wall">
+        <article class="sb-card">
+          <div class="sb-card-top"><span class="sb-card-id">STYLE-01</span><span class="sb-dot" style="--c:#e4c441"></span></div>
+          <div class="sb-preview" style="--c:#efe3bd"><span class="t">Paper<br>Ink</span><span class="b"><i></i><i></i><i style="flex:.5"></i></span></div>
+          <h3>纸墨手绘</h3><p>奶油纸、墨线、硬影。适合需要亲和力的工具与小屏。</p>
+        </article>
+
+        <article class="sb-card">
+          <div class="sb-card-top"><span class="sb-card-id">STYLE-02</span><span class="sb-dot" style="--c:#1d1d1f"></span></div>
+          <div class="sb-preview sb-preview--dark" style="--c:#1d1d1f"><span class="t">Margin<br>Editorial</span><span class="b"><i></i><i style="flex:.4"></i></span></div>
+          <h3>映间玻璃</h3><p>暖纸画布 + 衬线大标题，留白优先的内容流首页。</p>
+        </article>
+
+        <article class="sb-card">
+          <div class="sb-card-top"><span class="sb-card-id">STYLE-03</span><span class="sb-dot" style="--c:#ff70b5"></span></div>
+          <div class="sb-preview" style="--c:#ffd23f"><span class="t">Neo<br>Deck</span><span class="b"><i style="background:#111"></i><i style="background:#ff70b5"></i></span></div>
+          <h3>新粗野主义</h3><p>4px 黑边 + 8px 硬影 + 190px 字阶，一页一个观点。</p>
+        </article>
+
+        <article class="sb-card">
+          <div class="sb-card-top"><span class="sb-card-id">STYLE-04</span><span class="sb-dot" style="--c:#0b0b0e"></span></div>
+          <div class="sb-preview sb-preview--dark" style="--c:#0b0b0e"><span class="t">Cold<br>Terminal</span><span class="b"><i style="background:#e4c441"></i><i style="background:#e4c441;flex:.3"></i></span></div>
+          <h3>冷终端</h3><p>纯黑舞台 + 等宽字，只给数字留位置。</p>
+        </article>
+
+        <article class="sb-card">
+          <div class="sb-card-top"><span class="sb-card-id">STYLE-05</span><span class="sb-dot" style="--c:#c9c9ce"></span></div>
+          <div class="sb-preview" style="--c:#dcdce1"><span class="t">Studio<br>Grid</span><span class="b"><i></i><i></i><i></i></span></div>
+          <h3>工作室栅格</h3><p>12 栏硬栅格，图片说话，文字只做注脚。</p>
+        </article>
+
+        <article class="sb-card" style="background:linear-gradient(165deg,#1b1b20,#0b0b0e);border-color:rgba(255,255,255,.1)">
+          <div class="sb-card-top"><span class="sb-card-id" style="color:rgba(245,245,247,.5)">STYLE-06—17</span><span class="sb-dot"></span></div>
+          <div style="height:calc(150 * var(--sb-u));display:grid;place-items:center;border-radius:var(--sb-r-md);background:rgba(255,255,255,.04)">
+            <span class="sb-display" style="font-size:calc(44 * var(--sb-u));color:var(--sb-gold-bright)">+12</span>
+          </div>
+          <h3 style="color:#f5f5f7">还有十二套</h3><p style="color:rgba(245,245,247,.6)">金属、夜航、报纸、终端、印刷……买断后全部解锁。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 技术参数 -->
+  <section class="sb-section sb-section--tight" id="specs">
+    <div class="sb-inner">
+      <p class="sb-eyebrow">04 / Specs</p>
+      <div class="sb-specs" style="margin-top:calc(20 * var(--sb-u))">
+        <div class="sb-spec"><b>17</b><span>Styles included</span></div>
+        <div class="sb-spec"><b>0</b><span>Runtime deps</span></div>
+        <div class="sb-spec"><b>60<span style="font-size:.45em"> fps</span></b><span>3D queue</span></div>
+        <div class="sb-spec"><b>1<span style="font-size:.45em"> file</span></b><span>Theme.css</span></div>
+      </div>
+      <p class="sb-body" style="margin-top:calc(22 * var(--sb-u));max-width:52em">
+        全部尺寸走 <span class="sb-mono sb-gold">--sb-u = 100cqw / 1440</span>，容器一变整页等比；深浅两套 token 只换七个值，构件一行不改。字体缺失时退回 Helvetica Neue 与 SF Mono，版式不塌。
+      </p>
+    </div>
+  </section>
+
+  <!-- 买断定价（深色） -->
+  <section class="sb-section sb-dark" id="price">
+    <div class="sb-inner sb-price">
+      <div>
+        <p class="sb-eyebrow">05 / Buyout</p>
+        <h2 class="sb-h2" style="margin-top:calc(14 * var(--sb-u))">买一次<br>用到下个项目</h2>
+        <p class="sb-lead" style="margin-top:calc(22 * var(--sb-u));color:rgba(245,245,247,.62)">不订阅、不按项目计费、不埋水印。一次买断，十七套风格与后续小版本更新都在里面。</p>
+        <div style="display:flex;gap:calc(26 * var(--sb-u));margin-top:calc(34 * var(--sb-u))">
+          <div><span class="sb-mono" style="color:rgba(245,245,247,.5)">LICENSE</span><p class="sb-h3" style="margin-top:calc(6 * var(--sb-u));color:#f5f5f7">商用 / 无限项目</p></div>
+          <div><span class="sb-mono" style="color:rgba(245,245,247,.5)">UPDATES</span><p class="sb-h3" style="margin-top:calc(6 * var(--sb-u));color:#f5f5f7">1.x 免费</p></div>
+        </div>
+      </div>
+
+      <div class="sb-pricecard">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="sb-mono" style="color:rgba(245,245,247,.55);letter-spacing:.16em">SCREENBENCH / PRO</span>
+          <span class="sb-pro">BUYOUT</span>
+        </div>
+        <div class="sb-amount"><b>¥299</b><span class="sb-mono" style="color:rgba(245,245,247,.5)">/ 一次性</span></div>
+        <p class="sb-mono" style="color:rgba(245,245,247,.45);margin:0">原价 ¥499 · 前 500 份</p>
+        <ul class="sb-feats">
+          <li>17 套风格，含深浅两版 token</li>
+          <li>theme.css + starter.html，零依赖</li>
+          <li>Figma 变量表与命名对照</li>
+          <li>商用授权，不限项目数量</li>
+        </ul>
+        <button class="sb-btn sb-btn--gold">立即买断</button>
+        <p class="sb-mono" style="text-align:center;color:rgba(245,245,247,.4);margin:calc(12 * var(--sb-u)) 0 0">7 天无理由退款</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sb-footer">
+    <span>Screenbench © 2026</span>
+    <span>Theme · screenbench-tech-ui</span>
+    <span>Built with theme-ui-spec</span>
+  </footer>
+
+</div>
+</div>
+
+<script>
+/* 入场：只做一次，位移 24u */
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.sb-card,.sb-specs,.sb-stage,.sb-hero-meta').forEach(el=>{
+  el.classList.add('sb-rise'); io.observe(el);
+});
+</script>
+</body>
+</html>

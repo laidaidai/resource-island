@@ -1,0 +1,34 @@
+﻿theme_id,kind,name,anchor,summary,priority
+paper-ink-handdrawn-ui,component,训练模块卡,themes/paper-ink-handdrawn-ui/SPEC.md,一张卡同时覆盖 surface/edge/shadow/primary/line/danger/text/state 八类属性,1
+paper-ink-handdrawn-ui,component,动作与进度控件族,themes/paper-ink-handdrawn-ui/SPEC.md,按钮层级、危险操作、只读进度、可调滑杆、计时舞台,2
+paper-ink-handdrawn-ui,page,六类页面骨架,themes/paper-ink-handdrawn-ui/SPEC.md,Dashboard / List / Report / Focus / Settings / Empty,1
+paper-ink-handdrawn-ui,pattern,跨端移植,themes/paper-ink-handdrawn-ui/SPEC.md,小程序 / H5 / 桌面网页的壳差异与降级,3
+paper-ink-handdrawn-ui,asset,page-atlas,themes/paper-ink-handdrawn-ui/SPEC.md,六种页面骨架可视化样板（资产文件待补充）,1
+paper-ink-handdrawn-ui,asset,lab,themes/paper-ink-handdrawn-ui/SPEC.md,学习 / 财务 / 习惯三种产品气质（资产文件待补充）,2
+screenbench-tech-ui,component,3D 手机队列,themes/screenbench-tech-ui/SPEC.md,perspective 1500px、17 台双面机身、canvas 360° 刻度条,1
+screenbench-tech-ui,component,玻璃胶囊导航,themes/screenbench-tech-ui/SPEC.md,多层投影玻璃、Pro 标记、双语切换,2
+screenbench-tech-ui,component,风格卡墙,themes/screenbench-tech-ui/SPEC.md,逐卡 --c 主题色、STYLES 数据驱动,1
+screenbench-tech-ui,page,单页营销站,themes/screenbench-tech-ui/SPEC.md,hero 舞台 → 3D 队列 → 卡墙 → 技术参数 → 买断定价,1
+screenbench-tech-ui,asset,index,themes/screenbench-tech-ui/SPEC.md,完整可运行站点骨架（styles.css + app.js，资产文件待补充）,1
+margin-editorial-ui,principle,四分法编辑排版,,Serif 衬线大标题(≥16px) + Sans 正文 + Mono 等宽数据(tabular-nums) + Eyebrow 眉标，靠留白梯度与面块分割严禁 hr/虚线,1
+margin-editorial-ui,component,高透玻璃仪表盘,,足迹热力图卡 + 21st 点阵天气引擎(166ms逐帧11种天气)，soft/liquid/flat 三档磨砂,1
+margin-editorial-ui,component,无框裸卡信息流,,去白底无内边距无外框，封面图圆角直接排印 + Mono 数据眉标 + 物理弹簧悬浮微交互,1
+margin-editorial-ui,material,三档物理玻璃材质,,soft(20px磨砂) / liquid(24px+SVG斯涅尔折射n=1.5) / flat(实底兜底) 通过 data-mg-glass 切换,1
+margin-editorial-ui,material,流动底图与四层暖灰阴影,,WebGL2 流动着色器(ice/silk/aurora)+Scrim渐隐；4层暖灰阴影 --mg-sh-xs~lg + 2dppx 0.5px 发丝环 --mg-ring,2
+margin-editorial-ui,page,全页面与浮层骨架,,覆盖首页/工作台、详情/播放、列表/收藏/历史、设置页、居中弹窗/Blur遮罩/高透Toast、沉浸式音乐模式六大骨架,1
+margin-editorial-ui,pattern,1到100零侵入换肤,themes/margin-editorial-ui/SPEC.md,将宿主 --bg/--primary/--radius/--shadow 映射到 --mg-*，作用域收敛至根容器清除硬编码色值与虚线，支持一键回滚,1
+neo-brutalist-deck-ui,principle,五条设计语法,themes/neo-brutalist-deck/SPEC.md,四条同时成立：奶油纸 + 48px 栅格、4px 纯黑描边、8px 零模糊硬影、五色高饱和平涂、190px 起跳字阶。缺一条就退回普通卡片风。,1
+neo-brutalist-deck-ui,component,胶囊标签与圆形贴纸,themes/neo-brutalist-deck/SPEC.md,黄胶囊标签（4px 边 + 6px 硬影，行高 56）+ 粉圆贴纸（8px 硬影，24s 慢转），封面与结尾的点睛件。,1
+neo-brutalist-deck-ui,component,白卡与彩色面卡,themes/neo-brutalist-deck/SPEC.md,data-c 换底色、data-tone 只给图标上色；蓝与橙面上自动转白字；22px 圆角 + 40 内边距。,1
+neo-brutalist-deck-ui,component,目录色卡,themes/neo-brutalist-deck/SPEC.md,110px 编号顶到上沿、标题 46、说明 24 压底，五色各一，一次把大纲讲完。,2
+neo-brutalist-deck-ui,component,要点卡与图标块,themes/neo-brutalist-deck/SPEC.md,100px 图标块（4px 边 + 5px 硬影）+ 56px 标题 + 24px 说明 + 底部黑底黄字数据片，用于三到四条并列结论。,1
+neo-brutalist-deck-ui,component,大数字块与数据片,themes/neo-brutalist-deck/SPEC.md,330×330 章节号码块与全宽数字面板：黄底、6px 白边、14px 粉影，数字 180–300。,1
+neo-brutalist-deck-ui,component,表格与高亮列,themes/neo-brutalist-deck/SPEC.md,黑表头、3px 行线、首列 600 字重，hl 列黄底、表头 hl 粉底；外层 4px 边 + 8px 硬影。,1
+neo-brutalist-deck-ui,component,图表三型,themes/neo-brutalist-deck/SPEC.md,柱 / 折线 / 环；4px 笔画、8×6 虚线网格、白底黑边数据点、柱体 drop-shadow 6px 硬影。,2
+neo-brutalist-deck-ui,component,进度条与眉标,themes/neo-brutalist-deck/SPEC.md,20px 胶囊进度条（3px 描边、当前段黄）+ 36px 黄色眉标，用于章节页与长稿导航。,3
+neo-brutalist-deck-ui,page,十五种页型骨架,themes/neo-brutalist-deck/SPEC.md,3 骨架页（封面/目录/章节）+ 8 讲述页 + 3 关系页 + 1 收尾；画布内边距 84/140/96，内容区 1640×900。,1
+neo-brutalist-deck-ui,material,奶油栅格纸与浮球底图,themes/neo-brutalist-deck/SPEC.md,48px 栅格线（1px、8%）打底；五色浮球 4px 黑边 + 14px 黑影，圆角在 39%–61% 间呼吸，18s 一循环。,1
+neo-brutalist-deck-ui,pattern,1920 画布 --u 缩放,themes/neo-brutalist-deck/SPEC.md,container 查询取 --u = 100cqw/1920，所有尺寸 calc(N * --u)；换个宽度整套等比跟随。,1
+neo-brutalist-deck-ui,pattern,入场 slam / pop / rise,themes/neo-brutalist-deck/SPEC.md,三支入场动效按 0.08s 递延；元素默认可见，动画只叠加，导出与截图都是完成态。,2
+neo-brutalist-deck-ui,pattern,反白页换肤,themes/neo-brutalist-deck/SPEC.md,只换纸、墨、栅格线、硬影四个值，构件一行不改；白卡不上黑页。,2
+neo-brutalist-deck-ui,asset,theme.css 与 starter.html,themes/neo-brutalist-deck/SPEC.md,可复用样式表 + 10 页可直接改文案的示例，复制即开工。,1

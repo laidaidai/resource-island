@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新粗野主义演示风 · 主题样板 — neo-brutalist-deck-ui</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+/* ---- 演示页外壳（不属于主题本体，只是把这套 token 摆出来给人看） ---- */
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#f3e6cc;padding:0 0 80px}
+.wrap{width:min(1520px,calc(100% - 48px));margin:0 auto}
+
+.top{padding:64px 0 34px}
+.top h1{font-size:clamp(30px,3.4vw,52px);font-weight:600;line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;color:#111}
+.top p{margin:0;font-size:15px;line-height:1.7;color:#4a4a4a;max-width:62ch}
+.top .path{margin-top:18px;display:inline-block;font-family:"Archivo","Helvetica Neue",monospace;font-size:12px;font-weight:600;background:#111;color:#ffd23f;padding:6px 12px;border-radius:8px}
+
+.deck{display:flex;flex-direction:column;gap:56px}
+.item{display:flex;flex-direction:column}
+.deck-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 4px 0;font-size:12px;font-weight:600;letter-spacing:.06em;color:#7a6a54;text-transform:uppercase}
+.deck-foot b{color:#111;font-family:"Archivo","Helvetica Neue",monospace;font-weight:600}
+.nb-frame{box-shadow:0 18px 40px -20px rgba(17,17,17,.45);border:0}
+
+/* 演示用补充件 */
+.nb-demo{flex:none;width:96px;height:96px;background:#fff2dc}
+.nb-demo--edge{border:4px solid #111}
+.nb-demo--shadow{background:#fff;border:4px solid #111;box-shadow:8px 8px 0 #111}
+.nb-demo--radius{background:#ffd23f;border:4px solid #111;border-radius:22px}
+.nb-demo--pill{background:#4d6bff;border:4px solid #111;border-radius:999px;width:120px;height:56px}
+.mini{display:flex;align-items:center;gap:22px}
+.mini b{display:block;font-size:36px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.mini span{display:block;font-size:19px;color:#4a4a4a;margin-top:8px;font-weight:500}
+
+.chart{width:100%;flex:1;min-height:0;display:block;overflow:visible}
+.chart text{font-family:"Archivo","Helvetica Neue","PingFang SC",sans-serif;font-weight:600;fill:#111}
+.chart .axis{fill:#4a4a4a;font-weight:500}
+.chart .hard{filter:drop-shadow(6px 6px 0 #111)}
+
+@media (max-width:820px){
+  .nb-slide{padding:calc(84 * var(--u)) calc(80 * var(--u)) calc(96 * var(--u))}
+}
+</style>
+</head>
+<body class="nb">
+
+<div class="wrap top">
+  <h1>新粗野主义演示风</h1>
+  <p>从「新粗野主义-网页PPT.html」里提炼的一套可复用皮肤：奶油纸栅格底、4px 纯黑描边、8px 零模糊硬影、五种高饱和平涂、190px 起跳的字阶。下面 10 页全部只由 <b>theme.css</b> 渲染，没有图片、没有框架。</p>
+  <span class="path">theme-ui-spec / themes / neo-brutalist-deck</span>
+</div>
+
+<main class="wrap deck">
+
+  <!-- 01 封面 -->
+  <figure class="item">
+    <div class="nb-frame">
+      <article class="nb-slide" data-layout="cover">
+        <div class="nb-blobfield" aria-hidden="true">
+          <i class="nb-blob" style="width:32%;top:-13%;right:-6%;background:var(--nb-yellow)"></i>
+          <i class="nb-blob" style="width:27%;bottom:-16%;right:6%;background:var(--nb-pink);animation-delay:-6s"></i>
+          <i class="nb-blob" style="width:11%;bottom:-5%;right:34%;background:var(--nb-blue);animation-delay:-11s"></i>
+          <i class="nb-blob nb-blob--dot" style="width:4.6%;bottom:5%;left:31%;background:var(--nb-green)"></i>
+          <i class="nb-blob nb-blob--dot" style="width:3.8%;top:9%;left:47%;background:var(--nb-orange);animation-delay:-4s"></i>
+        </div>
+        <span class="nb-sticker" data-enter="pop" style="position:absolute;left:57%;top:25%;z-index:3">可<br>复用</span>
+        <div class="nb-cover">
+          <div class="nb-cover__text">
+            <span class="nb-tag" data-enter="pop">演示风</span>
+            <h2 class="nb-hero" data-enter="slam">粗一点<br>硬一点</h2>
+            <p class="nb-lead" data-enter="rise">奶油纸 · 4px 黑边 · 8px 硬影 · 五色平涂</p>
+            <p class="nb-meta" data-enter="rise">theme-ui-spec / neo-brutalist-deck-ui</p>
+            <p class="nb-meta nb-num" data-enter="rise">V1.0 · 2026.12</p>
+          </div>
+        </div>
+      </article>
+    </div>
+    <figcaption class="deck-foot"><b>01</b> 封面 · cover <span>1920 × 1080</span></figcaption>
+  </figure>
+
+  <!-- 02 目录 -->
+  <figure class="item">
+    <div class="nb-frame">
+      <article class="nb-slide" data-layout="agenda">
+        <div class="nb-blobfield" aria-hidden="true">
+          <i class="nb-blob nb-blob--dot" style="width:5%;bottom:10%;right:8%;background:var(--nb-green)"></i>
+          <i class="nb-blob nb-blob--dot" style="width:4%;top:12%;right:22%;background:var(--nb-blue);animation-delay:-5s"></i>
+          <i class="nb-blob nb-blob--dot" style="width:3.4%;bottom:22%;left:46%;background:var(--nb-orange);animation-delay:-9s"></i>
+        </div>
+        <div class="nb-head">
+          <h2 class="nb-title" data-enter="slam">一套皮肤，五个部件</h2>
+          <p class="nb-sub" data-enter="rise">从语法到用法，全部可直接复制</p>
+        </div>
+        <div class="nb-cards" style="--cols:5;--row-h:470">
+          <div class="nb-card nb-card--agenda" data-c="yellow" data-enter="pop">
+            <p class="nb-agenda-num nb-num">01</p>
+            <p class="nb-agenda-title">语法</p>
+            <p class="nb-agenda-desc">四条规则</p>
+          </div>
+          <div class="nb-card nb-card--agenda" data-c="pink" data-enter="pop">
+            <p class="nb-agenda-num nb-num">02</p>
+            <p class="nb-agenda-title">色板</p>
+            <p class="nb-agenda-desc">五个颜色</p>
+          </div>
+          <div class="nb-card nb-card--agenda" data-c="blue" data-enter="pop">
+            <p class="nb-agenda-num nb-num">03</p>
+            <p class="nb-agenda-title">字阶</p>
+            <p class="nb-agenda-desc">七级跳字</p>
+          </div>
+          <div class="nb-card nb-card--agenda" data-c="green" data-enter="pop">
+            <p class="nb-agenda-num nb-num">04</p>
+            <p class="nb-agenda-title">构件</p>
+            <p class="nb-agenda-desc">十三组件</p>
+          </div>
+          <div class="nb-card nb-card--agenda" data-c="orange" data-enter="pop">
+            <p class="nb-agenda-num nb-num">05</p>
+            <p class="nb-agenda-title">页型</p>
+            <p class="nb-agenda-desc">十五骨架</p>
+          </div>
+        </div>
+      </article>
+    </div>
+    <figcaption class="deck-foot"><b>02</b> 目录 · agenda <span>卡片底色 = --c</span></figcaption>
+  </figure>
+
+  <!-- 03 章节页（反白） -->
+  <figure class="item">
+    <div class="nb-frame">
+      <article class="nb-slide nb-dark" data-layout="section">
+        <div class="nb-blobfield" aria-hidden="true">
+          <i class="nb-blob" style="width:30%;top:-6%;right:2%;background:var(--nb-yellow)"></i>
+          <i class="nb-blob" style="width:24%;bottom:-12%;right:26%;background:var(--nb-pink);animation-delay:-7s"></i>
+          <i class="nb-blob nb-blob--dot" style="width:6.4%;bottom:14%;left:20%;background:var(--nb-blue);animation-delay:-3s"></i>
+        </div>
+        <div class="nb-section">
+          <div class="nb-blocknum nb-num" data-enter="pop">01</div>
+          <div class="nb-stack">
+            <p class="nb-kicker" data-enter="rise">第一部分</p>
+            <h2 class="nb-huge" data-enter="slam">设计语法</h2>
+            <p class="nb-mark" data-enter="rise" style="font-size:calc(34 * var(--u));font-weight:600">不用渐变，不靠模糊，只靠边和影</p>
+            <div class="nb-progress" data-enter="rise" style="width:32%;margin-top:calc(14 * var(--u))">
+              <i class="on"></i><i></i><i></i><i></i>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <figcaption class="deck-foot"><b>03</b> 章节页 · section + .nb-dark <span>纸变黑，墨变白，硬影换粉</span></figcaption>
+  </figure>
+
+  <!-- 04 四条规则 -->
+  <figure class="item">
+    <div class="nb-frame">
+      <article class="nb-slide" data-layout="points">
+        <div class="nb-blobfield" aria-hidden="true">
+          <i class="nb-blob" style="width:16%;bottom:-9%;left:-4%;background:var(--nb-green)"></i>
+          <i class="nb-blob" style="width:11%;bottom:-7%;right:16%;background:var(--nb-pink);animation-delay:-7s"></i>
+          <i class="nb-blob nb-blob--dot" style="width:4%;bottom:6%;right:31%;background:var(--nb-blue);animation-delay:-4s"></i>
+        </div>
+        <div class="nb-head">
+          <h2 class="nb-title" data-enter="slam">四条规则，缺一条就不像</h2>
+          <p class="nb-sub" data-enter="rise">所有判断都落在这四件事上：纸、边、影、色</p>
+        </div>
+        <div class="nb-cards" style="--cols:4;--row-h:560">
+          <div class="nb-card nb-card--point" data-tone="yellow" data-enter="pop">
+            <span class="nb-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 3v18"/></svg></span>
+            <p class="nb-point-title">奶油纸</p>
+            <p class="nb-point-desc">暖白纸底铺 48px 栅格线，格子只做底噪，永不出现在前景。</p>
+            <span class="nb-metric">#FFF2DC</span>
+          </div>
+          <div class="nb-card nb-card--point" data-tone="pink" data-enter="pop">
+            <span class="nb-icon"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17"/><rect x="8.5" y="8.5" width="7" height="7"/></svg></span>
+            <p class="nb-point-title">4px 黑边</p>
+            <p class="nb-point-desc">所有框同一种线：4px 纯黑实线。不做 1px 细线，不做描边渐变。</p>
+            <span class="nb-metric">4px solid</span>
+          </div>
+          <div class="nb-card nb-card--point" data-tone="blue" data-enter="pop">
+            <span class="nb-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="13" height="13"/><path d="M8 21h13V8"/></svg></span>
+            <p class="nb-point-title">8px 硬影</p>
+            <p class="nb-point-desc">零模糊、固定偏移，像贴纸压在纸上。全套只有 6 / 8 / 14 三档。</p>
+            <span class="nb-metric">8px 8px 0</span>
+          </div>
+          <div class="nb-card nb-card--point" data-tone="green" data-enter="pop">
+            <span class="nb-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"/><circle cx="15.5" cy="15.5" r="5"/></svg></span>
+            <p class="nb-point-title">五色平涂</p>
+            <p class="nb-point-desc">高饱和只作「面」，单页主色不超过 40% 面积；字永远是黑或白。</p>
+            <span class="nb-metric">5 色</span>
+          </div>
+        </div>
+      </article>
+    </div>
+    <figcaption class="deck-foot"><b>04</b> 要点页 · points <span>白色卡 + 彩色图标块</span></figcaption>
+  </figure>
+
+  <!-- 05 色板 -->
+  <figure class="item">
+    <div class="nb-frame">
+      <article class="nb-slide" data-layout="palette">
+        <div class="nb-blobfield" aria-hidden="true">
+          <i class="nb-blob nb-blob--dot" style="width:4%;top:11%;left:92%;background:var(--nb-blue)"></i>
+        </div>
+        <div class="nb-head">
+          <h2 class="nb-title" data-enter="slam">五种颜色，全部平涂</h2>
+          <p class="nb-sub" data-enter="rise">色只出现在面上；字只有黑与白两种，蓝和橙上转白字</p>
+        </div>
+        <div class="nb-cards" style="--cols:5;--row-h:400">
+          <div class="nb-swatch" data-c="yellow" data-enter="pop"><b>黄</b><span>#FFD23F</span></div>
+          <div class="nb-swatch" data-c="pink" data-enter="pop"><b>粉</b><span>#FF70B5</span></div>
+          <div class="nb-swatch" data-c="blue" data-enter="pop"><b>蓝</b><span>#4D6BFF</span></div>
+          <div class="nb-swatch" data-c="green" data-enter="pop"><b>绿</b><span>#3DDC97</span></div>
+          <div class="nb-swatch" data-c="orange" data-enter="pop"><b>橙</b><span>#FF7A3D</span></div>
+        </div>
+        <div class="nb-cards" style="--cols:3;--row-h:300;margin-top:calc(32 * var(--u))">
+          <div class="nb-card" data-enter="rise">
+            <div class="mini"><span class="nb-demo nb-demo--edge"></span><div><b>描边</b><span>4px solid #111</span></div></div>
+          </div>
+          <div class="nb-card" data-enter="rise">
+            <div class="mini"><span class="nb-demo nb-demo--shadow"></span><div><b>硬影</b><span>8px 8px 0 #111</span></div></div>
+          </div>
+          <div class="nb-card" data-enter="rise">
+            <div class="mini"><span class="nb-demo nb-demo--radius"></span><div><b>圆角</b><span>16 / 22 / 999px</span></div></div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <figcaption class="deck-foot"><b>05</b> 色板 · palette <span>体积只靠边与影</span></figcaption>
+  </figure>
+
+  <!-- 06 字阶 -->
+  <figure class="item">
+    <div class="nb-frame">
+      <article class="nb-slide" data-layout="type-scale">
+        <div class="nb-head">
+          <h2 class="nb-title" data-enter="slam">字阶只有七级，跳得够狠</h2>
+          <p class="nb-sub" data-enter="rise">从 190 到 25，中间不留暧昧尺寸；一页最多用三级</p>
+        </div>
+        <div class="nb-scale">
+          <div class="nb-scale-row" data-enter="rise"><em>190 / hero</em><span class="nb-num" style="font-size:calc(190 * var(--u))">粗</span><i>封面大标题</i></div>
+          <div class="nb-scale-row" data-enter="rise"><em>130 / huge</em><span style="font-size:calc(130 * var(--u))">硬一点</span><i>章节页 / 金句</i></div>
+          <div class="nb-scale-row" data-enter="rise"><em>80 / title</em><span style="font-size:calc(80 * var(--u))">奶油纸与黑边</span><i>内容页标题</i></div>
+          <div class="nb-scale-row" data-enter="rise"><em>44 / lead</em><span style="font-size:calc(44 * var(--u))">阴影永远 8px，永不模糊</span><i>导语、一句话观点</i></div>
+          <div class="nb-scale-row" data-enter="rise"><em>28 / meta</em><span style="font-size:calc(28 * var(--u));font-weight:500">正文之外的署名、日期、编号</span><i>署名、日期、编号</i></div>
+          <div class="nb-scale-row" data-enter="rise"><em>25 / body</em><span style="font-size:calc(25 * var(--u));font-weight:500">说明文字 25 / 1.8，一行不超过 40 字</span><i>卡片说明、正文</i></div>
+        </div>
+      </article>
+    </div>
+    <figcaption class="deck-foot"><b>06</b> 字阶 · type-scale <span>章 / 题 / 引 / 文</span></figcaption>
+  </figure>
+
+  <!-- 07 大数字 -->
+  <figure class="item">
+    <div class="nb-frame">
+      <article class="nb-slide" data-layout="big-number">
+        <div class="nb-blobfield" aria-hidden="true">
+          <i class="nb-blob nb-blob--dot" style="width:3.6%;top:9%;left:64%;background:var(--nb-green)"></i>
+        </div>
+        <div class="nb-head">
+          <h2 class="nb-title" data-enter="slam">一套皮肤，装下十五页</h2>
+          <p class="nb-sub" data-enter="rise">四个骨架页 + 十一个内容页，换文案就是新稿</p>
+        </div>
+        <div class="nb-number" data-enter="pop" style="flex:1">
+          <div>
+            <span class="nb-num">15</span><span class="nb-number-unit">种页型</span>
+          </div>
+          <p style="margin:calc(14 * var(--u)) 0 0"><span class="nb-caption">封面到收尾，同一套边、影、字</span></p>
+        </div>
+        <div class="nb-row" style="margin-top:calc(36 * var(--u));justify-content:space-between">
+          <span class="nb-meta" data-enter="rise">4 个骨架页 · 11 个内容页 · 0 张位图</span>
+          <div class="nb-progress" data-enter="rise" style="width:calc(360 * var(--u))"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        </div>
+      </article>
+    </div>
+    <figcaption class="deck-foot"><b>07</b> 大数字 · big-number <span>.nb-number + .nb-caption</span></figcaption>
+  </figure>
+
+  <!-- 08 图表 -->
+  <figure class="item">
+    <div class="nb-frame">
+      <article class="nb-slide" data-layout="charts">
+        <div class="nb-head">
+          <h2 class="nb-title" data-enter="slam">图表也描边，不用阴影</h2>
+          <p class="nb-sub" data-enter="rise">柱、线、环三种就够；所有笔画 4px，数据点加黑边</p>
+        </div>
+        <div class="nb-cards" style="--cols:3;--row-h:660">
+          <div class="nb-card" data-enter="rise">
+            <p style="margin:0 0 calc(6 * var(--u));font-size:calc(36 * var(--u));font-weight:600">页型数量</p>
+            <p style="margin:0 0 calc(10 * var(--u));font-size:calc(20 * var(--u));color:var(--nb-muted)">单位：页 · 共 15 页</p>
+            <svg class="chart" viewBox="0 0 460 380" role="img" aria-label="页型数量柱状图">
+              <g stroke="#111" stroke-width="2" stroke-dasharray="8 6" opacity=".22">
+                <line x1="10" y1="60" x2="450" y2="60"/>
+                <line x1="10" y1="140" x2="450" y2="140"/>
+                <line x1="10" y1="220" x2="450" y2="220"/>
+              </g>
+              <line x1="6" y1="300" x2="454" y2="300" stroke="#111" stroke-width="4"/>
+              <g stroke="#111" stroke-width="4" class="hard">
+                <rect x="30" y="210" width="76" height="90" fill="#ffd23f"/>
+                <rect x="138" y="60" width="76" height="240" fill="#ff70b5"/>
+                <rect x="246" y="210" width="76" height="90" fill="#4d6bff"/>
+                <rect x="354" y="270" width="76" height="30" fill="#3ddc97"/>
+              </g>
+              <g class="axis" font-size="24" text-anchor="middle">
+                <text x="68" y="342">骨架页</text><text x="176" y="342">讲述页</text><text x="284" y="342">关系页</text><text x="392" y="342">收尾</text>
+              </g>
+              <g font-size="26" text-anchor="middle">
+                <text x="68" y="196">3</text><text x="176" y="46">8</text><text x="284" y="196">3</text><text x="392" y="256">1</text>
+              </g>
+            </svg>
+          </div>
+          <div class="nb-card" data-enter="rise">
+            <p style="margin:0 0 calc(6 * var(--u));font-size:calc(36 * var(--u));font-weight:600">字阶跨度</p>
+            <p style="margin:0 0 calc(10 * var(--u));font-size:calc(20 * var(--u));color:var(--nb-muted)">单位：px · 七级</p>
+            <svg class="chart" viewBox="0 0 460 380" role="img" aria-label="字阶跨度折线图">
+              <line x1="6" y1="300" x2="454" y2="300" stroke="#111" stroke-width="4"/>
+              <path d="M30 268 L97 265 L163 255 L230 244 L297 199 L363 136 L430 60 L430 300 L30 300 Z" fill="#ffd23f" opacity=".3"/>
+              <path d="M30 268 L97 265 L163 255 L230 244 L297 199 L363 136 L430 60" fill="none" stroke="#4d6bff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <g class="hard">
+                <circle cx="30" cy="268" r="9" fill="#fff" stroke="#111" stroke-width="4"/>
+                <circle cx="97" cy="265" r="9" fill="#fff" stroke="#111" stroke-width="4"/>
+                <circle cx="163" cy="255" r="9" fill="#fff" stroke="#111" stroke-width="4"/>
+                <circle cx="230" cy="244" r="9" fill="#fff" stroke="#111" stroke-width="4"/>
+                <circle cx="297" cy="199" r="9" fill="#fff" stroke="#111" stroke-width="4"/>
+                <circle cx="363" cy="136" r="9" fill="#fff" stroke="#111" stroke-width="4"/>
+                <circle cx="430" cy="60" r="9" fill="#fff" stroke="#111" stroke-width="4"/>
+              </g>
+              <g font-size="22" text-anchor="middle">
+                <text x="30" y="240">25</text><text x="230" y="216">44</text><text x="430" y="32">190</text>
+              </g>
+            </svg>
+          </div>
+          <div class="nb-card" data-enter="rise">
+            <p style="margin:0 0 calc(6 * var(--u));font-size:calc(36 * var(--u));font-weight:600">平涂面积</p>
+            <p style="margin:0 0 calc(6 * var(--u));font-size:calc(20 * var(--u));color:var(--nb-muted)">主色不超过一页的 40%</p>
+            <svg class="chart" viewBox="0 0 320 220" role="img" aria-label="用色面积环图">
+              <g transform="translate(160,110)" fill="none">
+                <circle r="82" stroke="#111" stroke-width="42"/>
+                <g transform="rotate(-90)">
+                  <circle r="82" stroke="#ffd23f" stroke-width="34" stroke-dasharray="206 515.2" stroke-dashoffset="0"/>
+                  <circle r="82" stroke="#ff70b5" stroke-width="34" stroke-dasharray="128.8 515.2" stroke-dashoffset="-206"/>
+                  <circle r="82" stroke="#4d6bff" stroke-width="34" stroke-dasharray="103 515.2" stroke-dashoffset="-334.8"/>
+                  <circle r="82" stroke="#3ddc97" stroke-width="34" stroke-dasharray="77.4 515.2" stroke-dashoffset="-437.8"/>
+                </g>
+              </g>
+              <text x="160" y="108" font-size="40" text-anchor="middle">40%</text>
+              <text x="160" y="138" font-size="20" text-anchor="middle" class="axis">黄 · 主色</text>
+            </svg>
+            <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(8 * var(--u)) calc(20 * var(--u));font-size:calc(20 * var(--u));font-weight:600">
+              <li style="display:flex;align-items:center;gap:10px"><i style="width:16px;height:16px;border:3px solid #111;background:#ffd23f"></i>黄 40</li>
+              <li style="display:flex;align-items:center;gap:10px"><i style="width:16px;height:16px;border:3px solid #111;background:#ff70b5"></i>粉 25</li>
+              <li style="display:flex;align-items:center;gap:10px"><i style="width:16px;height:16px;border:3px solid #111;background:#4d6bff"></i>蓝 20</li>
+              <li style="display:flex;align-items:center;gap:10px"><i style="width:16px;height:16px;border:3px solid #111;background:#3ddc97"></i>绿 15</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+    <figcaption class="deck-foot"><b>08</b> 图表 · charts <span>SVG + 4px 笔画 + 硬影点</span></figcaption>
+  </figure>
+
+  <!-- 09 表格 -->
+  <figure class="item">
+    <div class="nb-frame">
+      <article class="nb-slide" data-layout="table">
+        <div class="nb-head">
+          <h2 class="nb-title" data-enter="slam">六个变量，定下全篇</h2>
+          <p class="nb-sub" data-enter="rise">改这六行，整份稿子跟着变；其余都从它们派生</p>
+        </div>
+        <table class="nb-table" data-enter="rise">
+          <thead>
+            <tr><th style="width:26%">变量</th><th class="hl" style="width:30%">值</th><th>用在哪</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>--nb-paper</td><td class="hl nb-num">#FFF2DC</td><td>每一页的纸底，封面到收尾都不例外</td></tr>
+            <tr><td>--nb-ink</td><td class="hl nb-num">#111111</td><td>正文、描边、表头，一种黑到底</td></tr>
+            <tr><td>--nb-edge</td><td class="hl nb-num">4px solid</td><td>卡片、标签、表格，只此一种线宽</td></tr>
+            <tr><td>--nb-shadow</td><td class="hl nb-num">8px 8px 0</td><td>卡片体积，零模糊，右下偏移</td></tr>
+            <tr><td>--nb-r-card</td><td class="hl nb-num">22px</td><td>卡片与面板；胶囊另用 999px</td></tr>
+            <tr><td>--nb-grid</td><td class="hl nb-num">48px</td><td>纸底格子，1px 线、8% 透明度</td></tr>
+          </tbody>
+        </table>
+        <p class="nb-body" data-enter="rise" style="margin-top:calc(28 * var(--u))">深色页只换 4 个值（纸、墨、栅格线、硬影），构件本身一行都不用改。</p>
+      </article>
+    </div>
+    <figcaption class="deck-foot"><b>09</b> 表格 · table <span>黑表头 + 黄色高亮列</span></figcaption>
+  </figure>
+
+  <!-- 10 收尾 -->
+  <figure class="item">
+    <div class="nb-frame">
+      <article class="nb-slide" data-layout="ending">
+        <div class="nb-blobfield" aria-hidden="true">
+          <i class="nb-blob" style="width:31%;top:-9%;right:0;background:var(--nb-yellow)"></i>
+          <i class="nb-blob" style="width:26%;bottom:2%;right:16%;background:var(--nb-blue);animation-delay:-8s"></i>
+          <i class="nb-blob" style="width:12%;bottom:-6%;left:34%;background:var(--nb-green);animation-delay:-3s"></i>
+          <i class="nb-blob nb-blob--dot" style="width:4.5%;top:14%;left:50%;background:var(--nb-orange);animation-delay:-5s"></i>
+        </div>
+        <div class="nb-cover">
+          <div class="nb-cover__text">
+            <span class="nb-tag" data-enter="pop">主题已注册</span>
+            <h2 class="nb-hero" data-enter="slam">复制<br>就用</h2>
+            <p class="nb-lead" data-enter="rise">把 theme.css 拖进项目，容器加 .nb</p>
+            <p class="nb-meta" data-enter="rise">themes / neo-brutalist-deck / theme.css</p>
+            <p class="nb-meta nb-num" data-enter="rise">starter.html · 10 页示例</p>
+          </div>
+        </div>
+      </article>
+    </div>
+    <figcaption class="deck-foot"><b>10</b> 收尾 · ending <span>与封面同构，换文案即可</span></figcaption>
+  </figure>
+
+</main>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.nb-slide')];
+  slides.forEach(s => {
+    [...s.querySelectorAll('[data-enter]')].forEach((el, i) => el.style.setProperty('--i', i));
+  });
+  if (!('IntersectionObserver' in window)) { slides.forEach(s => s.classList.add('is-in')); return; }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { threshold: .25 });
+  slides.forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>

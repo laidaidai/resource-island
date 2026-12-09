@@ -1,0 +1,104 @@
+﻿theme_id,variant,role,token,value,mode,note
+paper-ink-handdrawn-ui,cream,canvas,--bg,#FBF3DF,light,蜂蜜奶霜
+paper-ink-handdrawn-ui,cream,accent,--primary,#FFC94D,light,主色仅填充/描边/数字
+paper-ink-handdrawn-ui,cream,ink,--ink,#4B3A2A,light,
+paper-ink-handdrawn-ui,tomato,canvas,--bg,#FFF4E4,light,红黄汽水
+paper-ink-handdrawn-ui,tomato,accent,--primary,#F2603C,light,
+paper-ink-handdrawn-ui,tomato,ink,--ink,#3D1F18,light,
+paper-ink-handdrawn-ui,rose,canvas,--bg,#FFF1F3,light,蜜桃雪酪
+paper-ink-handdrawn-ui,rose,accent,--primary,#FF9FB6,light,
+paper-ink-handdrawn-ui,rose,ink,--ink,#4A2A31,light,
+paper-ink-handdrawn-ui,sky,canvas,--bg,#EFF6FE,light,晴空苏打（默认）
+paper-ink-handdrawn-ui,sky,accent,--primary,#5EB0E8,light,
+paper-ink-handdrawn-ui,sky,ink,--ink,#1E3A52,light,
+paper-ink-handdrawn-ui,sketch,canvas,--bg,#F5F0E6,light,铅笔手绘
+paper-ink-handdrawn-ui,sketch,accent,--primary,#7FA3BD,light,
+paper-ink-handdrawn-ui,sketch,ink,--ink,#3B3832,light,
+paper-ink-handdrawn-ui,mint,canvas,--bg,#EAF6F2,light,薄荷青瓷
+paper-ink-handdrawn-ui,mint,accent,--primary,#6ACFB4,light,
+paper-ink-handdrawn-ui,mint,ink,--ink,#17403A,light,
+paper-ink-handdrawn-ui,obsidian,canvas,--bg,#12100C,dark,曜石鎏金
+paper-ink-handdrawn-ui,obsidian,accent,--primary,#E7C066,dark,
+paper-ink-handdrawn-ui,obsidian,ink,--ink,#F0E2C0,dark,
+paper-ink-handdrawn-ui,any,radius,--radius,24-40rpx,all,胶囊 999rpx
+paper-ink-handdrawn-ui,any,shadow,--shadow,5rpx 6rpx 0,all,单层硬影无模糊
+paper-ink-handdrawn-ui,any,num,--num,800-900 tabular-nums,all,数字字重
+screenbench-tech-ui,light,stage,--stage,#F5F5F7,light,冷灰舞台
+screenbench-tech-ui,light,card,--card,#FFFFFF,light,
+screenbench-tech-ui,dark,surface,--dark,#0B0B0E,dark,深色机身
+screenbench-tech-ui,any,ink,--ink,#1D1D1F,all,
+screenbench-tech-ui,any,gold,--gold,#A68206,all,Pro 标记/价格/关键数字
+screenbench-tech-ui,any,gold-bright,--gold-bright,#E4C441,dark,深色变体亮金
+screenbench-tech-ui,any,muted,--muted,#6E6E73,all,次级信息
+screenbench-tech-ui,any,line,--line,"rgba(0,0,0,.08)",all,禁止虚线
+screenbench-tech-ui,any,glass-shadow,--sh-glass,"0 12px 32px -12px rgba(0,0,0,.12)",all,仅浮层
+screenbench-tech-ui,any,unit,--u,"min(100vw/1440,100vh/900)",all,3D 舞台缩放
+margin-editorial-ui,light,canvas,--mg-canvas,#f5f4f1,light,暖纸画布
+margin-editorial-ui,light,surface,--mg-surface,#ffffff,light,实底面板
+margin-editorial-ui,light,well,--mg-well,"rgba(17,24,26,.035)",light,下沉井/KPI
+margin-editorial-ui,light,ink,--mg-ink,#17181a,light,主墨色
+margin-editorial-ui,light,ink-2,--mg-ink-2,#5c5f66,light,次级说明
+margin-editorial-ui,light,ink-3,--mg-ink-3,#8a8d93,light,占位符/眉标
+margin-editorial-ui,light,accent,--mg-accent,#00aeec,light,Classic 默认
+margin-editorial-ui,light,accent-text,--mg-accent-text,#006e9a,light,白底高对比文字(≥4.6:1)
+margin-editorial-ui,light,line,--mg-line,"rgba(20,20,10,.08)",light,发丝环基色
+margin-editorial-ui,dark,canvas,--mg-canvas,#111112,dark,深炭画布
+margin-editorial-ui,dark,surface,--mg-surface,#1a1a1c,dark,
+margin-editorial-ui,dark,well,--mg-well,"rgba(255,255,255,.06)",dark,
+margin-editorial-ui,dark,ink,--mg-ink,#ededee,dark,
+margin-editorial-ui,dark,ink-2,--mg-ink-2,#a1a1aa,dark,
+margin-editorial-ui,dark,ink-3,--mg-ink-3,#71717a,dark,
+margin-editorial-ui,dark,accent-text,--mg-accent-text,#4dd4ff,dark,
+margin-editorial-ui,dark,line,--mg-line,"rgba(255,255,255,.10)",dark,
+margin-editorial-ui,any,glass-soft,--mg-glass-bg,"rgb(255 255 255 / .58)",light,soft 档玻璃
+margin-editorial-ui,any,glass-soft-dark,--mg-glass-bg,"rgb(28 28 30 / .52)",dark,
+margin-editorial-ui,any,glass-liquid,--mg-glass-liquid,"blur(24px) saturate(180%)",all,liquid 档斯涅尔折射
+margin-editorial-ui,any,radius-xs,--mg-r-xs,8px,all,
+margin-editorial-ui,any,radius-sm,--mg-r-sm,12px,all,
+margin-editorial-ui,any,radius-md,--mg-r-md,18px,all,常规卡片
+margin-editorial-ui,any,radius-lg,--mg-r-lg,26px,all,大面板/弹窗
+margin-editorial-ui,any,radius-xl,--mg-r-xl,36px,all,首屏大卡
+margin-editorial-ui,any,shadow-xs,--mg-sh-xs,"0 1px 2px rgba(20,20,10,.04)",all,第1层
+margin-editorial-ui,any,shadow-sm,--mg-sh-sm,"0 2px 6px -2px rgba(20,20,10,.05)",all,第2层
+margin-editorial-ui,any,shadow-md,--mg-sh-md,"0 12px 24px -6px rgba(20,20,10,.07)",all,第3层
+margin-editorial-ui,any,shadow-lg,--mg-sh-lg,"0 28px 56px -12px rgba(20,20,10,.12)",all,第4层
+margin-editorial-ui,any,ring,--mg-ring,"0 0 0 0.5px rgba(20,20,10,.10)",all,2dppx 发丝环
+margin-editorial-ui,any,ease-out,--mg-ease-out,"cubic-bezier(.23,1,.32,1)",all,阻尼渐入
+margin-editorial-ui,any,ease-spring,--mg-ease-spring,"cubic-bezier(.34,1.36,.5,1)",all,物理弹簧
+neo-brutalist-deck-ui,paper,canvas,--nb-paper,#FFF2DC,light,纸底
+neo-brutalist-deck-ui,paper,chrome,--nb-page,#F3E6CC,light,画布外的台面，不作纸底
+neo-brutalist-deck-ui,paper,surface,--nb-card,#FFFFFF,light,白卡
+neo-brutalist-deck-ui,paper,ink,--nb-ink,#111111,light,字与描边
+neo-brutalist-deck-ui,paper,ink-2,--nb-muted,#4A4A4A,light,次级文字
+neo-brutalist-deck-ui,paper,inverse,--nb-inverse,#FFFFFF,light,反色块里的字
+neo-brutalist-deck-ui,paper,accent-yellow,--nb-yellow,#FFD23F,light,主色：标签/大数字/高亮列/进度
+neo-brutalist-deck-ui,paper,accent-pink,--nb-pink,#FF70B5,light,贴纸、大数字硬影、表头高亮
+neo-brutalist-deck-ui,paper,accent-blue,--nb-blue,#4D6BFF,light,面上转白字
+neo-brutalist-deck-ui,paper,accent-green,--nb-green,#3DDC97,light,正向/现状
+neo-brutalist-deck-ui,paper,accent-orange,--nb-orange,#FF7A3D,light,面上转白字
+neo-brutalist-deck-ui,paper,grid-line,--nb-grid-line,"rgba(17,17,17,.085)",light,1px 栅格线
+neo-brutalist-deck-ui,ink,canvas,--nb-paper,#0B0B0B,dark,反白页纸底
+neo-brutalist-deck-ui,ink,ink,--nb-ink,#FFFFFF,dark,字与描边自动转白
+neo-brutalist-deck-ui,ink,ink-2,--nb-muted,#D6D6D6,dark,
+neo-brutalist-deck-ui,ink,inverse,--nb-inverse,#111111,dark,
+neo-brutalist-deck-ui,ink,grid-line,--nb-grid-line,"rgba(255,255,255,.075)",dark,
+neo-brutalist-deck-ui,any,grid-size,--nb-grid,48px,all,乘 --u 缩放
+neo-brutalist-deck-ui,any,edge,--nb-edge,4px solid #111111,all,唯一线宽，按 --u 缩放
+neo-brutalist-deck-ui,any,shadow,--nb-shadow,8px 8px 0 #111111,all,卡片硬影，零模糊
+neo-brutalist-deck-ui,any,shadow-sm,--nb-shadow-sm,6px 6px 0 #111111,all,标签/贴纸/图标块
+neo-brutalist-deck-ui,any,shadow-lg,--nb-shadow-lg,14px 14px 0 #FF70B5,all,大数字块专用粉影
+neo-brutalist-deck-ui,any,radius-card,--nb-r-card,22px,all,卡片与面板
+neo-brutalist-deck-ui,any,radius-sm,--nb-r-sm,16px,all,表格、时间轴卡
+neo-brutalist-deck-ui,any,radius-pill,--nb-r-pill,999px,all,胶囊与进度条
+neo-brutalist-deck-ui,any,type-hero,--nb-fs-hero,190px,all,封面两行大字
+neo-brutalist-deck-ui,any,type-chapter,--nb-fs-chapter,170px,all,章节名
+neo-brutalist-deck-ui,any,type-huge,--nb-fs-huge,130px,all,章节页/金句
+neo-brutalist-deck-ui,any,type-title,--nb-fs-title,80px,all,内容页标题
+neo-brutalist-deck-ui,any,type-lead,--nb-fs-lead,44px,all,导语
+neo-brutalist-deck-ui,any,type-kicker,--nb-fs-kicker,36px,all,眉标
+neo-brutalist-deck-ui,any,type-meta,--nb-fs-meta,28px,all,署名日期
+neo-brutalist-deck-ui,any,type-body,--nb-fs-body,25px,all,说明文字
+neo-brutalist-deck-ui,any,font-body,--nb-font-body,"""PingFang SC"",""Microsoft YaHei"",""Helvetica Neue"",Arial,sans-serif",all,600 字重承担标题
+neo-brutalist-deck-ui,any,font-num,--nb-font-num,"""Archivo"",""Helvetica Neue"",""PingFang SC"",Arial,sans-serif",all,tabular-nums
+neo-brutalist-deck-ui,any,ease-slam,--nb-ease-slam,"cubic-bezier(.2,.9,.3,1.2)",all,砸下来过冲
+neo-brutalist-deck-ui,any,ease-pop,--nb-ease-pop,"cubic-bezier(.2,.9,.3,1.3)",all,弹出来回弹
