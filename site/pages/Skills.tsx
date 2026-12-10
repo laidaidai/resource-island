@@ -25,6 +25,7 @@ const Skills: React.FC<{ navigate: (p: string) => void }> = ({ navigate }) => {
         <main className="wrap page">
             <div className="page-head">
                 <h1 className="page-title">技能库</h1>
+                <p className="page-desc">每个技能都能整包下载，解压后放进 Agent 的 skills 目录就能用。</p>
             </div>
 
             {SKILLS.length === 0 ? (
@@ -53,6 +54,13 @@ const Skills: React.FC<{ navigate: (p: string) => void }> = ({ navigate }) => {
                                 <button className="mini-btn" onClick={() => setOpen(s.id)}>
                                     看说明
                                 </button>
+                                <a
+                                    className="mini-btn"
+                                    href={asset(`library/skills/${s.id}.zip`)}
+                                    download={`${s.id}.zip`}
+                                >
+                                    下载 .zip
+                                </a>
                                 {s.demo ? (
                                     <a className="mini-btn solid" href={asset(s.demo)} target="_blank" rel="noreferrer">
                                         看效果 ↗
@@ -74,7 +82,17 @@ const Skills: React.FC<{ navigate: (p: string) => void }> = ({ navigate }) => {
                 width={860}
                 typewriter={false}
                 onClose={() => setOpen(null)}
-                footer={null}
+                footer={
+                    current ? (
+                        <a
+                            className="mini-btn solid"
+                            href={asset(`library/skills/${current.id}.zip`)}
+                            download={`${current.id}.zip`}
+                        >
+                            下载整包 .zip
+                        </a>
+                    ) : null
+                }
             >
                 <div className="md-body modal-md" dangerouslySetInnerHTML={{ __html: html }} />
             </Modal>

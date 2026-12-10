@@ -11,7 +11,8 @@
         "check:mobile": "node scripts/check-mobile.mjs",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
-        "sync": "node scripts/sync-library.mjs"
+        "sync": "node scripts/sync-library.mjs",
+        "zip:skills": "node scripts/zip-skills.mjs"
     },
     "dependencies": {
         "animal-island-ui": "4.1.0",

@@ -52,6 +52,14 @@ export const PROMPT_NOTES: Record<string, { kind: string; blurb: string }> = {
     响应式布局: { kind: '工程规范', blurb: '移动端适配的检查清单，配了可直接跑的检查脚本。' },
     图表: { kind: '选型指南', blurb: '什么数据配什么图，连同配色和交互一起给了。' },
     项目测试提示词: { kind: '工程流程', blurb: '把 AI 当 QA：真实跑一遍，产出可复现的缺陷清单。' },
+    硬盘规矩: {
+        kind: '工程流程',
+        blurb: '先量后删：查清硬盘被谁占了、交一张单子等你点头，再把「别堆垃圾」的规矩写进规则文件。',
+    },
+    统一体检: {
+        kind: '视觉规格',
+        blurb: '上线前按真实渲染量全站圆角、颜色、字号、间距与控件高度，默认只量不改，定了基准再收成共用档位。',
+    },
 };
 
 export const PROMPT_GROUP_NOTES: Record<string, string> = {

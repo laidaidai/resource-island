@@ -11,6 +11,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { zipSkills } from './zip-skills.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -286,7 +287,9 @@ function syncSkills() {
             });
         }
     }
-    log(`技能 ${skills.length} 个`);
+    // 顺手打一份 zip，站点上「下载」按钮直接用
+    zipSkills(dst);
+    log(`技能 ${skills.length} 个（已打包 zip）`);
     return skills;
 }
 

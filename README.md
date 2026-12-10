@@ -22,6 +22,7 @@ resources/           构建后挂到 /library/* 的静态资源
 scripts/
   check-mobile.mjs   手机适配检查（CDP 驱动无头 Edge）
   sync-library.mjs   从本地资源目录同步设计系统与封面
+  zip-skills.mjs     把技能文件夹打成 <技能名>.zip，给技能库的下载按钮用
 ```
 
 ## 本地开发
@@ -45,6 +46,7 @@ python3 -m http.server 4173 -d /tmp/preview
 - 文章：`site/content/posts/*.md`，front-matter 写 `title / date / summary / tags`，列表和时间线会自动出现。
 - 提示词：`site/content/prompts/*.md`，配图放 `resources/library/prompts/`。
 - 设计系统：本地资源目录跑 `npm run sync`，会重写 `resources/library/` 与 `site/libraryData.ts`。
+- 技能：`resources/library/skills/<技能名>/`（里面要有 `SKILL.md`），跑 `npm run zip:skills` 生成同名 `.zip`；`npm run sync` 也会顺手打包。站点上「下载 .zip」拿的就是这个包，解压后整个文件夹放进 Agent 的 skills 目录即可。
 
 ## 部署
 
